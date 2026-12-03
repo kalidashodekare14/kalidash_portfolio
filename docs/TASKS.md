@@ -18,13 +18,13 @@
 ---
 
 ## Phase 2: Design Tokens, Typography & Light/Dark Theme Setup
-- [ ] **2.1 Configure Google Fonts (`src/app/layout.tsx`):**
+- [x] **2.1 Configure Google Fonts (`src/app/layout.tsx`):**
   - Load `Plus Jakarta Sans` (`--font-display`), `Inter` (`--font-sans`), and `JetBrains Mono` (`--font-mono`) via `next/font/google`.
-- [ ] **2.2 Define Light & Dark CSS Variables (`src/app/globals.css`):**
+- [x] **2.2 Define Light & Dark CSS Variables (`src/app/globals.css`):**
   - Implement `:root` tokens for **Warm Alabaster Light Mode** (`#FBF9F5` canvas, `#FFFFFF` surface, `#F4F1EA` subtle, `#E7E5E4` border, `#1C1917` primary text, `#1E40AF` indigo accent).
   - Implement `.dark` tokens for **Soft Slate Dark Mode** (`#0F172A` canvas, `#1E293B` surface, `#162032` subtle, `#334155` border, `#F1F5F9` primary text, `#60A5FA` calm blue accent).
   - Add `.bg-editorial-grid` (`40px × 40px` hairline grid) and `.editorial-card` utility classes.
-- [ ] **2.3 Configure Theme Provider & Toast Notifications (`src/app/layout.tsx`):**
+- [x] **2.3 Configure Theme Provider & Toast Notifications (`src/app/layout.tsx`):**
   - Wrap app in `ThemeProvider` (`attribute="class"`, `defaultTheme="system"`, `enableSystem`) and mount `<Toaster />` from `sonner`.
 
 ---
