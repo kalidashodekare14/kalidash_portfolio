@@ -70,7 +70,7 @@
 - **Container Max-Width:** `max-w-6xl` (`1152px`) centered with `px-4 sm:px-8`.
 - **Section Rhythm:** `py-20 sm:py-24` with alternating `bg-canvas` and subtle `bg-subtle/50` bands separated by `1px` `border-hairline`.
 - **Card Elevation:** Flat `1px` border (`rounded-2xl`) with ultra-subtle shadow (`0 1px 2px rgba(0,0,0,0.03)`) and smooth `border-color` + `translateY(-1px)` hover feedback—no heavy neon glows.
-- **Hero Backdrop:** Subtle `40px × 40px` architectural hairline grid (`bg-editorial-grid`).
+- **Hero Backdrop:** Soft, low-opacity ambient radial glow (`bg-hero-glow`) using existing accent tokens for a calm, uncluttered canvas in both light and dark modes.
 
 ---
 
@@ -82,7 +82,7 @@ src/
 │   ├── api/
 │   │   └── contact/
 │   │       └── route.ts              # Server endpoint for recruiter inquiry emails (Resend/SMTP)
-│   ├── globals.css                   # Tailwind imports + Light/Dark CSS variables + grid utility
+│   ├── globals.css                   # Tailwind imports + Light/Dark CSS variables + ambient glow utility
 │   ├── layout.tsx                    # Fonts (Plus Jakarta Sans, Inter, JetBrains Mono), ThemeProvider, Toaster
 │   └── page.tsx                      # Main single-page portfolio assembling all 9 sections
 ├── components/

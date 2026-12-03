@@ -31,7 +31,7 @@ Before writing or modifying any code, **you MUST read `ARCHITECTURE.md` and `TAS
 2. **DO NOT Reorder or Merge Sections:**
    Keep the exact 8-section vertical flow from top to bottom:
    1. **Navbar** (`Navbar.tsx`) — Sticky glass header with `Kalidash.` wordmark, links (`About`, `Experience`, `Projects`, `Tech Stack`, `Education`, `Contact`), `Light/Dark` toggle, `Resume PDF` button, and mobile `Sheet` drawer.
-   2. **Hero** (`HeroSection.tsx`) — Subtle `40px × 40px` hairline grid background (`bg-editorial-grid`), availability status pill (`Open to Full Stack & Frontend Roles`), headline, value proposition, CTAs, GitHub/LinkedIn/Copy Email actions, and the **exact 3 Hero Highlight Cards**:
+   2. **Hero** (`HeroSection.tsx`) — Soft ambient radial glow background (`bg-hero-glow`), availability status pill (`Open to Full Stack & Frontend Roles`), headline, value proposition, CTAs, GitHub/LinkedIn/Copy Email actions, and the **exact 3 Hero Highlight Cards**:
       - **Card 1 (Best Project):** `ChangeRadar` (Document change intelligence platform — `Nest.js`, `TypeScript`, `PostgreSQL`, `Prisma`, `Next.js`, `Tailwind CSS`, `Shadcn` + `Live Demo` & `Architecture` buttons).
       - **Card 2 (Core Tech Skills):** Full-Stack Engineering summary + key stack badges.
       - **Card 3 (Currently Learning):** `System Design`, `AI Agents & Diffing`, `React Native`, `Electron`, `Distributed Queues`.

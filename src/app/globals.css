@@ -175,11 +175,32 @@
 }
 
 @layer utilities {
-  .bg-editorial-grid {
-    background-image:
-      linear-gradient(to right, var(--border-hairline) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--border-hairline) 1px, transparent 1px);
-    background-size: 40px 40px;
+  .bg-hero-glow {
+    background:
+      radial-gradient(
+        ellipse 62% 52% at 50% -2%,
+        color-mix(in srgb, var(--accent-primary) 7%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 38% 34% at 78% 8%,
+        color-mix(in srgb, var(--accent-hover) 4%, transparent),
+        transparent 62%
+      );
+  }
+
+  .dark .bg-hero-glow {
+    background:
+      radial-gradient(
+        ellipse 62% 52% at 50% -2%,
+        color-mix(in srgb, var(--accent-primary) 9%, transparent),
+        transparent 72%
+      ),
+      radial-gradient(
+        ellipse 38% 34% at 78% 8%,
+        color-mix(in srgb, var(--accent-hover) 5%, transparent),
+        transparent 64%
+      );
   }
 
   .editorial-card {
@@ -195,6 +216,7 @@
 
   .editorial-card:hover {
     border-color: var(--border-hover);
+    box-shadow: 0 4px 16px color-mix(in srgb, var(--text-primary) 4%, transparent);
     transform: translateY(-1px);
   }
 }

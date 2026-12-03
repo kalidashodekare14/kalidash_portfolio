@@ -13,7 +13,7 @@ export function HeroSection() {
       id="hero"
       className="relative overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]"
     >
-      <div className="bg-editorial-grid pointer-events-none absolute inset-0 opacity-70" />
+      <div className="bg-hero-glow pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="relative mx-auto max-w-6xl px-4 py-20 sm:px-8 sm:py-24 lg:py-28">
         <div className="max-w-3xl">
           <div className="inline-flex items-center gap-2 rounded-full border border-[var(--accent-edge)] bg-[var(--accent-tint)] px-3 py-1 text-xs font-medium text-[var(--accent-primary)]">
@@ -34,61 +34,65 @@ export function HeroSection() {
             {profile.valueProposition}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Button
-              className="h-11 gap-2 bg-[var(--accent-primary)] px-5 text-white hover:bg-[var(--accent-hover)]"
-              render={<a href="#projects" aria-label="View engineering projects" />}
-            >
-              View Engineering Projects
-              <ArrowRight className="size-4" />
-            </Button>
-            <Button
-              variant="outline"
-              className="h-11 gap-2 border-[var(--border-hairline)] bg-[var(--bg-surface)] px-5 text-[var(--text-primary)] hover:border-[var(--border-hover)] hover:bg-[var(--bg-subtle)]"
-              render={<a href="#experience" aria-label="View work experience" />}
-            >
-              <Briefcase className="size-4" />
-              Work Experience
-            </Button>
-          </div>
+          <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-4">
+            <div className="flex flex-wrap items-center gap-3">
+              <Button
+                className="h-11 gap-2 bg-[var(--accent-primary)] px-5 text-white hover:bg-[var(--accent-hover)]"
+                render={<a href="#projects" aria-label="View engineering projects" />}
+              >
+                View Engineering Projects
+                <ArrowRight className="size-4" />
+              </Button>
+              <Button
+                variant="outline"
+                className="h-11 gap-2 border-[var(--border-hairline)] bg-[var(--bg-surface)] px-5 text-[var(--text-primary)] hover:border-[var(--border-hover)] hover:bg-[var(--bg-subtle)]"
+                render={<a href="#experience" aria-label="View work experience" />}
+              >
+                <Briefcase className="size-4" />
+                Work Experience
+              </Button>
+            </div>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Button
-              variant="ghost"
-              size="sm"
-              className="h-9 gap-2 text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
-              render={
-                <a
-                  href={profile.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Visit GitHub profile"
-                />
-              }
-            >
-              <SiGithub className="size-4" />
-              GitHub
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              className="h-9 gap-2 text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
-              render={
-                <a
-                  href={profile.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Visit LinkedIn profile"
-                />
-              }
-            >
-              <FaLinkedin className="size-4" />
-              LinkedIn
-            </Button>
-            <CopyEmailButton
-              email={profile.email}
-              className="h-9 border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--border-hover)] hover:bg-[var(--bg-subtle)]"
-            />
+            <div className="hidden h-6 w-px bg-[var(--border-hairline)] md:block" aria-hidden="true" />
+
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+              <Button
+                variant="ghost"
+                size="sm"
+                className="h-9 gap-2 text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+                render={
+                  <a
+                    href={profile.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Visit GitHub profile"
+                  />
+                }
+              >
+                <SiGithub className="size-4" />
+                GitHub
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="h-9 gap-2 text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+                render={
+                  <a
+                    href={profile.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Visit LinkedIn profile"
+                  />
+                }
+              >
+                <FaLinkedin className="size-4" />
+                LinkedIn
+              </Button>
+              <CopyEmailButton
+                email={profile.email}
+                className="h-9 border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--border-hover)] hover:bg-[var(--bg-subtle)]"
+              />
+            </div>
           </div>
         </div>
 
@@ -96,7 +100,7 @@ export function HeroSection() {
           {heroHighlightCards.map((card) => (
             <article
               key={card.id}
-              className="editorial-card flex h-full flex-col p-6"
+              className="editorial-card flex h-full flex-col p-6 lg:p-7"
             >
               <p className="font-mono text-xs tracking-[0.08em] text-[var(--accent-primary)]">
                 {card.eyebrow.toUpperCase()}
@@ -107,7 +111,7 @@ export function HeroSection() {
               <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
                 {card.description}
               </p>
-              <div className="mt-4 flex flex-wrap gap-2">
+              <div className="mt-5 flex flex-wrap gap-2">
                 {card.tags.map((tag) => (
                   <Badge
                     key={tag}
@@ -119,7 +123,7 @@ export function HeroSection() {
                 ))}
               </div>
               {(card.primaryAction || card.secondaryAction) && (
-                <div className="mt-6 flex flex-wrap gap-2 pt-2">
+                <div className="mt-auto flex flex-wrap gap-2 pt-6">
                   {card.primaryAction ? (
                     <Button
                       size="sm"
