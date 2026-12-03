@@ -23,12 +23,12 @@ export function HeroSection() {
             <span className="font-mono tracking-wide">{profile.availabilityLabel}</span>
           </div>
 
-          <p className="mt-6 font-mono text-sm tracking-[0.08em] text-[var(--accent-primary)]">
-            FULL STACK &amp; FRONTEND SOFTWARE DEVELOPER
-          </p>
-          <h1 className="mt-4 font-display text-4xl font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-6xl">
-            {profile.headline}
+          <h1 className="mt-6 font-display text-4xl font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-6xl">
+            {profile.name}
           </h1>
+          <p className="mt-3 font-display text-2xl font-semibold tracking-tight text-[var(--accent-primary)] sm:text-3xl lg:text-4xl">
+            Full Stack Developer
+          </p>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
             {profile.valueProposition}
           </p>

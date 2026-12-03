@@ -3,7 +3,7 @@ import type { HeroHighlightCard } from "@/types/portfolio";
 export const profile = {
   name: "Kalidash Odekare",
   role: "Full Stack & Frontend Software Developer",
-  headline: "Building production-grade systems with clarity, reliability, and care.",
+  headline: "Kalidash Odekare Full Stack Developer",
   valueProposition:
     "I design and ship full-stack products with strong frontend polish, secure backend architecture, and maintainable system design—focused on full-time engineering roles where ownership and quality matter.",
   email: "kalidashodekare14@gmail.com",
