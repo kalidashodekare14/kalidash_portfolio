@@ -44,15 +44,15 @@
 ---
 
 ## Phase 4: Navigation, Hero & About Sections
-- [ ] **4.1 Build Sticky Glass Navbar (`src/components/layout/Navbar.tsx` & `ThemeToggle.tsx`):**
+- [x] **4.1 Build Sticky Glass Navbar (`src/components/layout/Navbar.tsx` & `ThemeToggle.tsx`):**
   - Implement `Kalidash.` wordmark, desktop section links (`About`, `Experience`, `Projects`, `Tech Stack`, `Education`, `Contact`), `Light/Dark` toggle button, `Resume PDF` button, and responsive mobile `Sheet` menu.
-- [ ] **4.2 Build Editorial Hero Section (`src/components/sections/HeroSection.tsx`):**
+- [x] **4.2 Build Editorial Hero Section (`src/components/sections/HeroSection.tsx`):**
   - Implement availability status pill, display headline, value proposition, `View Engineering Projects` & `Work Experience` CTAs, GitHub/LinkedIn icon links, and one-click `Copy Email` button with toast feedback.
   - Render the **3 Hero Cards**:
     1. *Best Project:* **ChangeRadar** + tech badges + `Live Demo` & `Architecture` links.
     2. *Core Tech Skills:* Full-stack summary + key tech tags.
     3. *Currently Learning:* `System Design`, `AI Agents & Diffing`, `React Native`, `Electron`, `Distributed Queues`.
-- [ ] **4.3 Build Split About Me Section (`src/components/sections/AboutSection.tsx`):**
+- [x] **4.3 Build Split About Me Section (`src/components/sections/AboutSection.tsx`):**
   - Place directly below Hero (`01 / About Me`).
   - Left column: Bio narrative, 3 quick-info cards (`Role Focus`, `Location`, `Email` with copy button), GitHub, LinkedIn, and `Download Resume` button.
   - Right column: Framed portrait card using `next/image` with glass `Available` overlay badge and monogram fallback.
