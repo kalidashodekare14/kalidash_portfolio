@@ -70,14 +70,14 @@
 ---
 
 ## Phase 6: Tech Stack (with Icons), Standalone Education & Contact
-- [ ] **6.1 Build Tech Stack Matrix (`src/components/sections/TechStackSection.tsx`):**
+- [x] **6.1 Build Tech Stack Matrix (`src/components/sections/TechStackSection.tsx`):**
   - Render `04 / Engineering Matrix` 3-column cards (*Frontend & UI Engineering*, *Backend & Distributed Systems*, *Databases, Auth & DevOps*) with icons inside every technology pill.
-- [ ] **6.2 Build Standalone Education Section (`src/components/sections/EducationSection.tsx`):**
+- [x] **6.2 Build Standalone Education Section (`src/components/sections/EducationSection.tsx`):**
   - Render `05 / Education` clean 2-column grid for Honours (*Pakerhat Govt. College*) and HSC (with About Me completely separated).
-- [ ] **6.3 Build Contact Section & Email API (`src/components/sections/ContactSection.tsx` & `src/app/api/contact/route.ts`):**
+- [x] **6.3 Build Contact Section & Email API (`src/components/sections/ContactSection.tsx` & `src/app/api/contact/route.ts`):**
   - Left column: Direct Email copy card, GitHub card, LinkedIn card, and Location card.
   - Right column: Recruiter inquiry form validated with Zod, submitting to `/api/contact` (or Resend) with inline confirmation banner and toast notification.
-- [ ] **6.4 Build Footer (`src/components/layout/Footer.tsx`):**
+- [x] **6.4 Build Footer (`src/components/layout/Footer.tsx`):**
   - Copyright notice (`© 2026 Kalidash Odekare`) and smooth `Back to top` button.
 
 ---
