@@ -60,11 +60,11 @@
 ---
 
 ## Phase 5: Experience, Projects & Case Study Modal
-- [ ] **5.1 Build Work Experience Section (`src/components/sections/ExperienceSection.tsx`):**
+- [x] **5.1 Build Work Experience Section (`src/components/sections/ExperienceSection.tsx`):**
   - Render `02 / Production Experience` card with top accent rule, company/date badges, architectural deliverables list, and production stack tags.
-- [ ] **5.2 Build Projects Section (`src/components/sections/ProjectsSection.tsx`):**
+- [x] **5.2 Build Projects Section (`src/components/sections/ProjectsSection.tsx`):**
   - Render `03 / Selected Systems` 3-column featured grid (**ChangeRadar**, **QUANTIQEN SDI**, **EventHive**) + 3-column *Additional Full-Stack Builds* row (**HelpLink**, **Adoptly**, **HealthCare Portal**).
-- [ ] **5.3 Build Interactive Case Study Modal (`src/components/modals/ProjectCaseStudyModal.tsx`):**
+- [x] **5.3 Build Interactive Case Study Modal (`src/components/modals/ProjectCaseStudyModal.tsx`):**
   - Use shadcn `Dialog` to display *Engineering Problem*, *System Architecture*, *Key Engineering Decisions*, *Technologies Used*, *Live Demo* button (for ChangeRadar), and *View Source / GitHub* link.
 
 ---

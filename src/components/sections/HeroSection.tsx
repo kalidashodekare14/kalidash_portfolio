@@ -3,6 +3,7 @@ import { SiGithub } from "react-icons/si";
 import { FaLinkedin } from "react-icons/fa6";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { CaseStudyTrigger } from "@/components/CaseStudyTrigger";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
 import { heroHighlightCards, profile } from "@/data/profile";
 
@@ -137,19 +138,27 @@ export function HeroSection() {
                     </Button>
                   ) : null}
                   {card.secondaryAction ? (
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="h-8 border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--border-hover)] hover:bg-[var(--bg-subtle)]"
-                      render={
-                        <a
-                          href={card.secondaryAction.href ?? "#projects"}
-                          aria-label={`${card.secondaryAction.label} for ${card.title}`}
-                        />
-                      }
-                    >
-                      {card.secondaryAction.label}
-                    </Button>
+                    card.secondaryAction.action === "architecture" ? (
+                      <CaseStudyTrigger
+                        projectId="changeradar"
+                        label={card.secondaryAction.label}
+                        className="h-8 border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--border-hover)] hover:bg-[var(--bg-subtle)]"
+                      />
+                    ) : (
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="h-8 border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--border-hover)] hover:bg-[var(--bg-subtle)]"
+                        render={
+                          <a
+                            href={card.secondaryAction.href ?? "#projects"}
+                            aria-label={`${card.secondaryAction.label} for ${card.title}`}
+                          />
+                        }
+                      >
+                        {card.secondaryAction.label}
+                      </Button>
+                    )
                   ) : null}
                 </div>
               )}
