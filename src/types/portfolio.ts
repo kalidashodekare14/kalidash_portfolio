@@ -1,0 +1,72 @@
+import type { ComponentType, SVGProps } from "react";
+
+export type IconComponent = ComponentType<SVGProps<SVGSVGElement>>;
+
+export interface HeroHighlightCard {
+  id: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  tags: string[];
+  primaryAction?: {
+    label: string;
+    href: string;
+    external?: boolean;
+  };
+  secondaryAction?: {
+    label: string;
+    href?: string;
+    action?: "architecture";
+  };
+}
+
+export interface ExperienceItem {
+  id: string;
+  role: string;
+  company: string;
+  companyUrl?: string;
+  location: string;
+  period: string;
+  summary: string;
+  highlights: string[];
+  stack: string[];
+}
+
+export interface ProjectCaseStudy {
+  problem: string;
+  architecture: string[];
+  decisions: string[];
+}
+
+export interface ProjectItem {
+  id: string;
+  title: string;
+  category: string;
+  featured: boolean;
+  summary: string;
+  impact?: string;
+  stack: string[];
+  caseStudy: ProjectCaseStudy;
+  liveUrl?: string;
+  githubUrl?: string;
+}
+
+export interface TechItem {
+  name: string;
+  icon: IconComponent;
+}
+
+export interface TechCategory {
+  id: string;
+  title: string;
+  description: string;
+  items: TechItem[];
+}
+
+export interface EducationItem {
+  id: string;
+  degree: string;
+  institution: string;
+  period?: string;
+  description: string;
+}

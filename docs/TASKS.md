@@ -30,9 +30,9 @@
 ---
 
 ## Phase 3: Strongly-Typed Data Layer (`src/types` & `src/data`)
-- [ ] **3.1 Define TypeScript Interfaces (`src/types/portfolio.ts`):**
+- [x] **3.1 Define TypeScript Interfaces (`src/types/portfolio.ts`):**
   - Create interfaces for `HeroHighlightCard`, `ExperienceItem`, `ProjectItem`, `TechCategory`, `TechItem`, and `EducationItem`.
-- [ ] **3.2 Populate Structured Content Files (`src/data/`):**
+- [x] **3.2 Populate Structured Content Files (`src/data/`):**
   - `profile.ts`: Name, headline, bio paragraphs, email (`kalidashodekare14@gmail.com`), location (`Dinajpur, Bangladesh`), GitHub/LinkedIn URLs, portrait image path, resume PDF path, and the **3 Hero Highlight Cards** (*ChangeRadar*, *Core Tech Skills*, *Currently Learning*).
   - `experience.ts`: **AnantNetra Technologies Private Limited** (`June 2026 – October 2026`) internship details, deliverables (QUANTIQEN SDI, PostgreSQL RLS, EdDSA/JWT, `@quantiqen/sdk`, `quantiqen-sdk-python`), and production stack tags.
   - `projects.ts`:
