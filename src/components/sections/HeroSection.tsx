@@ -33,65 +33,58 @@ export function HeroSection() {
             {profile.valueProposition}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-4">
-            <div className="flex flex-wrap items-center gap-3">
-              <Button
-                className="h-11 gap-2 bg-(--accent-primary) px-5 text-white hover:bg-(--accent-hover)"
-                render={<a href="#projects" aria-label="View engineering projects" />}
-              >
-                View Engineering Projects
-                <ArrowRight className="size-4" />
-              </Button>
-              <Button
-                variant="outline"
-                className="h-11 gap-2 border-(--border-hairline) bg-(--bg-surface) px-5 text-(--text-primary) hover:border-(--border-hover) hover:bg-(--bg-subtle)"
-                render={<a href="#experience" aria-label="View work experience" />}
-              >
-                <Briefcase className="size-4" />
-                Work Experience
-              </Button>
-            </div>
-
-            <div className="hidden h-6 w-px bg-(--border-hairline) md:block" aria-hidden="true" />
-
-            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-              <Button
-                variant="ghost"
-                size="sm"
-                className="h-9 gap-2 text-(--text-secondary) hover:bg-(--bg-subtle) hover:text-(--text-primary)"
-                render={
-                  <a
-                    href={profile.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Visit GitHub profile"
-                  />
-                }
-              >
-                <SiGithub className="size-4" />
-                GitHub
-              </Button>
-              <Button
-                variant="ghost"
-                size="sm"
-                className="h-9 gap-2 text-(--text-secondary) hover:bg-(--bg-subtle) hover:text-(--text-primary)"
-                render={
-                  <a
-                    href={profile.linkedinUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Visit LinkedIn profile"
-                  />
-                }
-              >
-                <FaLinkedin className="size-4" />
-                LinkedIn
-              </Button>
-              <CopyEmailButton
-                email={profile.email}
-                className="h-9 border-(--border-hairline) bg-(--bg-surface) text-(--text-primary) hover:border-(--border-hover) hover:bg-(--bg-subtle)"
-              />
-            </div>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Button
+              className="h-11 gap-2 bg-(--accent-primary) px-5 text-white hover:bg-(--accent-hover)"
+              render={<a href="#projects" aria-label="View engineering projects" />}
+            >
+              View Engineering Projects
+              <ArrowRight className="size-4" />
+            </Button>
+            <Button
+              variant="outline"
+              className="h-11 gap-2 border-(--border-hairline) bg-(--bg-surface) px-5 text-(--text-primary) hover:border-(--border-hover) hover:bg-(--bg-subtle)"
+              render={<a href="#experience" aria-label="View work experience" />}
+            >
+              <Briefcase className="size-4" />
+              Work Experience
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="h-9 gap-2 text-(--text-secondary) hover:bg-(--bg-subtle) hover:text-(--text-primary)"
+              render={
+                <a
+                  href={profile.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Visit GitHub profile"
+                />
+              }
+            >
+              <SiGithub className="size-4" />
+              GitHub
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="h-9 gap-2 text-(--text-secondary) hover:bg-(--bg-subtle) hover:text-(--text-primary)"
+              render={
+                <a
+                  href={profile.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Visit LinkedIn profile"
+                />
+              }
+            >
+              <FaLinkedin className="size-4" />
+              LinkedIn
+            </Button>
+            <CopyEmailButton
+              email={profile.email}
+              className="h-9 border-(--border-hairline) bg-(--bg-surface) text-(--text-primary) hover:border-(--border-hover) hover:bg-(--bg-subtle)"
+            />
           </div>
         </div>
 
