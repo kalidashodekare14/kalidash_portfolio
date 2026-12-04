@@ -1,5 +1,4 @@
 import { ExternalLink } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { experiences } from "@/data/experience";
 
 export function ExperienceSection() {
@@ -18,21 +17,31 @@ export function ExperienceSection() {
           </h2>
         </div>
 
-        <div className="space-y-6">
-          {experiences.map((item) => (
-            <article
-              key={item.id}
-              className="editorial-card overflow-hidden"
-            >
-              <div className="h-1 w-full bg-(--accent-primary)" aria-hidden="true" />
-              <div className="p-6 sm:p-8">
+        <div className="relative space-y-8 pl-7 sm:pl-10">
+          <div
+            aria-hidden="true"
+            className="absolute left-[12px] top-4 bottom-4 w-[2px] bg-(--border-hairline) sm:left-[16px]"
+          />
+
+          {experiences.map((item, index) => {
+            const isFeatured = item.featured ?? index === 0;
+
+            return (
+              <article key={item.id} className="relative editorial-card p-6 sm:p-8">
+                <span
+                  aria-hidden="true"
+                  className={`absolute -left-[23px] top-8 size-4 rounded-full sm:-left-[31px] sm:top-9 ${
+                    isFeatured
+                      ? "bg-(--accent-primary) ring-4 ring-(--accent-tint)"
+                      : "border-2 border-(--border-hairline) bg-(--bg-surface)"
+                  }`}
+                />
+
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                   <div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="font-display text-xl font-semibold tracking-tight text-(--text-primary) sm:text-2xl">
-                        {item.role}
-                      </h3>
-                    </div>
+                    <h3 className="font-display text-xl font-semibold tracking-tight text-(--text-primary) sm:text-2xl">
+                      {item.role}
+                    </h3>
                     <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-(--text-secondary)">
                       {item.companyUrl ? (
                         <a
@@ -48,16 +57,18 @@ export function ExperienceSection() {
                       ) : (
                         <span className="font-medium text-(--text-primary)">{item.company}</span>
                       )}
-                      <span className="text-(--border-hover)" aria-hidden="true">•</span>
-                      <span>{item.location}</span>
+                      <span className="text-(--border-hover)" aria-hidden="true">
+                        •
+                      </span>
+                      <span>
+                        {item.employmentType} • {item.location}
+                      </span>
                     </div>
                   </div>
-                  <Badge
-                    variant="outline"
-                    className="w-fit border-(--accent-edge) bg-(--accent-tint) px-3 py-1 font-mono text-[11px] text-(--accent-primary)"
-                  >
+
+                  <span className="inline-flex w-fit shrink-0 items-center rounded-full border border-(--accent-edge) bg-(--accent-tint) px-3 py-1 font-mono text-[11px] tracking-wide text-(--accent-primary)">
                     {item.period}
-                  </Badge>
+                  </span>
                 </div>
 
                 <p className="mt-5 max-w-3xl text-sm leading-relaxed text-(--text-secondary) sm:text-base">
@@ -66,27 +77,39 @@ export function ExperienceSection() {
 
                 <ul className="mt-6 space-y-3">
                   {item.highlights.map((highlight) => (
-                    <li key={highlight} className="flex gap-3 text-sm leading-relaxed text-(--text-secondary) sm:text-base">
-                      <span className="mt-2 size-1.5 shrink-0 rounded-full bg-(--accent-primary)" aria-hidden="true" />
+                    <li
+                      key={highlight}
+                      className="flex gap-3 text-sm leading-relaxed text-(--text-secondary) sm:text-base"
+                    >
+                      <span
+                        className="mt-2 size-1.5 shrink-0 rounded-full bg-(--accent-primary)"
+                        aria-hidden="true"
+                      />
                       <span>{highlight}</span>
                     </li>
                   ))}
                 </ul>
 
                 <div className="mt-6 flex flex-wrap gap-2 border-t border-(--border-hairline) pt-6">
-                  {item.stack.map((tech) => (
-                    <Badge
-                      key={tech}
-                      variant="outline"
-                      className="border-(--border-hairline) bg-(--bg-subtle) px-2.5 py-1 text-[11px] font-medium text-(--text-secondary)"
-                    >
-                      {tech}
-                    </Badge>
-                  ))}
+                  {item.stack.map((tech) => {
+                    const Icon = tech.icon;
+                    return (
+                      <span
+                        key={tech.name}
+                        className="inline-flex items-center gap-1.5 rounded-md border border-(--border-hairline) bg-(--bg-surface) px-3 py-1.5 text-xs font-medium text-(--text-primary)"
+                      >
+                        <Icon
+                          className="size-3.5 shrink-0 text-(--accent-primary)"
+                          aria-hidden="true"
+                        />
+                        <span>{tech.name}</span>
+                      </span>
+                    );
+                  })}
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

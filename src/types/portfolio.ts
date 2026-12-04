@@ -25,11 +25,13 @@ export interface ExperienceItem {
   role: string;
   company: string;
   companyUrl?: string;
+  employmentType: string;
   location: string;
   period: string;
   summary: string;
   highlights: string[];
-  stack: string[];
+  stack: TechItem[];
+  featured?: boolean;
 }
 
 export interface ProjectCaseStudy {

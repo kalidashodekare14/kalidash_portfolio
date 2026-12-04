@@ -1,3 +1,11 @@
+import { KeyRound, Package, ShieldCheck } from "lucide-react";
+import {
+  SiNestjs,
+  SiNextdotjs,
+  SiPostgresql,
+  SiPrisma,
+  SiTypescript,
+} from "react-icons/si";
 import type { ExperienceItem } from "@/types/portfolio";
 
 export const experiences: ExperienceItem[] = [
@@ -6,6 +14,7 @@ export const experiences: ExperienceItem[] = [
     role: "Full Stack Developer Intern",
     company: "AnantNetra Technologies Private Limited",
     companyUrl: "https://anantnetra.com",
+    employmentType: "Internship",
     location: "Remote",
     period: "June 2026 – October 2026",
     summary:
@@ -17,14 +26,15 @@ export const experiences: ExperienceItem[] = [
       "Built and maintained developer SDKs including @quantiqen/sdk and quantiqen-sdk-python to support platform integration.",
     ],
     stack: [
-      "TypeScript",
-      "Nest.js",
-      "PostgreSQL",
-      "Prisma",
-      "Next.js",
-      "EdDSA/JWT",
-      "RLS",
-      "SDK Development",
+      { name: "TypeScript", icon: SiTypescript },
+      { name: "Nest.js", icon: SiNestjs },
+      { name: "PostgreSQL", icon: SiPostgresql },
+      { name: "Prisma", icon: SiPrisma },
+      { name: "Next.js", icon: SiNextdotjs },
+      { name: "EdDSA/JWT", icon: KeyRound },
+      { name: "RLS", icon: ShieldCheck },
+      { name: "SDK Development", icon: Package },
     ],
+    featured: true,
   },
 ];
