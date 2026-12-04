@@ -2,31 +2,43 @@ import {
   SiDocker,
   SiExpress,
   SiGit,
+  SiGithub,
   SiJavascript,
   SiMongodb,
+  SiMongoose,
   SiNestjs,
   SiNextdotjs,
   SiNodedotjs,
   SiPostgresql,
+  SiPostman,
   SiPrisma,
   SiReact,
   SiReactquery,
   SiRedis,
   SiRedux,
+  SiRender,
   SiShadcnui,
   SiTailwindcss,
   SiTypescript,
   SiVercel,
 } from "react-icons/si";
-import { Cloud, KeyRound, Layers, ShieldCheck } from "lucide-react";
+import {
+  Cloud,
+  Database,
+  KeyRound,
+  Monitor,
+  Server,
+  ShieldCheck,
+  Workflow,
+  Wrench,
+} from "lucide-react";
 import type { TechCategory } from "@/types/portfolio";
 
 export const techCategories: TechCategory[] = [
   {
     id: "frontend",
-    title: "Frontend & UI Engineering",
-    description:
-      "Building responsive, accessible interfaces with modern React ecosystems and production-ready design systems.",
+    title: "Frontend",
+    icon: Monitor,
     items: [
       { name: "TypeScript", icon: SiTypescript },
       { name: "JavaScript", icon: SiJavascript },
@@ -34,38 +46,47 @@ export const techCategories: TechCategory[] = [
       { name: "React", icon: SiReact },
       { name: "Tailwind CSS", icon: SiTailwindcss },
       { name: "shadcn/ui", icon: SiShadcnui },
-      { name: "Redux", icon: SiRedux },
+      { name: "Redux Toolkit", icon: SiRedux },
       { name: "TanStack Query", icon: SiReactquery },
     ],
   },
   {
     id: "backend",
-    title: "Backend & Distributed Systems",
-    description:
-      "Designing reliable APIs, service boundaries, and backend workflows for scalable product systems.",
+    title: "Backend",
+    icon: Server,
     items: [
       { name: "Node.js", icon: SiNodedotjs },
       { name: "Nest.js", icon: SiNestjs },
       { name: "Express", icon: SiExpress },
       { name: "REST APIs", icon: Cloud },
       { name: "Redis", icon: SiRedis },
-      { name: "System Design", icon: Layers },
+      { name: "BullMQ", icon: Workflow },
+      { name: "Authentication", icon: KeyRound },
     ],
   },
   {
-    id: "data-devops",
-    title: "Databases, Auth & DevOps",
-    description:
-      "Managing data integrity, secure access, and delivery pipelines for production-grade applications.",
+    id: "database",
+    title: "Database",
+    icon: Database,
     items: [
       { name: "PostgreSQL", icon: SiPostgresql },
       { name: "Prisma", icon: SiPrisma },
       { name: "MongoDB", icon: SiMongodb },
-      { name: "Authentication", icon: KeyRound },
+      { name: "Mongoose", icon: SiMongoose },
       { name: "Security & RLS", icon: ShieldCheck },
-      { name: "Docker", icon: SiDocker },
+    ],
+  },
+  {
+    id: "tools",
+    title: "Tools",
+    icon: Wrench,
+    items: [
       { name: "Git", icon: SiGit },
+      { name: "GitHub", icon: SiGithub },
+      { name: "Docker", icon: SiDocker },
+      { name: "Postman", icon: SiPostman },
       { name: "Vercel", icon: SiVercel },
+      { name: "Render", icon: SiRender },
     ],
   },
 ];

@@ -19,31 +19,43 @@ export function TechStackSection() {
           </p>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-3">
-          {techCategories.map((category) => (
-            <article key={category.id} className="editorial-card flex h-full flex-col p-6">
-              <h3 className="font-display text-xl font-semibold tracking-tight text-(--text-primary)">
-                {category.title}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-(--text-secondary)">
-                {category.description}
-              </p>
-              <div className="mt-6 flex flex-wrap gap-2">
-                {category.items.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <div
-                      key={item.name}
-                      className="inline-flex items-center gap-2 rounded-full border border-(--border-hairline) bg-(--bg-surface) px-3 py-1.5 text-sm text-(--text-primary)"
-                    >
-                      <Icon className="size-4 text-(--accent-primary)" aria-hidden="true" />
-                      <span className="text-xs font-medium sm:text-sm">{item.name}</span>
-                    </div>
-                  );
-                })}
-              </div>
-            </article>
-          ))}
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          {techCategories.map((category) => {
+            const CategoryIcon = category.icon;
+
+            return (
+              <article key={category.id} className="editorial-card flex h-full flex-col p-6">
+                <div className="flex items-center gap-3">
+                  <span
+                    className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-(--accent-edge) bg-(--accent-tint) text-(--accent-primary)"
+                    aria-hidden="true"
+                  >
+                    <CategoryIcon className="size-4" />
+                  </span>
+                  <h3 className="font-display text-xl font-semibold tracking-tight text-(--text-primary)">
+                    {category.title}
+                  </h3>
+                </div>
+
+                <div className="mt-5 border-t border-(--border-hairline) pt-5">
+                  <div className="flex flex-wrap gap-2">
+                    {category.items.map((item) => {
+                      const Icon = item.icon;
+                      return (
+                        <div
+                          key={item.name}
+                          className="inline-flex items-center gap-2 rounded-full border border-(--border-hairline) bg-(--bg-surface) px-3 py-1.5 text-sm text-(--text-primary)"
+                        >
+                          <Icon className="size-4 text-(--accent-primary)" aria-hidden="true" />
+                          <span className="text-xs font-medium sm:text-sm">{item.name}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

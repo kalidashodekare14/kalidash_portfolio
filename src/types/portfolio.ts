@@ -62,7 +62,7 @@ export interface TechItem {
 export interface TechCategory {
   id: string;
   title: string;
-  description: string;
+  icon: IconComponent;
   items: TechItem[];
 }
 
