@@ -20,8 +20,7 @@ export function ContactSection() {
             Let’s build something valuable together
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-(--text-secondary)">
-            Open to full-time Full Stack and Frontend Software Developer roles. Reach out for
-            interviews, engineering discussions, or role opportunities.
+            Open to full-time Full Stack and Frontend Software Developer roles. Reach out regarding job opportunities, technical interviews, or engineering discussions.
           </p>
         </div>
 

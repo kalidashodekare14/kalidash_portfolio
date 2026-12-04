@@ -20,15 +20,18 @@ export function ContactForm() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const handleChange = (field: keyof ContactFormValues, value: string) => {
     setValues((prev) => ({ ...prev, [field]: value }));
     setErrors((prev) => ({ ...prev, [field]: undefined }));
+    setSubmitError(null);
   };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setSubmitted(false);
+    setSubmitError(null);
 
     const parsed = contactFormSchema.safeParse(values);
     if (!parsed.success) {
@@ -51,7 +54,7 @@ export function ContactForm() {
 
       if (!response.ok) {
         const data = (await response.json().catch(() => null)) as { error?: string } | null;
-        throw new Error(data?.error ?? "Unable to send message");
+        throw new Error(data?.error ?? "Unable to send your message right now. Please try again later.");
       }
 
       setValues(initialValues);
@@ -59,7 +62,9 @@ export function ContactForm() {
       setSubmitted(true);
       toast.success("Message sent successfully");
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Unable to send message");
+      const message = error instanceof Error ? error.message : "Unable to send your message right now. Please try again later.";
+      setSubmitError(message);
+      toast.error(message);
     } finally {
       setSubmitting(false);
     }
@@ -73,6 +78,15 @@ export function ContactForm() {
           role="status"
         >
           Thanks for reaching out. Your inquiry has been received, and I’ll get back to you soon.
+        </div>
+      ) : null}
+
+      {submitError ? (
+        <div
+          className="rounded-xl border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-sm text-[#991B1B] dark:border-[#7F1D1D] dark:bg-[#450A0A]/40 dark:text-[#FCA5A5]"
+          role="alert"
+        >
+          {submitError}
         </div>
       ) : null}
 
