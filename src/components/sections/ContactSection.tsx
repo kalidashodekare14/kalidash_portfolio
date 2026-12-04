@@ -1,6 +1,6 @@
 import { Mail, MapPin } from "lucide-react";
 import { SiGithub } from "react-icons/si";
-import { FaLinkedin } from "react-icons/fa6";
+import { FaLinkedin, FaWhatsapp } from "react-icons/fa6";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
 import { ContactForm } from "@/components/ContactForm";
 import { profile } from "@/data/profile";
@@ -47,6 +47,24 @@ export function ContactSection() {
                 </div>
               </div>
             </div>
+
+            <a
+              href="https://wa.me/+8801776046270"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="editorial-card flex items-center gap-4 p-5 transition-colors hover:border-(--border-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary)"
+              aria-label="Chat on WhatsApp"
+            >
+              <div className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-(--border-hairline) bg-(--bg-subtle) text-(--text-primary)">
+                <FaWhatsapp className="size-5" aria-hidden="true" />
+              </div>
+              <div>
+                <p className="font-mono text-xs tracking-[0.08em] text-(--text-secondary)">WHATSAPP</p>
+                <p className="mt-1 text-sm font-medium text-(--text-primary) sm:text-base">
+                  Direct chat (+880 1776-046270)
+                </p>
+              </div>
+            </a>
 
             <a
               href={profile.githubUrl}
