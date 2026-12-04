@@ -10,7 +10,7 @@ import { TechStackSection } from "@/components/sections/TechStackSection";
 
 export default function Home() {
   return (
-    <div id="top" className="min-h-full bg-[var(--bg-canvas)]">
+    <div id="top" className="min-h-full bg-(--bg-canvas)">
       <Navbar />
       <main>
         <HeroSection />

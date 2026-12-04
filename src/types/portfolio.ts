@@ -7,7 +7,7 @@ export interface HeroHighlightCard {
   eyebrow: string;
   title: string;
   description: string;
-  tags: string[];
+  tags: TechItem[];
   primaryAction?: {
     label: string;
     href: string;

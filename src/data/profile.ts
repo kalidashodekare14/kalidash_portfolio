@@ -1,3 +1,16 @@
+import { Bot, Layers, Network, Smartphone } from "lucide-react";
+import {
+  SiDocker,
+  SiElectron,
+  SiNestjs,
+  SiNextdotjs,
+  SiPostgresql,
+  SiPrisma,
+  SiReact,
+  SiShadcnui,
+  SiTailwindcss,
+  SiTypescript,
+} from "react-icons/si";
 import type { HeroHighlightCard } from "@/types/portfolio";
 
 export const profile = {
@@ -11,7 +24,7 @@ export const profile = {
   githubUrl: "https://github.com/kalidashodekare14",
   linkedinUrl: "https://www.linkedin.com/in/kalidashodekare14",
   resumePath: "/resume/Kalidash_Odekare_Resume.pdf",
-  portraitPath: "/images/kalidash-portrait.jpg",
+  portraitPath: "/images/image.jpg",
   availabilityLabel: "Open to Full Stack & Frontend Roles",
 } as const;
 
@@ -21,8 +34,16 @@ export const heroHighlightCards: HeroHighlightCard[] = [
     eyebrow: "Best Project",
     title: "ChangeRadar",
     description:
-      "Document change intelligence platform that tracks, diffs, and surfaces meaningful updates across evolving content.",
-    tags: ["Nest.js", "TypeScript", "PostgreSQL", "Prisma", "Next.js", "Tailwind CSS", "Shadcn"],
+      "A document change intelligence platform that tracks revisions, semantic diffs, and structured updates across evolving content.",
+    tags: [
+      { name: "Nest.js", icon: SiNestjs },
+      { name: "TypeScript", icon: SiTypescript },
+      { name: "PostgreSQL", icon: SiPostgresql },
+      { name: "Prisma", icon: SiPrisma },
+      { name: "Next.js", icon: SiNextdotjs },
+      { name: "Tailwind CSS", icon: SiTailwindcss },
+      { name: "Shadcn", icon: SiShadcnui },
+    ],
     primaryAction: {
       label: "Live Demo",
       href: "https://changeradar.example.com",
@@ -38,21 +59,28 @@ export const heroHighlightCards: HeroHighlightCard[] = [
     eyebrow: "Core Tech Skills",
     title: "Full-Stack Engineering",
     description:
-      "End-to-end product delivery across modern frontend interfaces, robust backend APIs, secure data layers, and deployment workflows.",
-    tags: ["Next.js", "React", "TypeScript", "Nest.js", "PostgreSQL", "Docker"],
+      "I build and deliver scalable full-stack web apps, type-safe APIs, relational and NoSQL data layers, and containerized workflows.",
+    tags: [
+      { name: "Next.js", icon: SiNextdotjs },
+      { name: "React", icon: SiReact },
+      { name: "TypeScript", icon: SiTypescript },
+      { name: "Nest.js", icon: SiNestjs },
+      { name: "PostgreSQL", icon: SiPostgresql },
+      { name: "Docker", icon: SiDocker },
+    ],
   },
   {
     id: "currently-learning",
     eyebrow: "Currently Learning",
     title: "Deepening Systems Expertise",
     description:
-      "Expanding into architecture patterns and product surfaces that support scalable, intelligent software systems.",
+      "Actively deepening high-scale system design, AI-assisted document and workflow intelligence, and cross-platform mobile and desktop apps.",
     tags: [
-      "System Design",
-      "AI Agents & Diffing",
-      "React Native",
-      "Electron",
-      "Distributed Queues",
+      { name: "System Design", icon: Network },
+      { name: "AI Agents & Diffing", icon: Bot },
+      { name: "React Native", icon: Smartphone },
+      { name: "Electron", icon: SiElectron },
+      { name: "Distributed Queues", icon: Layers },
     ],
   },
 ];

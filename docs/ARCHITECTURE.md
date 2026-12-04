@@ -67,7 +67,7 @@
 | `--status-open-bg` | `rgba(16, 185, 129, 0.12)` / `#6EE7B7` | Availability status badge |
 
 ### 3.3 Surface & Layout Rules
-- **Container Max-Width:** `max-w-6xl` (`1152px`) centered with `px-4 sm:px-8`.
+- **Shared Container Convention:** Keep `<section>` wrappers full-width for borders/background bands, and centralize inner layout width/spacing with a shared `.page-container` utility (`max-w-7xl` / `80rem`, centered, `px-4 sm:px-6 lg:px-8`). Reuse this container across navbar, sections, and footer instead of repeating width/padding classes.
 - **Section Rhythm:** `py-20 sm:py-24` with alternating `bg-canvas` and subtle `bg-subtle/50` bands separated by `1px` `border-hairline`.
 - **Card Elevation:** Flat `1px` border (`rounded-2xl`) with ultra-subtle shadow (`0 1px 2px rgba(0,0,0,0.03)`) and smooth `border-color` + `translateY(-1px)` hover feedback—no heavy neon glows.
 - **Hero Backdrop:** Soft, low-opacity ambient radial glow (`bg-hero-glow`) using existing accent tokens for a calm, uncluttered canvas in both light and dark modes.

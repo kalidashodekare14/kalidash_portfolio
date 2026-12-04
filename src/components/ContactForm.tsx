@@ -69,7 +69,7 @@ export function ContactForm() {
     <form onSubmit={handleSubmit} className="space-y-5" noValidate>
       {submitted ? (
         <div
-          className="rounded-xl border border-[var(--accent-edge)] bg-[var(--accent-tint)] px-4 py-3 text-sm text-[var(--text-primary)]"
+          className="rounded-xl border border-(--accent-edge) bg-(--accent-tint) px-4 py-3 text-sm text-(--text-primary)"
           role="status"
         >
           Thanks for reaching out. Your inquiry has been received, and I’ll get back to you soon.
@@ -77,7 +77,7 @@ export function ContactForm() {
       ) : null}
 
       <div className="space-y-2">
-        <label htmlFor="name" className="text-sm font-medium text-[var(--text-primary)]">
+        <label htmlFor="name" className="text-sm font-medium text-(--text-primary)">
           Name
         </label>
         <Input
@@ -86,7 +86,7 @@ export function ContactForm() {
           autoComplete="name"
           value={values.name}
           onChange={(e) => handleChange("name", e.target.value)}
-          className="h-11 border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus-visible:border-[var(--accent-primary)]"
+          className="h-11 border-(--border-hairline) bg-(--bg-surface) text-(--text-primary) placeholder:text-(--text-secondary) focus-visible:border-(--accent-primary)"
           placeholder="Your name"
           aria-invalid={Boolean(errors.name)}
           aria-describedby={errors.name ? "name-error" : undefined}
@@ -99,7 +99,7 @@ export function ContactForm() {
       </div>
 
       <div className="space-y-2">
-        <label htmlFor="email" className="text-sm font-medium text-[var(--text-primary)]">
+        <label htmlFor="email" className="text-sm font-medium text-(--text-primary)">
           Work Email
         </label>
         <Input
@@ -109,7 +109,7 @@ export function ContactForm() {
           autoComplete="email"
           value={values.email}
           onChange={(e) => handleChange("email", e.target.value)}
-          className="h-11 border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus-visible:border-[var(--accent-primary)]"
+          className="h-11 border-(--border-hairline) bg-(--bg-surface) text-(--text-primary) placeholder:text-(--text-secondary) focus-visible:border-(--accent-primary)"
           placeholder="you@company.com"
           aria-invalid={Boolean(errors.email)}
           aria-describedby={errors.email ? "email-error" : undefined}
@@ -122,7 +122,7 @@ export function ContactForm() {
       </div>
 
       <div className="space-y-2">
-        <label htmlFor="message" className="text-sm font-medium text-[var(--text-primary)]">
+        <label htmlFor="message" className="text-sm font-medium text-(--text-primary)">
           Role / Interview Details
         </label>
         <Textarea
@@ -130,7 +130,7 @@ export function ContactForm() {
           name="message"
           value={values.message}
           onChange={(e) => handleChange("message", e.target.value)}
-          className="min-h-32 border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus-visible:border-[var(--accent-primary)]"
+          className="min-h-32 border-(--border-hairline) bg-(--bg-surface) text-(--text-primary) placeholder:text-(--text-secondary) focus-visible:border-(--accent-primary)"
           placeholder="Share the role, team, or interview details..."
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "message-error" : undefined}
@@ -145,7 +145,7 @@ export function ContactForm() {
       <Button
         type="submit"
         disabled={submitting}
-        className="h-11 w-full bg-[var(--accent-primary)] text-white hover:bg-[var(--accent-hover)] disabled:opacity-60"
+        className="h-11 w-full bg-(--accent-primary) text-white hover:bg-(--accent-hover) disabled:opacity-60"
       >
         {submitting ? "Sending..." : "Send Inquiry"}
       </Button>

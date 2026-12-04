@@ -16,7 +16,7 @@ export function ThemeToggle() {
       <Button
         variant="outline"
         size="sm"
-        className="h-9 gap-2 border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)]"
+        className="h-9 gap-2 border-(--border-hairline) bg-(--bg-surface) text-(--text-secondary)"
         aria-label="Toggle color theme"
         disabled
       >
@@ -32,7 +32,7 @@ export function ThemeToggle() {
     <Button
       variant="outline"
       size="sm"
-      className="h-9 gap-2 border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--border-hover)] hover:bg-[var(--bg-subtle)]"
+      className="h-9 gap-2 border-(--border-hairline) bg-(--bg-surface) text-(--text-primary) hover:border-(--border-hover) hover:bg-(--bg-subtle)"
       onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
     >

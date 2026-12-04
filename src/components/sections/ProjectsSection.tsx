@@ -36,17 +36,17 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)] py-20 sm:py-24"
+      className="border-b border-(--border-hairline) bg-(--bg-canvas) py-20 sm:py-24"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-8">
+      <div className="page-container">
         <div className="mb-10">
-          <p className="font-mono text-sm tracking-[0.08em] text-[var(--accent-primary)]">
+          <p className="font-mono text-sm tracking-[0.08em] text-(--accent-primary)">
             03 / SELECTED SYSTEMS
           </p>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-(--text-primary) sm:text-4xl">
             Featured engineering projects
           </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)]">
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-(--text-secondary)">
             Production-minded systems and full-stack builds with clear architecture, practical
             tradeoffs, and measurable product value.
           </p>
@@ -55,13 +55,13 @@ export function ProjectsSection() {
         <div className="grid gap-6 lg:grid-cols-3">
           {featured.map((project) => (
             <article key={project.id} className="editorial-card flex h-full flex-col p-6">
-              <p className="font-mono text-xs tracking-[0.08em] text-[var(--accent-primary)]">
+              <p className="font-mono text-xs tracking-[0.08em] text-(--accent-primary)">
                 {project.category.toUpperCase()}
               </p>
-              <h3 className="mt-3 font-display text-xl font-semibold tracking-tight text-[var(--text-primary)]">
+              <h3 className="mt-3 font-display text-xl font-semibold tracking-tight text-(--text-primary)">
                 {project.title}
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+              <p className="mt-3 text-sm leading-relaxed text-(--text-secondary)">
                 {project.summary}
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
@@ -69,7 +69,7 @@ export function ProjectsSection() {
                   <Badge
                     key={tech}
                     variant="outline"
-                    className="border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)]"
+                    className="border-(--border-hairline) bg-(--bg-subtle) px-2.5 py-1 text-[11px] font-medium text-(--text-secondary)"
                   >
                     {tech}
                   </Badge>
@@ -79,7 +79,7 @@ export function ProjectsSection() {
                 <Button
                   variant="outline"
                   size="sm"
-                  className="h-9 gap-2 border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--border-hover)] hover:bg-[var(--bg-subtle)]"
+                  className="h-9 gap-2 border-(--border-hairline) bg-(--bg-surface) text-(--text-primary) hover:border-(--border-hover) hover:bg-(--bg-subtle)"
                   onClick={() => openProject(project)}
                   aria-label={`Open case study for ${project.title}`}
                 >
@@ -93,20 +93,20 @@ export function ProjectsSection() {
 
         <div className="mt-14">
           <div className="mb-6 flex items-center justify-between gap-4">
-            <h3 className="font-display text-xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-2xl">
+            <h3 className="font-display text-xl font-semibold tracking-tight text-(--text-primary) sm:text-2xl">
               Additional Full-Stack Builds
             </h3>
           </div>
           <div className="grid gap-4 md:grid-cols-3">
             {additional.map((project) => (
               <article key={project.id} className="editorial-card flex h-full flex-col p-5">
-                <p className="font-mono text-[11px] tracking-[0.08em] text-[var(--accent-primary)]">
+                <p className="font-mono text-[11px] tracking-[0.08em] text-(--accent-primary)">
                   {project.category.toUpperCase()}
                 </p>
-                <h4 className="mt-2 font-display text-lg font-semibold tracking-tight text-[var(--text-primary)]">
+                <h4 className="mt-2 font-display text-lg font-semibold tracking-tight text-(--text-primary)">
                   {project.title}
                 </h4>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                <p className="mt-2 text-sm leading-relaxed text-(--text-secondary)">
                   {project.summary}
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2">
@@ -114,7 +114,7 @@ export function ProjectsSection() {
                     <Badge
                       key={tech}
                       variant="outline"
-                      className="border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2 py-0.5 text-[10px] font-medium text-[var(--text-secondary)]"
+                      className="border-(--border-hairline) bg-(--bg-subtle) px-2 py-0.5 text-[10px] font-medium text-(--text-secondary)"
                     >
                       {tech}
                     </Badge>
@@ -124,7 +124,7 @@ export function ProjectsSection() {
                   <button
                     type="button"
                     onClick={() => openProject(project)}
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent-primary)] underline-offset-4 hover:text-[var(--accent-hover)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-(--accent-primary) underline-offset-4 hover:text-(--accent-hover) hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary)"
                     aria-label={`Open case study for ${project.title}`}
                   >
                     View Case Study
