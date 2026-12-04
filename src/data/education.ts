@@ -21,15 +21,6 @@ export const education: EducationItem[] = [
 
 export const training: EducationItem[] = [
   {
-    id: "ph-complete-web-development",
-    degree: "Complete Web Development Course With Jhankar Mahbub",
-    institution: "Programming Hero",
-    status: "completed",
-    statusLabel: "Completed • 2024",
-    description:
-      "Completed intensive full-stack web development training covering modern JavaScript, React, Node.js, Express, MongoDB, authentication, and responsive UI engineering.",
-  },
-  {
     id: "ph-next-level-ai-engineering",
     degree: "Next Level Software Development with AI Engineering",
     institution: "Programming Hero",
@@ -37,5 +28,14 @@ export const training: EducationItem[] = [
     statusLabel: "Active • 2026",
     description:
       "Advancing through an intensive TypeScript-based bootcamp focused on multi-tenant SaaS architecture, PostgreSQL, Redis, system design, AI engineering (RAG, LangChain, Multi-Agent systems), and Docker/AWS deployment.",
+  },
+  {
+    id: "ph-complete-web-development",
+    degree: "Complete Web Development Course With Jhankar Mahbub",
+    institution: "Programming Hero",
+    status: "completed",
+    statusLabel: "Completed • 2024",
+    description:
+      "Completed intensive frontend and MERN stack web development training covering modern JavaScript, React, Tailwind CSS, Node.js, Express, MongoDB, authentication, and responsive UI engineering.",
   },
 ];
