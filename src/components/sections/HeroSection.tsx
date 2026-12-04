@@ -1,3 +1,5 @@
+"use client";
+
 import { ArrowRight, Briefcase, ExternalLink } from "lucide-react";
 import { SiGithub } from "react-icons/si";
 import { FaLinkedin } from "react-icons/fa6";
@@ -6,6 +8,7 @@ import { CaseStudyTrigger } from "@/components/CaseStudyTrigger";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
 import { TechBadge } from "@/components/TechBadge";
 import { heroHighlightCards, profile } from "@/data/profile";
+import { handleSectionLinkClick } from "@/lib/scroll";
 
 export function HeroSection() {
   return (
@@ -37,7 +40,13 @@ export function HeroSection() {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Button
               className="h-11 gap-2 bg-(--accent-primary) px-5 text-white hover:bg-(--accent-hover)"
-              render={<a href="#projects" aria-label="View engineering projects" />}
+              render={
+                <a
+                  href="#projects"
+                  aria-label="View engineering projects"
+                  onClick={(event) => handleSectionLinkClick(event, "projects")}
+                />
+              }
             >
               View Engineering Projects
               <ArrowRight className="size-4" />
@@ -45,7 +54,13 @@ export function HeroSection() {
             <Button
               variant="outline"
               className="h-11 gap-2 border-(--border-hairline) bg-(--bg-surface) px-5 text-(--text-primary) hover:border-(--border-hover) hover:bg-(--bg-subtle)"
-              render={<a href="#experience" aria-label="View work experience" />}
+              render={
+                <a
+                  href="#experience"
+                  aria-label="View work experience"
+                  onClick={(event) => handleSectionLinkClick(event, "experience")}
+                />
+              }
             >
               <Briefcase className="size-4" />
               Work Experience
@@ -144,6 +159,12 @@ export function HeroSection() {
                           <a
                             href={card.secondaryAction.href ?? "#projects"}
                             aria-label={`${card.secondaryAction.label} for ${card.title}`}
+                            onClick={(event) => {
+                              const href = card.secondaryAction?.href ?? "#projects";
+                              if (href.startsWith("#")) {
+                                handleSectionLinkClick(event, href.slice(1));
+                              }
+                            }}
                           />
                         }
                       >

@@ -4,7 +4,7 @@ export function TechStackSection() {
   return (
     <section
       id="tech-stack"
-      className="border-b border-(--border-hairline) bg-(--bg-subtle)/35 py-20 sm:py-24"
+      className="scroll-mt-24 border-b border-(--border-hairline) bg-(--bg-subtle)/35 py-20 sm:py-24"
     >
       <div className="page-container">
         <div className="mb-10">

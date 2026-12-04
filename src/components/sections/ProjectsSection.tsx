@@ -36,7 +36,7 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="border-b border-(--border-hairline) bg-(--bg-canvas) py-20 sm:py-24"
+      className="scroll-mt-24 border-b border-(--border-hairline) bg-(--bg-canvas) py-20 sm:py-24"
     >
       <div className="page-container">
         <div className="mb-10">

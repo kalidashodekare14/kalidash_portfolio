@@ -14,6 +14,7 @@ import {
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { ResumeDownloadButton } from "@/components/ResumeDownloadButton";
 import { profile } from "@/data/profile";
+import { handleSectionLinkClick } from "@/lib/scroll";
 
 const navLinks = [
   { label: "About", href: "#about" },
@@ -37,6 +38,7 @@ export function Navbar() {
           href="#top"
           className="font-display text-xl font-bold tracking-tight text-(--text-primary)"
           aria-label="Kalidash home"
+          onClick={(event) => handleSectionLinkClick(event, "top")}
         >
           Kalidash<span className="text-(--accent-primary)">.</span>
         </a>
@@ -47,6 +49,7 @@ export function Navbar() {
               key={link.href}
               href={link.href}
               className="rounded-md px-3 py-2 text-sm font-medium text-(--text-secondary) transition-colors hover:bg-(--bg-subtle) hover:text-(--text-primary) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary)"
+              onClick={(event) => handleSectionLinkClick(event, link.href.slice(1))}
             >
               {link.label}
             </a>
@@ -95,6 +98,9 @@ export function Navbar() {
                       <a
                         href={link.href}
                         className="rounded-md px-3 py-2.5 text-sm font-medium text-(--text-secondary) transition-colors hover:bg-(--bg-subtle) hover:text-(--text-primary) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary)"
+                        onClick={(event) =>
+                          handleSectionLinkClick(event, link.href.slice(1), () => setOpen(false))
+                        }
                       />
                     }
                   >
