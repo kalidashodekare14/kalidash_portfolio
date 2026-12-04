@@ -10,7 +10,7 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="border-b border-(--border-hairline) bg-(--bg-canvas) py-20 sm:py-24"
+      className="scroll-mt-24 border-b border-(--border-hairline) bg-(--bg-canvas) py-20 sm:py-24"
     >
       <div className="page-container">
         <div className="mb-10">
@@ -37,14 +37,14 @@ export function AboutSection() {
               </p>
             </div>
 
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               <div className="editorial-card p-4">
                 <div className="flex items-center gap-2 text-(--text-secondary)">
                   <Briefcase className="size-4 text-(--accent-primary)" />
                   <span className="font-mono text-xs tracking-wide">ROLE FOCUS</span>
                 </div>
                 <p className="mt-3 text-sm font-medium leading-snug text-(--text-primary)">
-                  Full Stack &amp; Frontend Software Developer
+                  Full Stack Developer
                 </p>
               </div>
               <div className="editorial-card p-4">
@@ -65,12 +65,12 @@ export function AboutSection() {
                   <p className="min-w-0 text-sm font-medium leading-snug text-(--text-primary) wrap-anywhere">
                     {profile.email}
                   </p>
-                  <CopyEmailButton
+                  {/* <CopyEmailButton
                     email={profile.email}
                     label="Copy"
                     size="sm"
                     className="h-8 shrink-0 border-(--border-hairline) bg-(--bg-surface) text-(--text-primary) hover:border-(--border-hover) hover:bg-(--bg-subtle)"
-                  />
+                  /> */}
                 </div>
               </div>
             </div>
