@@ -2,7 +2,7 @@
 
 import { ExternalLink } from "lucide-react";
 import { SiGithub } from "react-icons/si";
-import { Badge } from "@/components/ui/badge";
+import { TechBadge } from "@/components/TechBadge";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -86,13 +86,7 @@ export function ProjectCaseStudyModal({
               </h3>
               <div className="mt-3 flex flex-wrap gap-2">
                 {project.stack.map((tech) => (
-                  <Badge
-                    key={tech}
-                    variant="outline"
-                    className="border-(--border-hairline) bg-(--bg-subtle) px-2.5 py-1 text-[11px] font-medium text-(--text-secondary)"
-                  >
-                    {tech}
-                  </Badge>
+                  <TechBadge key={tech.name} tech={tech} />
                 ))}
               </div>
             </section>

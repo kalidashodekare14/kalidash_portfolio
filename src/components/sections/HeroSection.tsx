@@ -4,6 +4,7 @@ import { FaLinkedin } from "react-icons/fa6";
 import { Button } from "@/components/ui/button";
 import { CaseStudyTrigger } from "@/components/CaseStudyTrigger";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
+import { TechBadge } from "@/components/TechBadge";
 import { heroHighlightCards, profile } from "@/data/profile";
 
 export function HeroSection() {
@@ -104,21 +105,9 @@ export function HeroSection() {
                 {card.description}
               </p>
               <div className="mt-5 flex flex-wrap gap-2">
-                {card.tags.map((tag) => {
-                  const Icon = tag.icon;
-                  return (
-                    <span
-                      key={tag.name}
-                      className="inline-flex items-center gap-1.5 rounded-md border border-(--accent-edge) bg-(--accent-tint) px-2.5 py-1.5 text-xs font-medium text-(--text-primary)"
-                    >
-                      <Icon
-                        className="size-3.5 shrink-0 text-(--accent-primary)"
-                        aria-hidden="true"
-                      />
-                      <span>{tag.name}</span>
-                    </span>
-                  );
-                })}
+                {card.tags.map((tag) => (
+                  <TechBadge key={tag.name} tech={tag} />
+                ))}
               </div>
               {(card.primaryAction || card.secondaryAction) && (
                 <div className="mt-auto flex flex-wrap gap-2 pt-6">

@@ -1,4 +1,5 @@
 import { ExternalLink } from "lucide-react";
+import { TechBadge } from "@/components/TechBadge";
 import { experiences } from "@/data/experience";
 
 export function ExperienceSection() {
@@ -91,21 +92,9 @@ export function ExperienceSection() {
                 </ul>
 
                 <div className="mt-6 flex flex-wrap gap-2 border-t border-(--border-hairline) pt-6">
-                  {item.stack.map((tech) => {
-                    const Icon = tech.icon;
-                    return (
-                      <span
-                        key={tech.name}
-                        className="inline-flex items-center gap-1.5 rounded-md border border-(--border-hairline) bg-(--bg-surface) px-3 py-1.5 text-xs font-medium text-(--text-primary)"
-                      >
-                        <Icon
-                          className="size-3.5 shrink-0 text-(--accent-primary)"
-                          aria-hidden="true"
-                        />
-                        <span>{tech.name}</span>
-                      </span>
-                    );
-                  })}
+                  {item.stack.map((tech) => (
+                    <TechBadge key={tech.name} tech={tech} />
+                  ))}
                 </div>
               </article>
             );

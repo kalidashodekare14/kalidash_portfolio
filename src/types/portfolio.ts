@@ -47,7 +47,7 @@ export interface ProjectItem {
   featured: boolean;
   summary: string;
   impact?: string;
-  stack: string[];
+  stack: TechItem[];
   caseStudy: ProjectCaseStudy;
   liveUrl?: string;
   githubUrl?: string;

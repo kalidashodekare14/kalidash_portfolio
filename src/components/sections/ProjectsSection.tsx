@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { TechBadge } from "@/components/TechBadge";
 import { Button } from "@/components/ui/button";
 import { ProjectCaseStudyModal } from "@/components/modals/ProjectCaseStudyModal";
 import { projects } from "@/data/projects";
@@ -66,13 +66,7 @@ export function ProjectsSection() {
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {project.stack.map((tech) => (
-                  <Badge
-                    key={tech}
-                    variant="outline"
-                    className="border-(--border-hairline) bg-(--bg-subtle) px-2.5 py-1 text-[11px] font-medium text-(--text-secondary)"
-                  >
-                    {tech}
-                  </Badge>
+                  <TechBadge key={tech.name} tech={tech} />
                 ))}
               </div>
               <div className="mt-6 pt-2">
@@ -111,13 +105,7 @@ export function ProjectsSection() {
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {project.stack.slice(0, 4).map((tech) => (
-                    <Badge
-                      key={tech}
-                      variant="outline"
-                      className="border-(--border-hairline) bg-(--bg-subtle) px-2 py-0.5 text-[10px] font-medium text-(--text-secondary)"
-                    >
-                      {tech}
-                    </Badge>
+                    <TechBadge key={tech.name} tech={tech} />
                   ))}
                 </div>
                 <div className="mt-5 pt-1">

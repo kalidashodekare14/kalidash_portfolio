@@ -1,3 +1,19 @@
+import { KeyRound, ShieldCheck } from "lucide-react";
+import {
+  SiDocker,
+  SiExpress,
+  SiMongodb,
+  SiNestjs,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiPostgresql,
+  SiPrisma,
+  SiReact,
+  SiRedis,
+  SiShadcnui,
+  SiTailwindcss,
+  SiTypescript,
+} from "react-icons/si";
 import type { ProjectItem } from "@/types/portfolio";
 
 export const projects: ProjectItem[] = [
@@ -9,7 +25,15 @@ export const projects: ProjectItem[] = [
     summary:
       "A document change intelligence platform that detects, diffs, and highlights meaningful content updates so teams can track what changed and why it matters.",
     impact: "Turns noisy document edits into actionable, reviewable change insights.",
-    stack: ["Nest.js", "TypeScript", "PostgreSQL", "Prisma", "Next.js", "Tailwind CSS", "Shadcn"],
+    stack: [
+      { name: "Nest.js", icon: SiNestjs },
+      { name: "TypeScript", icon: SiTypescript },
+      { name: "PostgreSQL", icon: SiPostgresql },
+      { name: "Prisma", icon: SiPrisma },
+      { name: "Next.js", icon: SiNextdotjs },
+      { name: "Tailwind CSS", icon: SiTailwindcss },
+      { name: "Shadcn", icon: SiShadcnui },
+    ],
     liveUrl: "https://changeradar.example.com",
     githubUrl: "https://github.com/kalidashodekare14/changeradar",
     caseStudy: {
@@ -35,7 +59,15 @@ export const projects: ProjectItem[] = [
     summary:
       "A production multi-tenant security and data intelligence platform focused on secure tenant isolation, authenticated access, and developer-friendly integrations.",
     impact: "Supported secure production workflows for tenant-aware data and platform access.",
-    stack: ["Nest.js", "TypeScript", "PostgreSQL", "Prisma", "Next.js", "EdDSA/JWT", "RLS"],
+    stack: [
+      { name: "Nest.js", icon: SiNestjs },
+      { name: "TypeScript", icon: SiTypescript },
+      { name: "PostgreSQL", icon: SiPostgresql },
+      { name: "Prisma", icon: SiPrisma },
+      { name: "Next.js", icon: SiNextdotjs },
+      { name: "EdDSA/JWT", icon: KeyRound },
+      { name: "RLS", icon: ShieldCheck },
+    ],
     caseStudy: {
       problem:
         "Multi-tenant security platforms need strict data isolation, reliable authentication, and integration surfaces without compromising developer velocity.",
@@ -59,7 +91,14 @@ export const projects: ProjectItem[] = [
     summary:
       "A backend system designed for event-driven workflows and high-concurrency API traffic, emphasizing reliability, data integrity, and scalable service patterns.",
     impact: "Built for consistent API behavior under concurrent event and booking workloads.",
-    stack: ["Node.js", "Nest.js", "TypeScript", "PostgreSQL", "Redis", "Docker"],
+    stack: [
+      { name: "Node.js", icon: SiNodedotjs },
+      { name: "Nest.js", icon: SiNestjs },
+      { name: "TypeScript", icon: SiTypescript },
+      { name: "PostgreSQL", icon: SiPostgresql },
+      { name: "Redis", icon: SiRedis },
+      { name: "Docker", icon: SiDocker },
+    ],
     caseStudy: {
       problem:
         "Event platforms face bursty traffic, concurrent state changes, and consistency challenges when many users interact with time-sensitive resources.",
@@ -82,7 +121,13 @@ export const projects: ProjectItem[] = [
     featured: false,
     summary:
       "A full-stack support platform connecting people who need help with responders through structured requests and communication flows.",
-    stack: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS"],
+    stack: [
+      { name: "React", icon: SiReact },
+      { name: "Node.js", icon: SiNodedotjs },
+      { name: "Express", icon: SiExpress },
+      { name: "MongoDB", icon: SiMongodb },
+      { name: "Tailwind CSS", icon: SiTailwindcss },
+    ],
     caseStudy: {
       problem:
         "Ad-hoc support requests are hard to track, prioritize, and resolve when communication is fragmented across channels.",
@@ -105,7 +150,13 @@ export const projects: ProjectItem[] = [
     featured: false,
     summary:
       "A pet adoption platform that streamlines listings, discovery, and adoption inquiries with a clean full-stack experience.",
-    stack: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Tailwind CSS"],
+    stack: [
+      { name: "Next.js", icon: SiNextdotjs },
+      { name: "TypeScript", icon: SiTypescript },
+      { name: "Node.js", icon: SiNodedotjs },
+      { name: "PostgreSQL", icon: SiPostgresql },
+      { name: "Tailwind CSS", icon: SiTailwindcss },
+    ],
     caseStudy: {
       problem:
         "Pet adoption listings often lack clear information flow, making it difficult for adopters to discover pets and for shelters to manage inquiries.",
@@ -128,7 +179,13 @@ export const projects: ProjectItem[] = [
     featured: false,
     summary:
       "A healthcare clinic portal for managing appointments, patient-facing information, and operational workflows through a streamlined web interface.",
-    stack: ["React", "Node.js", "Express", "PostgreSQL", "Tailwind CSS"],
+    stack: [
+      { name: "React", icon: SiReact },
+      { name: "Node.js", icon: SiNodedotjs },
+      { name: "Express", icon: SiExpress },
+      { name: "PostgreSQL", icon: SiPostgresql },
+      { name: "Tailwind CSS", icon: SiTailwindcss },
+    ],
     caseStudy: {
       problem:
         "Clinic operations and patient interactions can become inefficient when scheduling, information, and communication are handled manually.",
