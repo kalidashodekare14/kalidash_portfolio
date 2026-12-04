@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -36,11 +37,21 @@ export function Navbar() {
       >
         <a
           href="#top"
-          className="font-display text-xl font-bold tracking-tight text-(--text-primary)"
+          className="inline-flex items-center gap-2 font-display text-xl font-bold tracking-tight text-(--text-primary)"
           aria-label="Kalidash home"
           onClick={(event) => handleSectionLinkClick(event, "top")}
         >
-          Kalidash<span className="text-(--accent-primary)">.</span>
+          <Image
+            src="/logo.png"
+            alt="Kalidash logo"
+            width={36}
+            height={36}
+            className="size-9 rounded-lg object-contain"
+            priority
+          />
+          <span>
+            Kalidash<span className="text-(--accent-primary)">.</span>
+          </span>
         </a>
 
         <div className="hidden items-center gap-1 md:flex">
@@ -87,7 +98,18 @@ export function Navbar() {
             >
               <SheetHeader className="border-b border-(--border-hairline) pb-4">
                 <SheetTitle className="font-display text-lg font-bold tracking-tight text-(--text-primary)">
-                  Kalidash<span className="text-(--accent-primary)">.</span>
+                  <span className="inline-flex items-center gap-2">
+                    <Image
+                      src="/logo.png"
+                      alt="Kalidash logo"
+                      width={32}
+                      height={32}
+                      className="size-8 rounded-lg object-contain"
+                    />
+                    <span>
+                      Kalidash<span className="text-(--accent-primary)">.</span>
+                    </span>
+                  </span>
                 </SheetTitle>
               </SheetHeader>
               <div className="flex flex-col gap-1 px-4">
