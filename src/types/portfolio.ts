@@ -71,5 +71,6 @@ export interface EducationItem {
   degree: string;
   institution: string;
   period?: string;
+  status: "active" | "completed";
   description: string;
 }

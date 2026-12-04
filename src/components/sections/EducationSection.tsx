@@ -1,5 +1,21 @@
 import { GraduationCap } from "lucide-react";
 import { education } from "@/data/education";
+import { cn } from "@/lib/utils";
+
+const statusConfig = {
+  active: {
+    label: "Active • Pursuing",
+    badgeClass:
+      "border-(--accent-edge) bg-(--accent-tint) text-(--accent-primary)",
+    dotClass: "bg-(--accent-primary)",
+  },
+  completed: {
+    label: "Completed",
+    badgeClass:
+      "border-(--border-hairline) bg-(--bg-subtle) text-(--text-secondary)",
+    dotClass: "bg-(--text-secondary)",
+  },
+} as const;
 
 export function EducationSection() {
   return (
@@ -17,18 +33,57 @@ export function EducationSection() {
           </h2>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2">
-          {education.map((item) => (
-            <article key={item.id} className="editorial-card p-6 sm:p-7">
-              <div className="flex items-start gap-4">
-                <div className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-(--accent-edge) bg-(--accent-tint) text-(--accent-primary)">
-                  <GraduationCap className="size-5" aria-hidden="true" />
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          {education.map((item) => {
+            const status = statusConfig[item.status];
+            const isActive = item.status === "active";
+
+            return (
+              <article
+                key={item.id}
+                className={cn(
+                  "editorial-card relative flex h-full flex-col overflow-hidden p-6 sm:p-7",
+                  isActive && "border-(--accent-edge)",
+                )}
+              >
+                {isActive ? (
+                  <div
+                    className="absolute inset-x-0 top-0 h-1 bg-(--accent-primary)"
+                    aria-hidden="true"
+                  />
+                ) : null}
+
+                <div className="flex items-start justify-between gap-4">
+                  <div
+                    className={cn(
+                      "flex size-11 shrink-0 items-center justify-center rounded-xl border text-(--accent-primary)",
+                      isActive
+                        ? "border-(--accent-edge) bg-(--accent-tint)"
+                        : "border-(--border-hairline) bg-(--bg-subtle)",
+                    )}
+                  >
+                    <GraduationCap className="size-5" aria-hidden="true" />
+                  </div>
+
+                  <span
+                    className={cn(
+                      "inline-flex shrink-0 items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11px] font-medium tracking-wide",
+                      status.badgeClass,
+                    )}
+                  >
+                    <span
+                      className={cn("size-1.5 rounded-full", status.dotClass)}
+                      aria-hidden="true"
+                    />
+                    {status.label}
+                  </span>
                 </div>
-                <div>
+
+                <div className="mt-6 flex flex-1 flex-col">
                   <h3 className="font-display text-xl font-semibold tracking-tight text-(--text-primary)">
                     {item.degree}
                   </h3>
-                  <p className="mt-1 text-sm font-medium text-(--text-secondary)">
+                  <p className="mt-2 text-sm font-medium text-(--text-secondary)">
                     {item.institution}
                   </p>
                   {item.period ? (
@@ -36,13 +91,13 @@ export function EducationSection() {
                       {item.period}
                     </p>
                   ) : null}
+                  <p className="mt-4 text-sm leading-relaxed text-(--text-secondary) sm:text-base">
+                    {item.description}
+                  </p>
                 </div>
-              </div>
-              <p className="mt-5 text-sm leading-relaxed text-(--text-secondary) sm:text-base">
-                {item.description}
-              </p>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
