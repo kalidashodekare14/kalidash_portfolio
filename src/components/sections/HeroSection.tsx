@@ -19,13 +19,13 @@ export function HeroSection() {
       <div className="bg-hero-glow pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="page-container relative py-20 sm:py-24 lg:py-28">
         <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-(--accent-edge) bg-(--accent-tint) px-3 py-1 text-xs font-medium text-(--accent-primary)">
+          {/* <div className="inline-flex items-center gap-2 rounded-full border border-(--accent-edge) bg-(--accent-tint) px-3 py-1 text-xs font-medium text-(--accent-primary)">
             <span
               className="size-2 rounded-full bg-(--status-open-fg)"
               aria-hidden="true"
             />
             <span className="font-mono tracking-wide">{profile.availabilityLabel}</span>
-          </div>
+          </div> */}
 
           <h1 className="mt-6 font-display text-4xl font-bold tracking-tight text-(--text-primary) sm:text-5xl lg:text-6xl">
             {profile.name}

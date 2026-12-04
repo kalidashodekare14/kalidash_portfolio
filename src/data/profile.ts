@@ -1,9 +1,12 @@
-import { Bot, Layers, Network, Smartphone } from "lucide-react";
+import { Bot, DatabaseZap, Network } from "lucide-react";
 import {
   SiDocker,
-  SiElectron,
+  SiDrizzle,
+  SiExpress,
+  SiLangchain,
   SiNestjs,
   SiNextdotjs,
+  SiNodedotjs,
   SiPostgresql,
   SiPrisma,
   SiReact,
@@ -15,15 +18,15 @@ import type { HeroHighlightCard } from "@/types/portfolio";
 
 export const profile = {
   name: "Kalidash Odekare",
-  role: "Full Stack & Frontend Software Developer",
+  role: "Full Stack Developer",
   headline: "Kalidash Odekare Full Stack Developer",
   valueProposition:
-    "I design and ship full-stack products with strong frontend polish, secure backend architecture, and maintainable system design—focused on full-time engineering roles where ownership and quality matter.",
+    "I build end-to-end web applications, bringing together intuitive interfaces, reliable backend systems, and thoughtful engineering to solve problems through practical software.",
   email: "kalidashodekare14@gmail.com",
   location: "Dinajpur, Bangladesh",
   githubUrl: "https://github.com/kalidashodekare14",
-  linkedinUrl: "https://www.linkedin.com/in/kalidashodekare14",
-  resumePath: "/resume/Kalidash_Odekare_Resume.pdf",
+  linkedinUrl: "https://www.linkedin.com/in/kalidash-odekare-webdev",
+  resumePath: "/resume/resume.pdf",
   portraitPath: "/images/image.jpg",
   availabilityLabel: "Open to Full Stack & Frontend Roles",
 } as const;
@@ -59,28 +62,31 @@ export const heroHighlightCards: HeroHighlightCard[] = [
     eyebrow: "Core Tech Skills",
     title: "Full-Stack Engineering",
     description:
-      "I build and deliver scalable full-stack web apps, type-safe APIs, relational and NoSQL data layers, and containerized workflows.",
+      "End-to-end development of responsive web interfaces, type-safe APIs, and reliable relational data layers built for production.",
     tags: [
       { name: "Next.js", icon: SiNextdotjs },
       { name: "React", icon: SiReact },
       { name: "TypeScript", icon: SiTypescript },
       { name: "Nest.js", icon: SiNestjs },
+      { name: "Express", icon: SiExpress },
+      { name: "Node.js", icon: SiNodedotjs },
       { name: "PostgreSQL", icon: SiPostgresql },
-      { name: "Docker", icon: SiDocker },
+      { name: "Prisma", icon: SiPrisma },
     ],
   },
   {
     id: "currently-learning",
     eyebrow: "Currently Learning",
-    title: "Deepening Systems Expertise",
+    title: "AI Engineering & System Design",
     description:
-      "Actively deepening high-scale system design, AI-assisted document and workflow intelligence, and cross-platform mobile and desktop apps.",
+      "Advancing through Programming Hero Next Level with focus on AI engineering, RAG & multi-agent systems, system design, and production DevOps.",
     tags: [
+      { name: "RAG & LangChain", icon: SiLangchain },
+      { name: "Multi-Agent Systems", icon: Bot },
+      { name: "Vector Database", icon: DatabaseZap },
+      { name: "Drizzle ORM", icon: SiDrizzle },
       { name: "System Design", icon: Network },
-      { name: "AI Agents & Diffing", icon: Bot },
-      { name: "React Native", icon: Smartphone },
-      { name: "Electron", icon: SiElectron },
-      { name: "Distributed Queues", icon: Layers },
+      { name: "Docker & CI/CD", icon: SiDocker },
     ],
   },
 ];

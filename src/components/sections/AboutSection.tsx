@@ -22,23 +22,25 @@ export function AboutSection() {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-7">
             <h2 className="font-display text-3xl font-bold tracking-tight text-(--text-primary) sm:text-4xl">
-              Full-stack ownership with a product and system mindset.
+              Production-minded full-stack developer with end-to-end ownership.
             </h2>
             <div className="mt-6 space-y-4 text-base leading-relaxed text-(--text-secondary)">
               <p>
-                I&apos;m {profile.name}, a {profile.role} who takes end-to-end ownership across
-                polished frontend UI, type-safe backend APIs, and reliable relational and NoSQL
-                databases.
+                I&apos;m Kalidash Odekare, a Full Stack Developer specializing in building
+                end-to-end web applications with Next.js, TypeScript, Node.js/NestJS, and
+                PostgreSQL. From responsive user interfaces to multi-tenant APIs and secure data
+                layers, I focus on shipping reliable, maintainable software.
               </p>
               <p>
-                I build with clean architecture, secure defaults, and maintainable code, and I&apos;m
-                ready to contribute in a full-time Full Stack or Frontend engineering role where
-                quality and ownership matter.
+                Having delivered production platforms and developer SDKs in real-world engineering
+                environments, I bring strong ownership, clean architecture habits, and fast
+                execution—and I&apos;m currently open to full-time Full Stack or Frontend Software
+                Developer roles.
               </p>
             </div>
 
-            <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              <div className="editorial-card p-4">
+            <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1.45fr]">
+              <div className="editorial-card min-w-0 p-4">
                 <div className="flex items-center gap-2 text-(--text-secondary)">
                   <Briefcase className="size-4 text-(--accent-primary)" />
                   <span className="font-mono text-xs tracking-wide">ROLE FOCUS</span>
@@ -47,7 +49,7 @@ export function AboutSection() {
                   Full Stack Developer
                 </p>
               </div>
-              <div className="editorial-card p-4">
+              <div className="editorial-card min-w-0 p-4">
                 <div className="flex items-center gap-2 text-(--text-secondary)">
                   <MapPin className="size-4 text-(--accent-primary)" />
                   <span className="font-mono text-xs tracking-wide">LOCATION</span>
@@ -56,13 +58,13 @@ export function AboutSection() {
                   {profile.location}
                 </p>
               </div>
-              <div className="editorial-card p-4 sm:col-span-2 lg:col-span-1">
+              <div className="editorial-card min-w-0 p-4 sm:col-span-2 lg:col-span-1">
                 <div className="flex items-center gap-2 text-(--text-secondary)">
                   <Mail className="size-4 text-(--accent-primary)" />
                   <span className="font-mono text-xs tracking-wide">EMAIL</span>
                 </div>
-                <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="min-w-0 text-sm font-medium leading-snug text-(--text-primary) wrap-anywhere">
+                <div className="mt-3">
+                  <p className="text-[13px] font-medium leading-snug tracking-[-0.01em] text-(--text-primary) sm:text-sm sm:tracking-normal sm:whitespace-nowrap">
                     {profile.email}
                   </p>
                   {/* <CopyEmailButton

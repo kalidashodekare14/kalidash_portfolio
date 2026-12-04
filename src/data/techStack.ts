@@ -1,13 +1,16 @@
+import { FaAws } from "react-icons/fa6";
 import {
   SiDocker,
   SiExpress,
   SiGit,
   SiGithub,
+  SiHostinger,
   SiJavascript,
   SiMongodb,
   SiMongoose,
   SiNestjs,
   SiNextdotjs,
+  SiNginx,
   SiNodedotjs,
   SiPostgresql,
   SiPostman,
@@ -23,6 +26,7 @@ import {
   SiVercel,
 } from "react-icons/si";
 import {
+  Blocks,
   Cloud,
   Database,
   KeyRound,
@@ -62,6 +66,7 @@ export const techCategories: TechCategory[] = [
       { name: "Redis", icon: SiRedis },
       { name: "BullMQ", icon: Workflow },
       { name: "Authentication", icon: KeyRound },
+      { name: "Multi-Tenant Architecture", icon: Blocks },
     ],
   },
   {
@@ -73,17 +78,20 @@ export const techCategories: TechCategory[] = [
       { name: "Prisma", icon: SiPrisma },
       { name: "MongoDB", icon: SiMongodb },
       { name: "Mongoose", icon: SiMongoose },
-      { name: "Security & RLS", icon: ShieldCheck },
+      { name: "PostgreSQL RLS", icon: ShieldCheck },
     ],
   },
   {
     id: "tools",
-    title: "Tools",
+    title: "Cloud, DevOps & Tools",
     icon: Wrench,
     items: [
+      { name: "Docker", icon: SiDocker },
+      { name: "AWS EC2", icon: FaAws },
+      { name: "NGINX", icon: SiNginx },
+      { name: "Hostinger", icon: SiHostinger },
       { name: "Git", icon: SiGit },
       { name: "GitHub", icon: SiGithub },
-      { name: "Docker", icon: SiDocker },
       { name: "Postman", icon: SiPostman },
       { name: "Vercel", icon: SiVercel },
       { name: "Render", icon: SiRender },
