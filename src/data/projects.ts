@@ -39,6 +39,8 @@ export const projects: ProjectItem[] = [
     caseStudy: {
       problem:
         "Teams monitoring evolving documents struggle to identify meaningful changes quickly, especially when updates are frequent and buried in large text diffs.",
+      solution:
+        "ChangeRadar ingests document versions, computes structured diffs, and surfaces meaningful content changes through a focused review interface so teams can understand updates quickly without manually scanning noisy text.",
       architecture: [
         "Nest.js backend services handle ingestion, diff processing, and change classification workflows.",
         "PostgreSQL with Prisma stores document versions, metadata, and structured diff records for reliable querying.",
@@ -71,6 +73,8 @@ export const projects: ProjectItem[] = [
     caseStudy: {
       problem:
         "Multi-tenant security platforms need strict data isolation, reliable authentication, and integration surfaces without compromising developer velocity.",
+      solution:
+        "QUANTIQEN SDI combines tenant-aware backend services, PostgreSQL row-level security, and EdDSA/JWT authentication with developer SDKs to deliver secure, production-ready platform access without slowing integration workflows.",
       architecture: [
         "Backend services enforce tenant-aware access patterns and secure API boundaries for platform operations.",
         "PostgreSQL Row-Level Security (RLS) provides database-level tenant isolation as a defense-in-depth control.",
@@ -102,6 +106,8 @@ export const projects: ProjectItem[] = [
     caseStudy: {
       problem:
         "Event platforms face bursty traffic, concurrent state changes, and consistency challenges when many users interact with time-sensitive resources.",
+      solution:
+        "EventHive uses a modular Nest.js backend with transactional PostgreSQL writes and Redis-backed coordination patterns to keep event and booking workflows reliable under concurrent, bursty traffic.",
       architecture: [
         "Nest.js service modules organize domain logic for events, bookings, and operational workflows.",
         "PostgreSQL provides transactional integrity for critical state changes and persistence.",
@@ -131,6 +137,8 @@ export const projects: ProjectItem[] = [
     caseStudy: {
       problem:
         "Ad-hoc support requests are hard to track, prioritize, and resolve when communication is fragmented across channels.",
+      solution:
+        "HelpLink centralizes support requests into a structured full-stack workflow, giving users a clear way to submit needs, track status, and coordinate responses through a single platform.",
       architecture: [
         "React frontend delivers request submission and status tracking experiences.",
         "Express/Node.js API manages request lifecycle, user roles, and coordination logic.",
@@ -160,6 +168,8 @@ export const projects: ProjectItem[] = [
     caseStudy: {
       problem:
         "Pet adoption listings often lack clear information flow, making it difficult for adopters to discover pets and for shelters to manage inquiries.",
+      solution:
+        "Adoptly provides a streamlined adoption experience with searchable listings, clear pet details, and structured inquiry flows that connect adopters and shelters through a consistent full-stack interface.",
       architecture: [
         "Next.js application provides searchable listings and detail pages with responsive UI.",
         "Backend APIs manage listings, inquiries, and adoption workflow data.",
@@ -189,6 +199,8 @@ export const projects: ProjectItem[] = [
     caseStudy: {
       problem:
         "Clinic operations and patient interactions can become inefficient when scheduling, information, and communication are handled manually.",
+      solution:
+        "HealthCare Portal digitizes key clinic workflows with a web portal for appointment handling, patient-facing information, and structured operational processes that reduce manual coordination.",
       architecture: [
         "Frontend portal provides appointment and information workflows for patients and staff.",
         "Express API handles scheduling, records access patterns, and business rules.",

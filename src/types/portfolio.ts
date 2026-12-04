@@ -36,6 +36,7 @@ export interface ExperienceItem {
 
 export interface ProjectCaseStudy {
   problem: string;
+  solution: string;
   architecture: string[];
   decisions: string[];
 }
