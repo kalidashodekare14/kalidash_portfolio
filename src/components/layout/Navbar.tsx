@@ -73,7 +73,7 @@ export function Navbar() {
             href={profile.resumePath}
             label="Resume PDF"
             size="sm"
-            className="h-9 border-(--border-hairline) bg-(--bg-surface) text-(--text-primary) hover:border-(--border-hover) hover:bg-(--bg-subtle)"
+            className="h-9 border-(--accent-primary) bg-(--accent-primary) text-white hover:border-(--accent-hover) hover:bg-(--accent-hover) focus-visible:ring-2 focus-visible:ring-(--accent-primary) focus-visible:ring-offset-2 focus-visible:ring-offset-(--bg-canvas) dark:border-(--accent-primary) dark:bg-(--accent-primary) dark:text-(--bg-canvas) dark:hover:border-(--accent-hover) dark:hover:bg-(--accent-hover)"
           />
         </div>
 
@@ -134,7 +134,7 @@ export function Navbar() {
                 <ResumeDownloadButton
                   href={profile.resumePath}
                   label="Resume PDF"
-                  className="h-10 border-(--border-hairline) bg-(--bg-surface) text-(--text-primary) hover:border-(--border-hover) hover:bg-(--bg-subtle)"
+                  className="h-10 border-(--accent-primary) bg-(--accent-primary) text-white hover:border-(--accent-hover) hover:bg-(--accent-hover) focus-visible:ring-2 focus-visible:ring-(--accent-primary) focus-visible:ring-offset-2 focus-visible:ring-offset-(--bg-surface) dark:border-(--accent-primary) dark:bg-(--accent-primary) dark:text-(--bg-canvas) dark:hover:border-(--accent-hover) dark:hover:bg-(--accent-hover)"
                 />
               </div>
             </SheetContent>

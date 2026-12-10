@@ -26,16 +26,10 @@ export function AboutSection() {
             </h2>
             <div className="mt-6 space-y-4 text-base leading-relaxed text-(--text-secondary)">
               <p>
-                I&apos;m Kalidash Odekare, a Full Stack Developer specializing in building
-                end-to-end web applications with Next.js, TypeScript, Node.js/NestJS, and
-                PostgreSQL. From responsive user interfaces to multi-tenant APIs and secure data
-                layers, I focus on shipping reliable, maintainable software.
+                I'm Kalidash Odekare, a Full Stack Developer specializing in building end-to-end web applications with Next.js, TypeScript, Node.js/NestJS, and PostgreSQL. From responsive user interfaces to multi-tenant APIs and secure data layers, I focus on shipping reliable, maintainable software.
               </p>
               <p>
-                Having delivered production platforms and developer SDKs in real-world engineering
-                environments, I bring strong ownership, clean architecture habits, and fast
-                execution—and I&apos;m currently open to full-time Full Stack or Frontend Software
-                Developer roles.
+                With hands-on experience in building real-world web applications and SaaS platforms, I bring strong ownership, clean architecture habits, and fast execution. I'm currently open to full-time Full Stack or Frontend Software Developer roles.
               </p>
             </div>
 
