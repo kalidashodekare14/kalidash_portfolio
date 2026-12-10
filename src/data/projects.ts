@@ -1,4 +1,3 @@
-import { KeyRound, ShieldCheck } from "lucide-react";
 import {
   SiDocker,
   SiExpress,
@@ -20,11 +19,12 @@ export const projects: ProjectItem[] = [
   {
     id: "changeradar",
     title: "ChangeRadar",
-    category: "Document Change Intelligence",
+    category: "AI-Powered Document Change Intelligence",
     featured: true,
     summary:
-      "A document change intelligence platform that detects, diffs, and highlights meaningful content updates so teams can track what changed and why it matters.",
-    impact: "Turns noisy document edits into actionable, reviewable change insights.",
+      "A ai-powered document change intelligence platform that detects, diffs, and highlights meaningful content updates so teams can track what changed and why it matters.",
+    impact:
+      "Turns noisy document edits into actionable, reviewable change insights.",
     stack: [
       { name: "Nest.js", icon: SiNestjs },
       { name: "TypeScript", icon: SiTypescript },
@@ -46,84 +46,95 @@ export const projects: ProjectItem[] = [
       solution:
         "ChangeRadar ingests document versions, computes structured diffs, and surfaces meaningful content changes through a focused review interface so teams can understand updates quickly without manually scanning noisy text.",
       architecture: [
-        "Nest.js backend services handle ingestion, diff processing, and change classification workflows.",
-        "PostgreSQL with Prisma stores document versions, metadata, and structured diff records for reliable querying.",
-        "Next.js frontend presents change timelines, diff views, and actionable summaries with a focused UI.",
+        "NestJS API services enforce workspace RBAC, manage document ingestion, and run deterministic version diffing.",
+        "Redis and BullMQ process heavy document parsing and pluggable LLM impact analysis asynchronously without blocking user requests.",
+        "PostgreSQL with Prisma and S3-compatible object storage persist versioned files, source-block evidence, and auditable review states.",
+        "Next.js frontend delivers side-by-side and unified diff views, evidence panels, and interactive review workflows.",
       ],
       decisions: [
-        "Modeled document versions and diff artifacts explicitly to support traceable change history.",
-        "Separated ingestion/diff processing concerns from presentation for maintainable system evolution.",
-        "Used typed end-to-end contracts with TypeScript to reduce regression risk across API and UI boundaries.",
+        "Kept diff detection deterministic and evidence-linked while positioning LLM analysis strictly as assistive context.",
+        "Modeled document versions and diff artifacts explicitly to support traceable change history and auditability.",
+        "Separated async ingestion, diff processing, and pluggable LLM adapters from presentation for maintainable system evolution.",
+        "Used end-to-end TypeScript contracts across API and UI boundaries to reduce regression risk.",
       ],
     },
   },
   {
-    id: "quantiqen-sdi",
-    title: "QUANTIQEN SDI Platform",
-    category: "Production — Multi-Tenant Security SaaS",
+    id: "helpLink",
+    title: "HelpLink",
+    category: "MERN Stack Disaster Relief Application",
     featured: true,
     summary:
-      "A production multi-tenant security and data intelligence platform focused on secure tenant isolation, authenticated access, and developer-friendly integrations.",
-    impact: "Supported secure production workflows for tenant-aware data and platform access.",
+      "HelpLink is a MERN Stack disaster relief and donation platform connecting donors, receivers, volunteers, and admins for rapid crisis response in Bangladesh.",
+    impact:
+      "Supported secure production workflows for tenant-aware data and platform access.",
     stack: [
-      { name: "Nest.js", icon: SiNestjs },
+      { name: "Express.js", icon: SiNestjs },
       { name: "TypeScript", icon: SiTypescript },
-      { name: "PostgreSQL", icon: SiPostgresql },
-      { name: "Prisma", icon: SiPrisma },
+      { name: "MongoDB", icon: SiMongodb },
       { name: "Next.js", icon: SiNextdotjs },
-      { name: "EdDSA/JWT", icon: KeyRound },
-      { name: "RLS", icon: ShieldCheck },
+      { name: "Tailwind CSS", icon: SiTailwindcss },
     ],
+    liveUrl: "https://helplink-frontend.vercel.app",
+    repositories: {
+      frontend: "https://github.com/kalidashodekare14/HelpLink_Frontend",
+      backend: "https://github.com/kalidashodekare14/HelpLink_Backend",
+      // backend: add the backend repository URL when it is public.
+    },
     caseStudy: {
       problem:
-        "Multi-tenant security platforms need strict data isolation, reliable authentication, and integration surfaces without compromising developer velocity.",
+        "When floods, cyclones, or severe winters strike Bangladesh, affected families don't know where to seek reliable support, and willing donors can't easily find verified people in need. As a result, critical aid gets delayed.",
       solution:
-        "QUANTIQEN SDI combines tenant-aware backend services, PostgreSQL row-level security, and EdDSA/JWT authentication with developer SDKs to deliver secure, production-ready platform access without slowing integration workflows.",
+        "HelpLink solves this by connecting donors, receivers, volunteers, and admins on a single MERN stack web app. Volunteers verify requests so donors can give with confidence. To make things faster during emergencies, the platform uses AI to detect urgent cases, offers an AI chatbot for user guidance, and provides separate JWT-protected dashboards for each role.",
       architecture: [
-        "Backend services enforce tenant-aware access patterns and secure API boundaries for platform operations.",
-        "PostgreSQL Row-Level Security (RLS) provides database-level tenant isolation as a defense-in-depth control.",
-        "EdDSA/JWT-based authentication supports secure service and user access flows across platform components.",
+        "Frontend: Built with Next.js and Tailwind CSS, using RTK Query and Axios for efficient API caching and data fetching, alongside React Hook Form for validated inputs.",
+        "Backend: A RESTful API built with Node.js and Express.js, connected to MongoDB via Mongoose for structured data modeling.",
+        "Auth & Security: Uses NextAuth and JWT with middleware-based role access control to isolate routes and dashboards for Receivers, Donors, Volunteers, and Admins.",
+        "Payment Integration: Integrated SSLCommerz along with bKash and Nagad to handle secure online donations and transaction tracking.",
+        "AI Integration: Connects to the OpenAI API on the backend to classify request urgency levels automatically and power the real-time support chatbot.",
       ],
       decisions: [
-        "Applied PostgreSQL RLS to keep tenant isolation close to the data layer, reducing application-layer leakage risk.",
-        "Adopted EdDSA/JWT for modern, verifiable authentication flows suited to distributed services.",
-        "Shipped SDK surfaces (@quantiqen/sdk, quantiqen-sdk-python) to make secure integration practical for developers.",
+        "AI Urgency Triage: Integrated OpenAI to score request urgency automatically, reducing response time for life-critical cases without waiting for manual admin approval.",
+        "Four-Role Access Architecture: Used NextAuth and JWT middleware to separate permissions cleanly across Receiver, Donor, Volunteer, and Admin dashboards.",
+        "Bangladesh-First Payment Flow: Added SSLCommerz with bKash and Nagad support so local donors can contribute easily using familiar mobile banking methods.",
+        "RTK Query + React Hook Form: Paired RTK Query for automated API caching with React Hook Form to keep multi-step request and donation forms fast and well-validated.",
       ],
     },
   },
   {
-    id: "eventhive-backend",
-    title: "EventHive Backend System",
-    category: "Backend — High-Concurrency API",
+    id: "healthcare",
+    title: "HealthCare",
+    category: "Doctor Appointment System",
     featured: true,
     summary:
-      "A backend system designed for event-driven workflows and high-concurrency API traffic, emphasizing reliability, data integrity, and scalable service patterns.",
-    impact: "Built for consistent API behavior under concurrent event and booking workloads.",
+      "A mern-stack doctor appointment platform where patients can search specialists, book consultations, and pay online, backed by an admin dashboard for managing appointments, users, and revenue analytics.",
+    impact:
+      "Built for consistent API behavior under concurrent event and booking workloads.",
     stack: [
       { name: "Node.js", icon: SiNodedotjs },
-      { name: "Nest.js", icon: SiNestjs },
-      { name: "TypeScript", icon: SiTypescript },
-      { name: "PostgreSQL", icon: SiPostgresql },
-      { name: "Redis", icon: SiRedis },
-      { name: "Docker", icon: SiDocker },
+      { name: "Next.js", icon: SiNextdotjs },
+      { name: "MongoDB", icon: SiMongodb },
+      { name: "Tailwin CSS", icon: SiTailwindcss },
     ],
     repositories: {
       backend: "https://github.com/kalidashodekare14/EventHive",
     },
     caseStudy: {
       problem:
-        "Event platforms face bursty traffic, concurrent state changes, and consistency challenges when many users interact with time-sensitive resources.",
+        "Patients face long queues and difficulty finding the right specialists, while clinic admins lack a centralized tool to manage bookings, records, and revenue.",
       solution:
-        "EventHive uses a modular Nest.js backend with transactional PostgreSQL writes and Redis-backed coordination patterns to keep event and booking workflows reliable under concurrent, bursty traffic.",
+        "The platform lets patients filter doctors by name, department, or specialization to book and pay online, while giving admins full control over operations and real-time analytics from one dashboard.",
       architecture: [
-        "Nest.js service modules organize domain logic for events, bookings, and operational workflows.",
-        "PostgreSQL provides transactional integrity for critical state changes and persistence.",
-        "Redis-backed patterns support caching and fast coordination for high-read/high-concurrency paths.",
+        "Full-Stack Framework: Built as a unified MERN-Stack application using Next.js, leveraging its built-in API routes and dynamic routing to handle both server-side logic and frontend rendering in a single codebase.",
+        "Frontend & Styling: Developed with Tailwind CSS to create a clean, responsive user interface for doctor filtering, appointment booking, and the admin analytics dashboard.",
+        "Database Layer: Connected directly to MongoDB to store and query doctor profiles, patient records, appointment slots, and payment statuses.",
+        "Dynamic Routing & Dashboards: Used Next.js dynamic routes to generate individual doctor profile pages and separate patient appointment views from admin management controls.",
       ],
       decisions: [
-        "Prioritized transactional boundaries around critical write operations to protect data consistency.",
-        "Used caching and queue-friendly service boundaries to absorb traffic spikes without coupling core logic.",
-        "Structured the backend for observability and maintainability as features and load grow.",
+        "Unified Next.js MERN-Stack Setup: Instead of maintaining a separate backend server, I used Next.js API routes and dynamic routing to keep data fetching, server logic, and UI rendering tightly integrated and fast to deploy.",
+        "Multi-Criteria Doctor Filtering: Implemented dynamic query filtering by name, department, and specialization so patients can quickly find the right doctor without browsing through long lists.",
+        "MongoDB for Flexible Medical Records: Chose MongoDB to manage varied doctor schedules, appointment bookings, and payment data cleanly with fast read performance for dashboard analytics.",
+        "Centralized Admin Analytics: Built dedicated aggregation queries for the admin dashboard to display real-time counts of total doctors, patients, appointments, and revenue in one place.",
       ],
     },
   },

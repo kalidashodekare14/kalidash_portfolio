@@ -37,7 +37,7 @@ export const heroHighlightCards: HeroHighlightCard[] = [
     eyebrow: "Best Project",
     title: "ChangeRadar",
     description:
-      "A document change intelligence platform that tracks revisions, semantic diffs, and structured updates across evolving content.",
+      "A ai-powered document change intelligence platform that detects, diffs, and highlights meaningful content updates so teams can track what changed and why it matters.",
     tags: [
       { name: "Nest.js", icon: SiNestjs },
       { name: "TypeScript", icon: SiTypescript },
@@ -49,7 +49,7 @@ export const heroHighlightCards: HeroHighlightCard[] = [
     ],
     primaryAction: {
       label: "Live Demo",
-      href: "https://changeradar.example.com",
+      href: "https://changeradar1.vercel.app",
       external: true,
     },
     secondaryAction: {
@@ -66,6 +66,7 @@ export const heroHighlightCards: HeroHighlightCard[] = [
     tags: [
       { name: "Next.js", icon: SiNextdotjs },
       { name: "React", icon: SiReact },
+      { name: "Tailwind CSS", icon: SiTailwindcss },
       { name: "TypeScript", icon: SiTypescript },
       { name: "Nest.js", icon: SiNestjs },
       { name: "Express", icon: SiExpress },
