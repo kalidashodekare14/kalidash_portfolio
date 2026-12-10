@@ -41,6 +41,11 @@ export interface ProjectCaseStudy {
   decisions: string[];
 }
 
+export interface ProjectRepositories {
+  frontend?: string;
+  backend?: string;
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
@@ -51,7 +56,7 @@ export interface ProjectItem {
   stack: TechItem[];
   caseStudy: ProjectCaseStudy;
   liveUrl?: string;
-  githubUrl?: string;
+  repositories?: ProjectRepositories;
 }
 
 export interface TechItem {

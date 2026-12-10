@@ -10,7 +10,7 @@ import {
   Network,
   XIcon,
 } from "lucide-react";
-import { SiGithub } from "react-icons/si";
+import { ProjectRepoLinks } from "@/components/ProjectRepoLinks";
 import { TechBadge } from "@/components/TechBadge";
 import { Button } from "@/components/ui/button";
 import {
@@ -65,7 +65,9 @@ export function ProjectCaseStudyModal({
 }: ProjectCaseStudyModalProps) {
   if (!project) return null;
 
-  const hasActions = Boolean(project.liveUrl || project.githubUrl);
+  const hasActions = Boolean(
+    project.liveUrl || project.repositories?.frontend || project.repositories?.backend,
+  );
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -176,23 +178,12 @@ export function ProjectCaseStudyModal({
                   <ExternalLink className="size-4" />
                 </Button>
               ) : null}
-              {project.githubUrl ? (
-                <Button
-                  variant="outline"
-                  className="h-10 gap-2 border-(--border-hairline) bg-(--bg-surface) text-(--text-primary) hover:border-(--border-hover) hover:bg-(--bg-subtle)"
-                  render={
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`View source code for ${project.title}`}
-                    />
-                  }
-                >
-                  <SiGithub className="size-4" />
-                  View Source
-                </Button>
-              ) : null}
+              <ProjectRepoLinks
+                project={project}
+                size="default"
+                className="gap-3"
+                buttonClassName="h-10 gap-2"
+              />
             </div>
           </div>
         ) : null}

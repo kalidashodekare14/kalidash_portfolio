@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
+import { ProjectRepoLinks } from "@/components/ProjectRepoLinks";
 import { TechBadge } from "@/components/TechBadge";
 import { Button } from "@/components/ui/button";
 import { ProjectCaseStudyModal } from "@/components/modals/ProjectCaseStudyModal";
@@ -69,7 +70,7 @@ export function ProjectsSection() {
                   <TechBadge key={tech.name} tech={tech} />
                 ))}
               </div>
-              <div className="mt-6 pt-2">
+              <div className="mt-auto flex flex-wrap items-center gap-2 pt-6">
                 <Button
                   variant="outline"
                   size="sm"
@@ -80,12 +81,13 @@ export function ProjectsSection() {
                   View Case Study
                   <ArrowUpRight className="size-4" />
                 </Button>
+                <ProjectRepoLinks project={project} buttonClassName="h-9 gap-2" />
               </div>
             </article>
           ))}
         </div>
 
-        <div className="mt-14">
+        {/* <div className="mt-14">
           <div className="mb-6 flex items-center justify-between gap-4">
             <h3 className="font-display text-xl font-semibold tracking-tight text-(--text-primary) sm:text-2xl">
               Additional Full-Stack Builds
@@ -108,7 +110,7 @@ export function ProjectsSection() {
                     <TechBadge key={tech.name} tech={tech} />
                   ))}
                 </div>
-                <div className="mt-5 pt-1">
+                <div className="mt-auto flex flex-wrap items-center gap-3 pt-5">
                   <button
                     type="button"
                     onClick={() => openProject(project)}
@@ -118,11 +120,12 @@ export function ProjectsSection() {
                     View Case Study
                     <ArrowUpRight className="size-4" />
                   </button>
+                  <ProjectRepoLinks project={project} buttonClassName="h-8 gap-1.5" />
                 </div>
               </article>
             ))}
           </div>
-        </div>
+        </div> */}
       </div>
 
       <ProjectCaseStudyModal

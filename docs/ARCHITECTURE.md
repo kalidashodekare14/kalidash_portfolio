@@ -100,11 +100,12 @@ src/
 │   │   └── ContactSection.tsx        # Left direct email copy & profiles | Right validated inquiry form
 │   ├── modals/
 │   │   └── ProjectCaseStudyModal.tsx # shadcn Dialog displaying Problem, Architecture, Engineering Decisions & Links
+│   ├── ProjectRepoLinks.tsx          # Frontend + optional Backend GitHub repository buttons
 │   └── ui/                           # shadcn/ui generated primitives (button, badge, dialog, sheet, input, textarea, sonner)
 ├── data/
 │   ├── profile.ts                    # Personal info, social URLs, resume file path, Hero 3 cards data
 │   ├── experience.ts                 # Internship roles, dates, architectural deliverables, production stack
-│   ├── projects.ts                   # Featured & additional projects with full modal case-study data & live/GitHub URLs
+│   ├── projects.ts                   # Featured & additional projects with full modal case-study data, live URL & frontend/backend GitHub repository URLs
 │   ├── techStack.ts                  # Categorized stack items mapped to React Icons / Lucide icons
 │   └── education.ts                  # Academic credentials
 ├── lib/
@@ -141,7 +142,7 @@ src/
      2. **QUANTIQEN SDI Platform** *(Production — Multi-Tenant Security SaaS)*
      3. **EventHive Backend System** *(Backend — High-Concurrency API)*
    - **Bottom 3-Column Compact Row (Additional Full-Stack Builds):** `HelpLink`, `Adoptly`, `HealthCare Portal`.
-   - Clicking any project's CTA opens `ProjectCaseStudyModal` with structured *Engineering Problem*, *System Architecture*, *Key Engineering Decisions*, *Technologies Used*, *Live Demo*, and *GitHub* links.
+   - Clicking any project's CTA opens `ProjectCaseStudyModal` with structured *Engineering Problem*, *System Architecture*, *Key Engineering Decisions*, *Technologies Used*, *Live Demo*, and separate *Frontend* / *Backend* GitHub repository links (backend optional).
 6. **Core Capabilities & Tech Stack (`TechStackSection.tsx`):**
    - 3-column matrix (*Frontend & UI Engineering*, *Backend & Distributed Systems*, *Databases, Auth & DevOps*).
    - Every technology pill renders its corresponding brand/technical icon (`react-icons/si` + `lucide-react`) alongside the label.

@@ -65,7 +65,7 @@
 - [x] **5.2 Build Projects Section (`src/components/sections/ProjectsSection.tsx`):**
   - Render `03 / Selected Systems` 3-column featured grid (**ChangeRadar**, **QUANTIQEN SDI**, **EventHive**) + 3-column *Additional Full-Stack Builds* row (**HelpLink**, **Adoptly**, **HealthCare Portal**).
 - [x] **5.3 Build Interactive Case Study Modal (`src/components/modals/ProjectCaseStudyModal.tsx`):**
-  - Use shadcn `Dialog` to display *Engineering Problem*, *System Architecture*, *Key Engineering Decisions*, *Technologies Used*, *Live Demo* button (for ChangeRadar), and *View Source / GitHub* link.
+  - Use shadcn `Dialog` to display *Engineering Problem*, *System Architecture*, *Key Engineering Decisions*, *Technologies Used*, *Live Demo* button (for ChangeRadar), and separate *Frontend* / *Backend* GitHub repository links (backend optional).
 
 ---
 

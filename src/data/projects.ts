@@ -34,8 +34,12 @@ export const projects: ProjectItem[] = [
       { name: "Tailwind CSS", icon: SiTailwindcss },
       { name: "Shadcn", icon: SiShadcnui },
     ],
-    liveUrl: "https://changeradar.example.com",
-    githubUrl: "https://github.com/kalidashodekare14/changeradar",
+    liveUrl: "https://changeradar1.vercel.app",
+    repositories: {
+      frontend: "https://github.com/kalidashodekare14/ChangeRadar-Frontend",
+      backend: "https://github.com/kalidashodekare14/ChangeRadar-Backend",
+      // backend: add the backend repository URL when it is public.
+    },
     caseStudy: {
       problem:
         "Teams monitoring evolving documents struggle to identify meaningful changes quickly, especially when updates are frequent and buried in large text diffs.",
@@ -103,6 +107,9 @@ export const projects: ProjectItem[] = [
       { name: "Redis", icon: SiRedis },
       { name: "Docker", icon: SiDocker },
     ],
+    repositories: {
+      backend: "https://github.com/kalidashodekare14/EventHive",
+    },
     caseStudy: {
       problem:
         "Event platforms face bursty traffic, concurrent state changes, and consistency challenges when many users interact with time-sensitive resources.",
@@ -117,99 +124,6 @@ export const projects: ProjectItem[] = [
         "Prioritized transactional boundaries around critical write operations to protect data consistency.",
         "Used caching and queue-friendly service boundaries to absorb traffic spikes without coupling core logic.",
         "Structured the backend for observability and maintainability as features and load grow.",
-      ],
-    },
-  },
-  {
-    id: "helplink",
-    title: "HelpLink",
-    category: "Additional Full-Stack Build",
-    featured: false,
-    summary:
-      "A full-stack support platform connecting people who need help with responders through structured requests and communication flows.",
-    stack: [
-      { name: "React", icon: SiReact },
-      { name: "Node.js", icon: SiNodedotjs },
-      { name: "Express", icon: SiExpress },
-      { name: "MongoDB", icon: SiMongodb },
-      { name: "Tailwind CSS", icon: SiTailwindcss },
-    ],
-    caseStudy: {
-      problem:
-        "Ad-hoc support requests are hard to track, prioritize, and resolve when communication is fragmented across channels.",
-      solution:
-        "HelpLink centralizes support requests into a structured full-stack workflow, giving users a clear way to submit needs, track status, and coordinate responses through a single platform.",
-      architecture: [
-        "React frontend delivers request submission and status tracking experiences.",
-        "Express/Node.js API manages request lifecycle, user roles, and coordination logic.",
-        "MongoDB stores flexible request and communication records for rapid iteration.",
-      ],
-      decisions: [
-        "Modeled request status transitions explicitly to keep support workflows transparent.",
-        "Kept UI flows simple for quick request creation and response handling.",
-        "Separated API concerns to allow future notification and triage enhancements.",
-      ],
-    },
-  },
-  {
-    id: "adoptly",
-    title: "Adoptly",
-    category: "Additional Full-Stack Build",
-    featured: false,
-    summary:
-      "A pet adoption platform that streamlines listings, discovery, and adoption inquiries with a clean full-stack experience.",
-    stack: [
-      { name: "Next.js", icon: SiNextdotjs },
-      { name: "TypeScript", icon: SiTypescript },
-      { name: "Node.js", icon: SiNodedotjs },
-      { name: "PostgreSQL", icon: SiPostgresql },
-      { name: "Tailwind CSS", icon: SiTailwindcss },
-    ],
-    caseStudy: {
-      problem:
-        "Pet adoption listings often lack clear information flow, making it difficult for adopters to discover pets and for shelters to manage inquiries.",
-      solution:
-        "Adoptly provides a streamlined adoption experience with searchable listings, clear pet details, and structured inquiry flows that connect adopters and shelters through a consistent full-stack interface.",
-      architecture: [
-        "Next.js application provides searchable listings and detail pages with responsive UI.",
-        "Backend APIs manage listings, inquiries, and adoption workflow data.",
-        "Relational data modeling supports consistent listing attributes and inquiry tracking.",
-      ],
-      decisions: [
-        "Designed listing and inquiry schemas to keep adoption workflows structured and auditable.",
-        "Focused on clear UI hierarchy so key pet and adoption details are easy to scan.",
-        "Used typed interfaces across the stack to keep feature changes safe.",
-      ],
-    },
-  },
-  {
-    id: "healthcare-portal",
-    title: "HealthCare Portal",
-    category: "Additional Full-Stack Build",
-    featured: false,
-    summary:
-      "A healthcare clinic portal for managing appointments, patient-facing information, and operational workflows through a streamlined web interface.",
-    stack: [
-      { name: "React", icon: SiReact },
-      { name: "Node.js", icon: SiNodedotjs },
-      { name: "Express", icon: SiExpress },
-      { name: "PostgreSQL", icon: SiPostgresql },
-      { name: "Tailwind CSS", icon: SiTailwindcss },
-    ],
-    caseStudy: {
-      problem:
-        "Clinic operations and patient interactions can become inefficient when scheduling, information, and communication are handled manually.",
-      solution:
-        "HealthCare Portal digitizes key clinic workflows with a web portal for appointment handling, patient-facing information, and structured operational processes that reduce manual coordination.",
-      architecture: [
-        "Frontend portal provides appointment and information workflows for patients and staff.",
-        "Express API handles scheduling, records access patterns, and business rules.",
-        "PostgreSQL stores structured operational data with relational integrity.",
-      ],
-      decisions: [
-        "Structured appointment and patient-related data models for consistency and reporting.",
-        "Prioritized clear form flows and validation to reduce operational errors.",
-        "Kept backend services modular to support future clinic workflow extensions.",
       ],
     },
   },
