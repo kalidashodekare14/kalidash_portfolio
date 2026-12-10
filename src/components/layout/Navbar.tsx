@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,6 +12,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
+import { KalidashLogo } from "@/components/layout/KalidashLogo";
 import { ResumeDownloadButton } from "@/components/ResumeDownloadButton";
 import { profile } from "@/data/profile";
 import { handleSectionLinkClick } from "@/lib/scroll";
@@ -35,24 +35,7 @@ export function Navbar() {
         className="page-container flex h-16 items-center justify-between"
         aria-label="Primary navigation"
       >
-        <a
-          href="#top"
-          className="inline-flex items-center gap-2 font-display text-xl font-bold tracking-tight text-(--text-primary)"
-          aria-label="Kalidash home"
-          onClick={(event) => handleSectionLinkClick(event, "top")}
-        >
-          <Image
-            src="/logo.png"
-            alt="Kalidash logo"
-            width={36}
-            height={36}
-            className="size-9 rounded-lg object-contain"
-            priority
-          />
-          <span>
-            Kalidash<span className="text-(--accent-primary)">.</span>
-          </span>
-        </a>
+        <KalidashLogo />
 
         <div className="hidden items-center gap-1 md:flex">
           {navLinks.map((link) => (
@@ -98,18 +81,10 @@ export function Navbar() {
             >
               <SheetHeader className="border-b border-(--border-hairline) pb-4">
                 <SheetTitle className="font-display text-lg font-bold tracking-tight text-(--text-primary)">
-                  <span className="inline-flex items-center gap-2">
-                    <Image
-                      src="/logo.png"
-                      alt="Kalidash logo"
-                      width={32}
-                      height={32}
-                      className="size-8 rounded-lg object-contain"
-                    />
-                    <span>
-                      Kalidash<span className="text-(--accent-primary)">.</span>
-                    </span>
-                  </span>
+                  <KalidashLogo
+                    className="text-[24px]"
+                    onNavigate={() => setOpen(false)}
+                  />
                 </SheetTitle>
               </SheetHeader>
               <div className="flex flex-col gap-1 px-4">

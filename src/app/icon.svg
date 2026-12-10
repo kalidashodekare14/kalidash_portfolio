@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Kalidash monogram">
+  <rect width="32" height="32" rx="7" fill="#0B1120" />
+  <g transform="translate(8.6 5) scale(0.22)">
+    <g fill="none" stroke="#3B82F6" stroke-width="14" stroke-linecap="butt">
+      <path d="M12 50 L60 6" />
+      <path d="M12 50 L60 94" />
+    </g>
+    <rect x="0" y="0" width="20" height="100" fill="#FFFFFF" />
+  </g>
+</svg>
