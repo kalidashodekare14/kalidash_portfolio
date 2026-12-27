@@ -16,29 +16,30 @@ export function AboutSection() {
       className="scroll-mt-24 border-b border-(--border-hairline) bg-(--bg-canvas) py-14 sm:py-16 lg:py-20"
     >
       <div className="page-container">
-        <SectionHeading
-          index="01"
-          eyebrow="About me"
-          title="Full Stack Developer based in Dinajpur, Bangladesh."
-        />
-
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
+            <SectionHeading
+              index="01"
+              eyebrow="About me"
+              title="Full Stack Developer based in Dinajpur, Bangladesh."
+              className="mb-6 sm:mb-7"
+            />
+
             <div className="space-y-4 text-body text-(--text-secondary)">
               <p>
                 I&apos;m Kalidash Odekare, a Full Stack Developer based in Dinajpur,
                 Bangladesh. I build web applications across the frontend and backend
                 with TypeScript, Next.js, React, Node.js, NestJS, and PostgreSQL. Most
-                recently I worked on the QUANTIQEN SDI platform at AnantNetra
+                recently, I worked on the QUANTIQEN SDI platform at AnantNetra
                 Technologies.
               </p>
             </div>
 
             <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-[1.1fr_1.1fr_1.45fr]">
-              <div className="editorial-card min-w-0 p-4">
+              <div className="about-card min-w-0 p-4">
                 <div className="flex items-center gap-1.5 text-(--text-secondary)">
                   <Briefcase className="size-3.5 shrink-0 text-(--accent-primary)" aria-hidden="true" />
-                  <span className="font-mono text-[11px] font-medium uppercase tracking-[0.1em]">
+                  <span className="font-mono text-[11px] font-medium uppercase tracking-widest">
                     Role focus
                   </span>
                 </div>
@@ -47,10 +48,10 @@ export function AboutSection() {
                 </p>
               </div>
 
-              <div className="editorial-card min-w-0 p-4">
+              <div className="about-card min-w-0 p-4">
                 <div className="flex items-center gap-1.5 text-(--text-secondary)">
                   <MapPin className="size-3.5 shrink-0 text-(--accent-primary)" aria-hidden="true" />
-                  <span className="font-mono text-[11px] font-medium uppercase tracking-[0.1em]">
+                  <span className="font-mono text-[11px] font-medium uppercase tracking-widest">
                     Location
                   </span>
                 </div>
@@ -59,10 +60,10 @@ export function AboutSection() {
                 </p>
               </div>
 
-              <div className="editorial-card min-w-0 p-4 sm:col-span-2 lg:col-span-1">
+              <div className="about-card min-w-0 p-4 sm:col-span-2 lg:col-span-1">
                 <div className="flex items-center gap-1.5 text-(--text-secondary)">
                   <Mail className="size-3.5 shrink-0 text-(--accent-primary)" aria-hidden="true" />
-                  <span className="font-mono text-[11px] font-medium uppercase tracking-[0.1em]">
+                  <span className="font-mono text-[11px] font-medium uppercase tracking-widest">
                     Email
                   </span>
                 </div>
@@ -109,7 +110,7 @@ export function AboutSection() {
             </div>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="flex justify-center lg:col-span-5">
             <PortraitCard />
           </div>
         </div>

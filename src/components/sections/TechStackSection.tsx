@@ -37,17 +37,17 @@ export function TechStackSection() {
                 </div>
 
                 <div className="mt-4 border-t border-(--border-hairline) pt-4">
-                  <div className="flex flex-wrap gap-1.5">
+                  <div className="flex flex-wrap gap-2.5 md:gap-3">
                     {category.items.map((item) => {
                       const Icon = item.icon;
 
                       return (
                         <div
                           key={item.name}
-                          className="inline-flex items-center gap-1.5 rounded-full border border-(--border-hairline) bg-(--bg-surface) px-2.5 py-1 text-[13px] font-medium leading-none text-(--text-primary)"
+                          className="inline-flex items-center gap-2 rounded-full border border-(--border-hairline) bg-(--bg-surface) px-3.5 py-2 text-sm font-medium leading-none text-(--text-primary) transition-colors duration-200 hover:border-(--border-hover) hover:bg-(--bg-subtle) dark:hover:border-sky-400/40 md:px-4 md:text-[15px]"
                         >
                           <Icon
-                            className="size-3.5 shrink-0 text-(--accent-primary)"
+                            className="size-4 shrink-0 text-(--accent-primary) md:size-[18px]"
                             aria-hidden="true"
                           />
                           <span>{item.name}</span>

@@ -270,4 +270,39 @@
       transform: none;
     }
   }
+
+  .about-card {
+    border: 1px solid var(--border-hairline);
+    border-radius: 1rem;
+    background: var(--bg-surface);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    transition:
+      border-color 200ms ease,
+      transform 200ms ease,
+      box-shadow 200ms ease;
+  }
+
+  .about-card:hover {
+    border-color: var(--border-hover);
+    box-shadow:
+      0 4px 14px color-mix(in srgb, var(--text-primary) 5%, transparent),
+      0 0 0 1px color-mix(in srgb, var(--accent-primary) 8%, transparent),
+      0 0 18px color-mix(in srgb, var(--accent-primary) 9%, transparent);
+    transform: translateY(-1px);
+  }
+
+  .dark .about-card:hover {
+    border-color: color-mix(in srgb, var(--accent-primary) 40%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .about-card {
+      transition:
+        border-color 200ms ease,
+        box-shadow 200ms ease;
+    }
+    .about-card:hover {
+      transform: none;
+    }
+  }
 }
