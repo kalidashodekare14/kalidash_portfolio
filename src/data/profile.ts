@@ -37,7 +37,7 @@ export const profile = {
   linkedinUrl: "https://www.linkedin.com/in/kalidash-odekare-webdev",
   resumePath: "/resume/resume.pdf",
   portraitPath: "/images/image.jpg",
-  availabilityLabel: "Open to Full Stack & Frontend Roles",
+  availabilityLabel: "Open to Full Stack, Backend & Frontend Roles",
 } as const;
 
 export const heroSpotlightTabs: HeroSpotlightTab[] = [

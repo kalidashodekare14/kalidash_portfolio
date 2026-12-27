@@ -12,7 +12,7 @@ export const education: EducationItem[] = [
   {
     id: "hsc",
     degree: "Higher Secondary Certificate (HSC)",
-    institution: "B.K High School",
+    institution: "Goreya College",
     status: "completed",
     statusLabel: "Completed",
   },
