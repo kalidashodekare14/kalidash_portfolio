@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { LucideIcon } from "lucide-react";
 import {
   AlertCircle,
@@ -21,6 +22,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { gsap, prefersReducedMotion } from "@/lib/gsap";
 import { primaryActionClass } from "@/lib/styles";
 import type { ProjectItem } from "@/types/portfolio";
 
@@ -56,12 +58,121 @@ function CaseStudySection({ index, label, icon: Icon, children }: CaseStudySecti
   );
 }
 
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
 export function ProjectCaseStudyModal({
   project,
   open,
   onOpenChange,
 }: ProjectCaseStudyModalProps) {
+  // Base UI mounts the dialog portal on a later frame, so track the actual
+  // popup/overlay nodes in state to run the open animation once they exist.
+  const [popup, setPopup] = useState<HTMLDivElement | null>(null);
+  const [overlay, setOverlay] = useState<HTMLDivElement | null>(null);
+  const exitContextRef = useRef<ReturnType<typeof gsap.context> | null>(null);
+  const isClosingRef = useRef(false);
+
+  useIsomorphicLayoutEffect(() => {
+    if (!open || !project || !popup || !overlay) return;
+
+    isClosingRef.current = false;
+    exitContextRef.current?.revert();
+    exitContextRef.current = null;
+
+    const ctx = gsap.context(() => {
+      gsap.killTweensOf([popup, overlay]);
+
+      if (prefersReducedMotion()) {
+        gsap.set([popup, overlay], { clearProps: "opacity,transform" });
+        return;
+      }
+
+      gsap.fromTo(
+        overlay,
+        { opacity: 0, force3D: true },
+        {
+          opacity: 1,
+          duration: 0.28,
+          ease: "power2.out",
+          force3D: true,
+          overwrite: "auto",
+        },
+      );
+      gsap.fromTo(
+        popup,
+        { opacity: 0, scale: 0.965, y: 10, force3D: true },
+        {
+          opacity: 1,
+          scale: 1,
+          y: 0,
+          duration: 0.36,
+          ease: "power3.out",
+          force3D: true,
+          overwrite: "auto",
+        },
+      );
+    }, popup);
+
+    return () => ctx.revert();
+  }, [open, project, popup, overlay]);
+
+  useEffect(() => {
+    return () => {
+      exitContextRef.current?.revert();
+      exitContextRef.current = null;
+    };
+  }, []);
+
   if (!project) return null;
+
+  const handleOpenChange = (
+    nextOpen: boolean,
+    eventDetails: { cancel: () => void },
+  ) => {
+    if (nextOpen) {
+      onOpenChange(true);
+      return;
+    }
+
+    if (isClosingRef.current) {
+      eventDetails.cancel();
+      return;
+    }
+
+    if (!popup || !overlay || prefersReducedMotion()) {
+      onOpenChange(false);
+      return;
+    }
+
+    eventDetails.cancel();
+    isClosingRef.current = true;
+    exitContextRef.current?.revert();
+
+    exitContextRef.current = gsap.context(() => {
+      gsap.killTweensOf([popup, overlay]);
+      gsap.to(overlay, {
+        opacity: 0,
+        duration: 0.2,
+        ease: "power2.in",
+        force3D: true,
+        overwrite: "auto",
+      });
+      gsap.to(popup, {
+        opacity: 0,
+        scale: 0.97,
+        y: 6,
+        duration: 0.22,
+        ease: "power2.in",
+        force3D: true,
+        overwrite: "auto",
+        onComplete: () => {
+          isClosingRef.current = false;
+          onOpenChange(false);
+        },
+      });
+    }, popup);
+  };
 
   const liveLabel = project.liveLabel ?? "Live Demo";
   const hasActions = Boolean(
@@ -72,8 +183,10 @@ export function ProjectCaseStudyModal({
   );
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent
+        popupRef={setPopup}
+        overlayRef={setOverlay}
         showCloseButton={false}
         className="flex max-h-[90dvh] flex-col gap-0 overflow-hidden rounded-2xl border-(--border-hairline) bg-(--bg-surface) p-0 text-body text-(--text-primary) sm:max-w-4xl"
       >
@@ -103,7 +216,10 @@ export function ProjectCaseStudyModal({
           </DialogClose>
         </div>
 
-        <div className="case-study-scroll flex-1 overflow-y-auto overscroll-contain px-6 py-6 md:px-8 md:py-8">
+        <div
+          className="case-study-scroll flex-1 overflow-y-auto overscroll-contain px-6 py-6 md:px-8 md:py-8"
+          data-lenis-prevent
+        >
           <div className="space-y-6 md:space-y-7">
             <CaseStudySection index="01" label="Engineering problem" icon={AlertCircle}>
               <p className="text-[16px] leading-[1.7] text-(--text-primary)">

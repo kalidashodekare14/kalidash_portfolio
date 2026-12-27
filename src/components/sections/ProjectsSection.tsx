@@ -20,7 +20,7 @@ interface ProjectCardProps {
 
 function ProjectCard({ project, onOpen, compact = false }: ProjectCardProps) {
   return (
-    <article className="editorial-card flex h-full flex-col p-6 sm:p-7">
+    <article data-reveal-item className="editorial-card flex h-full flex-col p-6 sm:p-7">
       <p className="font-mono text-sm font-medium tracking-[0.04em] text-(--accent-primary)">
         {project.category}
       </p>
@@ -99,7 +99,7 @@ export function ProjectsSection() {
           title="Featured engineering projects"
         />
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div data-reveal-group className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {featured.map((project) => (
             <ProjectCard key={project.id} project={project} onOpen={openProject} />
           ))}
@@ -108,11 +108,14 @@ export function ProjectsSection() {
         {additional.length > 0 ? (
           <div className="mt-12 sm:mt-16">
             <div className="mb-5 max-w-3xl">
-              <h3 className="font-display text-2xl font-bold tracking-tight text-(--text-primary) sm:text-3xl">
+              <h3
+                data-reveal
+                className="font-display text-2xl font-bold tracking-tight text-(--text-primary) sm:text-3xl"
+              >
                 Additional builds
               </h3>
             </div>
-            <div className="grid gap-6 md:grid-cols-2">
+            <div data-reveal-group className="grid gap-6 md:grid-cols-2">
               {additional.map((project) => (
                 <ProjectCard
                   key={project.id}

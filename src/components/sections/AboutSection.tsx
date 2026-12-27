@@ -25,7 +25,7 @@ export function AboutSection() {
               className="mb-6 sm:mb-7"
             />
 
-            <div className="space-y-4 text-body text-(--text-secondary)">
+            <div data-reveal="left" className="space-y-4 text-body text-(--text-secondary)">
               <p>
                 I am Kalidash Odekare, a Full Stack Developer focused on building end-to-end web apps with Next.js, TypeScript, Node.js, NestJS, and PostgreSQL. I work across the whole stack, from clean UIs to multi-tenant APIs and secure databases, aiming for code that is easy to maintain and ship.
               </p>
@@ -34,8 +34,11 @@ export function AboutSection() {
               </p>
             </div>
 
-            <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-[1.1fr_1.1fr_1.45fr]">
-              <div className="about-card min-w-0 p-4">
+            <div
+              data-reveal-group="left"
+              className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-[1.1fr_1.1fr_1.45fr]"
+            >
+              <div data-reveal-item className="about-card min-w-0 p-4">
                 <div className="flex items-center gap-1.5 text-(--text-secondary)">
                   <Briefcase className="size-3.5 shrink-0 text-(--accent-primary)" aria-hidden="true" />
                   <span className="font-mono text-[11px] font-medium uppercase tracking-widest">
@@ -47,7 +50,7 @@ export function AboutSection() {
                 </p>
               </div>
 
-              <div className="about-card min-w-0 p-4">
+              <div data-reveal-item className="about-card min-w-0 p-4">
                 <div className="flex items-center gap-1.5 text-(--text-secondary)">
                   <MapPin className="size-3.5 shrink-0 text-(--accent-primary)" aria-hidden="true" />
                   <span className="font-mono text-[11px] font-medium uppercase tracking-widest">
@@ -59,7 +62,10 @@ export function AboutSection() {
                 </p>
               </div>
 
-              <div className="about-card min-w-0 p-4 sm:col-span-2 lg:col-span-1">
+              <div
+                data-reveal-item
+                className="about-card min-w-0 p-4 sm:col-span-2 lg:col-span-1"
+              >
                 <div className="flex items-center gap-1.5 text-(--text-secondary)">
                   <Mail className="size-3.5 shrink-0 text-(--accent-primary)" aria-hidden="true" />
                   <span className="font-mono text-[11px] font-medium uppercase tracking-widest">
@@ -79,7 +85,7 @@ export function AboutSection() {
               </div>
             </div>
 
-            <div className="mt-7 flex flex-wrap items-center gap-2.5">
+            <div data-reveal="left" className="mt-7 flex flex-wrap items-center gap-2.5">
               <a
                 href={profile.githubUrl}
                 target="_blank"
@@ -109,7 +115,7 @@ export function AboutSection() {
             </div>
           </div>
 
-          <div className="flex justify-center lg:col-span-5">
+          <div data-reveal="right" className="flex justify-center lg:col-span-5">
             <PortraitCard />
           </div>
         </div>

@@ -20,6 +20,7 @@ export function ExperienceSection() {
           {experiences.map((item) => (
             <article
               key={item.id}
+              data-reveal="up"
               className="editorial-card relative overflow-hidden p-5 sm:p-6 lg:p-8"
             >
               <div

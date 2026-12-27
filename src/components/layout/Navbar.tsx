@@ -15,6 +15,7 @@ import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { KalidashLogo } from "@/components/layout/KalidashLogo";
 import { ResumeDownloadButton } from "@/components/ResumeDownloadButton";
 import { profile } from "@/data/profile";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { handleSectionLinkClick } from "@/lib/scroll";
 import { outlineActionClass, primaryActionClass } from "@/lib/styles";
 import { cn } from "@/lib/utils";
@@ -33,10 +34,7 @@ export function Navbar() {
   const [activeSection, setActiveSection] = useState("");
 
   useEffect(() => {
-    let frame = 0;
-
     const updateActiveSection = () => {
-      frame = 0;
       const marker = window.innerHeight * 0.4;
       let current = "";
 
@@ -54,21 +52,24 @@ export function Navbar() {
       setActiveSection((previous) => (previous === current ? previous : current));
     };
 
-    const scheduleUpdate = () => {
-      if (frame === 0) {
-        frame = window.requestAnimationFrame(updateActiveSection);
+    const ctx = gsap.context(() => {
+      for (const link of navLinks) {
+        const section = document.getElementById(link.href.slice(1));
+        if (!section) continue;
+
+        ScrollTrigger.create({
+          trigger: section,
+          start: "top 40%",
+          end: "bottom 40%",
+          onToggle: updateActiveSection,
+          onRefresh: updateActiveSection,
+        });
       }
-    };
 
-    updateActiveSection();
-    window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate);
+      updateActiveSection();
+    });
 
-    return () => {
-      if (frame !== 0) window.cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
-    };
+    return () => ctx.revert();
   }, []);
 
   return (

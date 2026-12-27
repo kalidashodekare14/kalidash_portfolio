@@ -29,6 +29,7 @@ function EducationCard({
 
   return (
     <article
+      data-reveal-item
       className={cn(
         "editorial-card relative flex h-full flex-col overflow-hidden p-5",
         isActive && "border-(--accent-edge)",
@@ -103,18 +104,21 @@ export function EducationSection() {
           title="Education"
         />
 
-        <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
+        <div data-reveal-group className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
           {education.map((item) => (
             <EducationCard key={item.id} item={item} icon={GraduationCap} />
           ))}
         </div>
 
         <div className="mt-10 sm:mt-12">
-          <h3 className="mb-5 font-display text-xl font-bold tracking-[-0.015em] text-(--text-primary) sm:text-[1.375rem]">
+          <h3
+            data-reveal
+            className="mb-5 font-display text-xl font-bold tracking-[-0.015em] text-(--text-primary) sm:text-[1.375rem]"
+          >
             Courses
           </h3>
 
-          <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
+          <div data-reveal-group className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
             {training.map((item) => (
               <EducationCard key={item.id} item={item} icon={BookOpen} />
             ))}

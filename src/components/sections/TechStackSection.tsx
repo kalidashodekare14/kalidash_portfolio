@@ -15,13 +15,14 @@ export function TechStackSection() {
           description="Tools and technologies I use to build reliable, maintainable full-stack products."
         />
 
-        <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2">
+        <div data-reveal-group className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2">
           {techCategories.map((category) => {
             const CategoryIcon = category.icon;
 
             return (
               <article
                 key={category.id}
+                data-reveal-item
                 className="editorial-card flex h-full flex-col p-5 sm:p-6"
               >
                 <div className="flex items-center gap-3">
@@ -44,7 +45,7 @@ export function TechStackSection() {
                       return (
                         <div
                           key={item.name}
-                          className="inline-flex items-center gap-2 rounded-full border border-(--border-hairline) bg-(--bg-surface) px-3.5 py-2 text-sm font-medium leading-none text-(--text-primary) transition-colors duration-200 hover:border-(--border-hover) hover:bg-(--bg-subtle) dark:hover:border-sky-400/40 md:px-4 md:text-[15px]"
+                          className="inline-flex items-center gap-2 rounded-full border border-(--border-hairline) bg-(--bg-surface) px-3.5 py-2 text-sm font-medium leading-none text-(--text-primary) transition-[translate,scale,border-color,background-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-(--border-hover) hover:bg-(--bg-subtle) active:translate-y-0 active:scale-[0.97] motion-reduce:transition-colors motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 md:px-4 md:text-[15px]"
                         >
                           <Icon
                             className="size-4 shrink-0 text-(--accent-primary) md:size-[18px]"

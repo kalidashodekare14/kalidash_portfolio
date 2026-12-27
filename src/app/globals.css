@@ -178,6 +178,29 @@
     @apply font-sans;
     scroll-behavior: smooth;
   }
+
+  /* Lenis smooth scrolling baseline */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis:not(.lenis-autoToggle).lenis-stopped {
+    overflow: clip;
+  }
+
+  .lenis [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-smooth iframe {
+    pointer-events: none;
+  }
+
   ::selection {
     background: var(--accent-edge);
     color: var(--text-primary);
@@ -252,22 +275,29 @@
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
     transition:
       border-color 200ms ease,
-      transform 200ms ease,
-      box-shadow 200ms ease;
+      box-shadow 220ms ease;
   }
 
   .editorial-card:hover {
     border-color: var(--border-hover);
     box-shadow: 0 4px 14px color-mix(in srgb, var(--text-primary) 5%, transparent);
-    transform: translateY(-1px);
+    translate: 0 -2px;
+  }
+
+  .editorial-card:active {
+    translate: 0 0;
   }
 
   @media (prefers-reduced-motion: reduce) {
     .editorial-card {
-      transition: border-color 200ms ease;
+      transition:
+        border-color 200ms ease,
+        box-shadow 220ms ease;
     }
-    .editorial-card:hover {
-      transform: none;
+    .editorial-card:hover,
+    .editorial-card:active {
+      translate: none;
+      scale: none;
     }
   }
 
@@ -278,17 +308,17 @@
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
     transition:
       border-color 200ms ease,
-      transform 200ms ease,
-      box-shadow 200ms ease;
+      box-shadow 220ms ease;
   }
 
   .about-card:hover {
     border-color: var(--border-hover);
-    box-shadow:
-      0 4px 14px color-mix(in srgb, var(--text-primary) 5%, transparent),
-      0 0 0 1px color-mix(in srgb, var(--accent-primary) 8%, transparent),
-      0 0 18px color-mix(in srgb, var(--accent-primary) 9%, transparent);
-    transform: translateY(-1px);
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--text-primary) 5%, transparent);
+    translate: 0 -2px;
+  }
+
+  .about-card:active {
+    translate: 0 0;
   }
 
   .dark .about-card:hover {
@@ -299,10 +329,12 @@
     .about-card {
       transition:
         border-color 200ms ease,
-        box-shadow 200ms ease;
+        box-shadow 220ms ease;
     }
-    .about-card:hover {
-      transform: none;
+    .about-card:hover,
+    .about-card:active {
+      translate: none;
+      scale: none;
     }
   }
 
