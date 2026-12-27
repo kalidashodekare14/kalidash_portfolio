@@ -24,7 +24,7 @@ export function KalidashLogo({ className, onNavigate }: KalidashLogoProps) {
       aria-label="Kalidash Odekare home"
       onClick={handleClick}
       className={cn(
-        "inline-flex items-baseline gap-[0.05em] rounded-sm font-display text-[26px] font-bold leading-none tracking-tight text-(--text-primary) transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary) focus-visible:ring-offset-2 focus-visible:ring-offset-(--bg-canvas) sm:text-[28px]",
+        "inline-flex items-baseline gap-[0.05em] rounded-sm font-display text-[24px] font-bold leading-none tracking-tight text-(--text-primary) transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary) focus-visible:ring-offset-2 focus-visible:ring-offset-(--bg-canvas) sm:text-[26px]",
         className,
       )}
     >

@@ -44,16 +44,16 @@ export function HeroSpotlightCard({ tabs }: HeroSpotlightCardProps) {
 
   return (
     <div
-      className="overflow-hidden rounded-2xl border border-(--border-hairline) bg-(--bg-surface)"
+      className="overflow-hidden rounded-xl border border-(--border-hairline) bg-(--bg-surface)"
       style={{
-        boxShadow: "0 18px 48px color-mix(in srgb, var(--text-primary) 7%, transparent)",
+        boxShadow: "0 12px 32px color-mix(in srgb, var(--text-primary) 6%, transparent)",
       }}
     >
-      <div className="border-b border-(--border-hairline) bg-(--bg-subtle)/70 p-2.5 sm:p-3">
+      <div className="border-b border-(--border-hairline) bg-(--bg-subtle)/70 p-1.5 sm:p-2">
         <div
           role="tablist"
           aria-label="Portfolio highlights"
-          className="grid grid-cols-3 gap-1.5 lg:flex lg:justify-between xl:grid xl:grid-cols-3"
+          className="grid grid-cols-3 gap-1"
         >
           {tabs.map((tab, index) => {
             const isActive = tab.id === activeId;
@@ -73,7 +73,7 @@ export function HeroSpotlightCard({ tabs }: HeroSpotlightCardProps) {
                 onClick={() => setActiveId(tab.id)}
                 onKeyDown={(event) => handleTabKeyDown(event, index)}
                 className={cn(
-                  "inline-flex min-h-11 items-center justify-center rounded-xl border px-2 py-2 text-center text-sm font-medium leading-tight transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary) sm:px-3 sm:text-base",
+                  "inline-flex h-9 items-center justify-center rounded-lg border px-2 text-center text-[13px] font-medium leading-none transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary)",
                   isActive
                     ? "border-(--border-hairline) bg-(--bg-surface) text-(--text-primary) shadow-sm"
                     : "border-transparent text-(--text-secondary) hover:bg-(--bg-surface)/70 hover:text-(--text-primary)",
@@ -99,35 +99,33 @@ export function HeroSpotlightCard({ tabs }: HeroSpotlightCardProps) {
               aria-hidden={!isActive}
               tabIndex={isActive ? 0 : -1}
               className={cn(
-                "col-start-1 row-start-1 flex min-h-[400px] flex-col p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--accent-primary) sm:min-h-[420px] sm:p-7",
+                "col-start-1 row-start-1 flex min-h-[340px] flex-col p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--accent-primary) sm:min-h-[350px] sm:p-6",
                 isActive ? "visible" : "pointer-events-none invisible",
               )}
             >
               <div>
-                <p className="font-mono text-sm font-medium uppercase tracking-[0.08em] text-(--accent-primary)">
-                  {tab.eyebrow}
-                </p>
-                <h2 className="mt-3 font-display text-2xl font-bold leading-tight tracking-tight text-(--text-primary) sm:text-[1.75rem]">
+                <p className="eyebrow-sm">{tab.eyebrow}</p>
+                <h2 className="mt-2 font-display text-lg font-bold leading-snug tracking-[-0.015em] text-(--text-primary) sm:text-xl">
                   {tab.title}
                 </h2>
                 {tab.subtitle ? (
-                  <p className="mt-2 text-base font-medium text-(--text-secondary)">
+                  <p className="mt-1 text-meta font-medium text-(--text-secondary)">
                     {tab.subtitle}
                   </p>
                 ) : null}
-                <p className="mt-4 text-base leading-relaxed text-(--text-secondary)">
+                <p className="mt-3 text-body-sm text-(--text-secondary)">
                   {tab.description}
                 </p>
               </div>
 
-              <div className="mt-6 flex flex-wrap gap-2">
+              <div className="mt-4 flex flex-wrap gap-1.5">
                 {tab.tags.map((tag) => (
                   <TechBadge key={tag.name} tech={tag} />
                 ))}
               </div>
 
               {tab.action ? (
-                <div className="mt-auto flex flex-wrap items-center gap-3 pt-7">
+                <div className="mt-auto flex flex-wrap items-center gap-2.5 pt-5">
                   {tab.action.caseStudyId ? (
                     <CaseStudyTrigger
                       projectId={tab.action.caseStudyId}
@@ -142,7 +140,7 @@ export function HeroSpotlightCard({ tabs }: HeroSpotlightCardProps) {
                   ) : tab.action.sectionId ? (
                     <Button
                       variant="outline"
-                      className={cn(outlineActionClass, "px-4 text-sm sm:px-5 sm:text-base")}
+                      className={outlineActionClass}
                       render={
                         <a
                           href={`#${tab.action.sectionId}`}

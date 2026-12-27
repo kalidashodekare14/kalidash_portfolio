@@ -31,7 +31,7 @@ export const projects: ProjectItem[] = [
     category: "AI-Powered Document Change Intelligence",
     featured: true,
     summary:
-      "An AI-powered document change intelligence platform that compares differences across PDFs, DOCX, TXT, and Markdown files, links every change to source evidence, and supports multiple AI providers.",
+      "An AI-powered document change intelligence platform that compares PDFs, DOCX, TXT, and Markdown files, links each change to source evidence, and supports multiple AI providers.",
     stack: [
       { name: "Next.js", icon: SiNextdotjs },
       { name: "NestJS", icon: SiNestjs },
@@ -78,7 +78,7 @@ export const projects: ProjectItem[] = [
     category: "Production Multi-Tenant Security Platform",
     featured: true,
     summary:
-      "Security decision infrastructure that turns scattered scanner findings into prioritized, explainable risk decisions. Built at AnantNetra Technologies for multi-tenant security teams.",
+      "Security decision infrastructure that turns scattered scanner findings into prioritized, explainable risk decisions for multi-tenant security teams. Built at AnantNetra Technologies.",
     stack: [
       { name: "Next.js", icon: SiNextdotjs },
       { name: "TypeScript", icon: SiTypescript },
@@ -123,7 +123,7 @@ export const projects: ProjectItem[] = [
     category: "Event Booking REST API",
     featured: true,
     summary:
-      "A production-style event booking API with role-based access for attendees and organizers, backed by database-level seat guarantees so concurrent bookings never oversell an event.",
+      "A production-style event booking API with role-based access for attendees and organizers, plus database-level seat guarantees so concurrent bookings never oversell.",
     stack: [
       { name: "Node.js", icon: SiNodedotjs },
       { name: "Express.js", icon: SiExpress },
@@ -164,7 +164,7 @@ export const projects: ProjectItem[] = [
     category: "Disaster Relief & Donation Platform",
     featured: false,
     summary:
-      "A disaster relief and donation platform connecting donors, receivers, volunteers, and admins, with AI-assisted urgency triage and local payment flows built for Bangladesh.",
+      "A disaster relief and donation platform connecting donors, receivers, volunteers, and admins, with AI-assisted urgency triage and local payment flows for Bangladesh.",
     stack: [
       { name: "Next.js", icon: SiNextdotjs },
       { name: "TypeScript", icon: SiTypescript },

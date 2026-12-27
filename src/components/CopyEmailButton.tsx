@@ -43,7 +43,7 @@ export function CopyEmailButton({
       className={cn(className)}
       aria-label={`Copy email address ${email}`}
     >
-      {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
+      {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
       {label ? <span>{copied ? "Copied" : label}</span> : null}
     </Button>
   );

@@ -39,7 +39,7 @@ export const heroSpotlightTabs: HeroSpotlightTab[] = [
     eyebrow: "Featured work",
     title: "ChangeRadar",
     description:
-      "An AI-powered document change intelligence platform that compares differences across any type of document and supports multiple AI providers, so teams can see exactly what changed and why it matters.",
+      "An AI-powered document change intelligence platform that compares PDFs, DOCX, TXT, and Markdown files, links every change to source evidence, and supports multiple AI providers.",
     tags: [
       { name: "Next.js", icon: SiNextdotjs },
       { name: "NestJS", icon: SiNestjs },
@@ -78,16 +78,16 @@ export const heroSpotlightTabs: HeroSpotlightTab[] = [
       { name: "AWS", icon: FaAws },
     ],
     action: {
-      label: "See the full tech stack",
+      label: "View tech stack",
       sectionId: "tech-stack",
     },
   },
   {
     id: "learning",
     label: "Learning",
-    eyebrow: "In progress · 2026",
+    eyebrow: "Currently learning",
     title: "Next Level Software Development with AI Engineering",
-    subtitle: "Level 2 · 2026",
+    subtitle: "Programming Hero · Level 2 · 2026",
     description:
       "Building production-ready AI features and scalable SaaS systems through Programming Hero's advanced engineering program.",
     tags: [

@@ -16,15 +16,15 @@ export function SectionHeading({
   className,
 }: SectionHeadingProps) {
   return (
-    <div className={cn("mb-12 max-w-3xl sm:mb-14", className)}>
-      <p className="font-mono text-sm font-medium tracking-[0.08em] text-(--accent-primary)">
+    <div className={cn("mb-8 max-w-2xl sm:mb-10", className)}>
+      <p className="eyebrow">
         {index} / {eyebrow}
       </p>
-      <h2 className="mt-4 font-display text-[2rem] font-bold leading-[1.15] tracking-tight text-balance text-(--text-primary) sm:text-[2.5rem] lg:text-[2.75rem]">
+      <h2 className="mt-3 font-display text-[1.625rem] font-bold leading-[1.15] tracking-[-0.02em] text-balance text-(--text-primary) sm:text-[1.875rem] lg:text-[2rem]">
         {title}
       </h2>
       {description ? (
-        <p className="mt-5 text-lg leading-relaxed text-(--text-secondary)">
+        <p className="mt-3 max-w-xl text-body text-(--text-secondary)">
           {description}
         </p>
       ) : null}

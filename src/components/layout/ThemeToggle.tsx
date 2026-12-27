@@ -18,7 +18,7 @@ export function ThemeToggle() {
       <Button
         variant="outline"
         size="sm"
-        className={cn(outlineActionClass, "h-10 gap-2 px-3 text-sm font-medium")}
+        className={cn(outlineActionClass, "h-9 gap-1.5 px-2.5 text-[13px] font-medium")}
         aria-label="Toggle color theme"
         disabled
       >
@@ -34,7 +34,7 @@ export function ThemeToggle() {
     <Button
       variant="outline"
       size="sm"
-      className={cn(outlineActionClass, "h-10 gap-2 px-3 text-sm font-medium")}
+      className={cn(outlineActionClass, "h-9 gap-1.5 px-2.5 text-[13px] font-medium")}
       onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
     >

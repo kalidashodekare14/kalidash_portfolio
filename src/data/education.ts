@@ -9,7 +9,7 @@ export const education: EducationItem[] = [
     status: "active",
     statusLabel: "In progress",
     description:
-      "Undergraduate studies that strengthen analytical reading, structured argument, and communication, while I continue building software professionally.",
+      "Undergraduate studies that sharpen analytical reading, structured argument, and communication while I keep building software professionally.",
   },
   {
     id: "hsc",
@@ -18,7 +18,7 @@ export const education: EducationItem[] = [
     status: "completed",
     statusLabel: "Completed",
     description:
-      "Completed higher secondary education with a focus on academic discipline and continuous learning.",
+      "Completed higher secondary education and built the study habits I still rely on today.",
   },
 ];
 
@@ -31,7 +31,7 @@ export const training: EducationItem[] = [
     status: "active",
     statusLabel: "In progress",
     description:
-      "An advanced, project-driven program covering production backend architecture and applied AI engineering for real products.",
+      "A project-driven program covering production backend architecture and applied AI engineering for real products.",
     topics: [
       "Vector databases",
       "Multi-tenant SaaS architecture",
@@ -42,14 +42,14 @@ export const training: EducationItem[] = [
     ],
   },
   {
-    id: "ph-complete-web-development",
-    degree: "Complete Web Development Course With Jhankar Mahbub",
+    id: "ph-mern-stack",
+    degree: "MERN Stack Development Course with Jhankar Mahbub",
     institution: "Programming Hero",
     period: "2024",
     status: "completed",
     statusLabel: "Completed",
     description:
-      "Intensive frontend and MERN stack training covering modern JavaScript, React, Tailwind CSS, Node.js, Express, MongoDB, authentication, and responsive UI engineering.",
+      "Hands-on frontend and MERN stack training covering modern JavaScript, React, Tailwind CSS, Node.js, Express, MongoDB, authentication, and responsive UI.",
     topics: ["JavaScript", "React", "Node.js", "Express.js", "MongoDB"],
   },
 ];

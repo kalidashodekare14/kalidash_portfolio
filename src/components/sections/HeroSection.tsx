@@ -16,28 +16,28 @@ export function HeroSection() {
       className="relative overflow-hidden border-b border-(--border-hairline) bg-(--bg-canvas)"
     >
       <div className="bg-hero-glow pointer-events-none absolute inset-0" aria-hidden="true" />
-      <div className="page-container relative py-16 sm:py-20 lg:py-28">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
+      <div className="page-container relative py-12 sm:py-16 lg:py-20">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10 xl:gap-12">
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-(--border-hairline) bg-(--status-open-bg) px-4 py-2 text-sm font-medium text-(--status-open-fg) sm:text-base">
+            <div className="inline-flex items-center gap-2 rounded-full border border-(--border-hairline) bg-(--status-open-bg) px-3 py-1.5 text-[13px] font-medium leading-none text-(--status-open-fg)">
               <span
-                className="size-2 shrink-0 rounded-full bg-(--status-open-fg)"
+                className="size-1.5 shrink-0 rounded-full bg-(--status-open-fg)"
                 aria-hidden="true"
               />
               <span>{profile.availabilityLabel}</span>
             </div>
 
-            <h1 className="mt-7 font-display text-[2.75rem] font-bold leading-[1.05] tracking-tight text-balance text-(--text-primary) sm:text-6xl lg:text-[4.25rem]">
+            <h1 className="mt-5 font-display text-[2.5rem] font-bold leading-[1.08] tracking-[-0.03em] text-balance text-(--text-primary) sm:text-[2.75rem] lg:text-[3rem]">
               {profile.name}
             </h1>
-            <p className="mt-4 font-display text-2xl font-semibold tracking-tight text-(--accent-primary) sm:text-3xl">
+            <p className="mt-2.5 font-display text-lg font-semibold tracking-[-0.01em] text-(--accent-primary) sm:text-xl">
               {profile.role}
             </p>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-(--text-secondary) sm:text-xl">
+            <p className="mt-4 max-w-xl text-body-lg text-(--text-secondary)">
               {profile.valueProposition}
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-3">
+            <div className="mt-7 flex flex-wrap items-center gap-2.5">
               <Button
                 className={primaryActionClass}
                 render={

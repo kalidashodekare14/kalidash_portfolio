@@ -6,14 +6,14 @@ import { ResumeDownloadButton } from "@/components/ResumeDownloadButton";
 import { SectionHeading } from "@/components/SectionHeading";
 import { PortraitCard } from "@/components/sections/PortraitCard";
 import { profile } from "@/data/profile";
-import { outlineActionClass, primaryActionClass } from "@/lib/styles";
+import { compactActionClass, outlineActionClass, primaryActionClass } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 
 export function AboutSection() {
   return (
     <section
       id="about"
-      className="scroll-mt-24 border-b border-(--border-hairline) bg-(--bg-canvas) py-20 sm:py-24"
+      className="scroll-mt-24 border-b border-(--border-hairline) bg-(--bg-canvas) py-14 sm:py-16 lg:py-20"
     >
       <div className="page-container">
         <SectionHeading
@@ -22,9 +22,9 @@ export function AboutSection() {
           title="I build complete products, from interface to infrastructure."
         />
 
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
-            <div className="space-y-5 text-base leading-relaxed text-(--text-secondary) sm:text-lg">
+            <div className="space-y-4 text-body text-(--text-secondary)">
               <p>
                 I&apos;m Kalidash Odekare, a Full Stack Developer based in Dinajpur,
                 Bangladesh. I enjoy turning messy requirements into clear, reliable web
@@ -44,52 +44,58 @@ export function AboutSection() {
               </p>
             </div>
 
-            <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-[0.9fr_0.95fr_1.65fr]">
-              <div className="editorial-card min-w-0 p-5">
-                <div className="flex items-center gap-2 text-(--text-secondary)">
-                  <Briefcase className="size-4 shrink-0 text-(--accent-primary)" aria-hidden="true" />
-                  <span className="font-mono text-sm tracking-wide">Role focus</span>
+            <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-[1.1fr_1.1fr_1.45fr]">
+              <div className="editorial-card min-w-0 p-4">
+                <div className="flex items-center gap-1.5 text-(--text-secondary)">
+                  <Briefcase className="size-3.5 shrink-0 text-(--accent-primary)" aria-hidden="true" />
+                  <span className="font-mono text-[11px] font-medium uppercase tracking-[0.1em]">
+                    Role focus
+                  </span>
                 </div>
-                <p className="mt-3 text-base font-semibold leading-snug text-(--text-primary)">
+                <p className="mt-2 text-body font-semibold leading-snug text-(--text-primary)">
                   Full Stack Developer
                 </p>
-                <p className="mt-1 text-sm leading-relaxed text-(--text-secondary)">
+                <p className="mt-0.5 text-meta text-(--text-secondary)">
                   Open to full-time roles
                 </p>
               </div>
 
-              <div className="editorial-card min-w-0 p-5">
-                <div className="flex items-center gap-2 text-(--text-secondary)">
-                  <MapPin className="size-4 shrink-0 text-(--accent-primary)" aria-hidden="true" />
-                  <span className="font-mono text-sm tracking-wide">Location</span>
+              <div className="editorial-card min-w-0 p-4">
+                <div className="flex items-center gap-1.5 text-(--text-secondary)">
+                  <MapPin className="size-3.5 shrink-0 text-(--accent-primary)" aria-hidden="true" />
+                  <span className="font-mono text-[11px] font-medium uppercase tracking-[0.1em]">
+                    Location
+                  </span>
                 </div>
-                <p className="mt-3 text-base font-semibold leading-snug text-(--text-primary)">
+                <p className="mt-2 text-body font-semibold leading-snug text-(--text-primary)">
                   {profile.location}
                 </p>
-                <p className="mt-1 text-sm leading-relaxed text-(--text-secondary)">
+                <p className="mt-0.5 text-meta text-(--text-secondary)">
                   Remote-friendly
                 </p>
               </div>
 
-              <div className="editorial-card min-w-0 p-5 sm:col-span-2 lg:col-span-1">
-                <div className="flex items-center gap-2 text-(--text-secondary)">
-                  <Mail className="size-4 shrink-0 text-(--accent-primary)" aria-hidden="true" />
-                  <span className="font-mono text-sm tracking-wide">Email</span>
+              <div className="editorial-card min-w-0 p-4 sm:col-span-2 lg:col-span-1">
+                <div className="flex items-center gap-1.5 text-(--text-secondary)">
+                  <Mail className="size-3.5 shrink-0 text-(--accent-primary)" aria-hidden="true" />
+                  <span className="font-mono text-[11px] font-medium uppercase tracking-[0.1em]">
+                    Email
+                  </span>
                 </div>
-                <p className="mt-3 break-all text-base font-semibold leading-snug text-(--text-primary)">
+                <p className="mt-2 break-all text-body font-semibold leading-snug text-(--text-primary)">
                   {profile.email}
                 </p>
-                <div className="mt-3">
+                <div className="mt-2.5">
                   <CopyEmailButton
                     email={profile.email}
                     label="Copy"
-                    className={cn(outlineActionClass, "h-9 gap-1.5 px-3 text-sm")}
+                    className={cn(compactActionClass, "h-8 gap-1.5 px-2.5 text-xs")}
                   />
                 </div>
               </div>
             </div>
 
-            <div className="mt-9 flex flex-wrap items-center gap-3">
+            <div className="mt-7 flex flex-wrap items-center gap-2.5">
               <a
                 href={profile.githubUrl}
                 target="_blank"
@@ -119,7 +125,7 @@ export function AboutSection() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 lg:pt-2">
+          <div className="lg:col-span-5">
             <PortraitCard />
           </div>
         </div>

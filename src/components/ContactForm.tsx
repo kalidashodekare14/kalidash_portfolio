@@ -19,9 +19,11 @@ const initialValues: ContactFormValues = {
 };
 
 const fieldClass =
-  "rounded-xl border-(--border-hairline) bg-(--bg-canvas) px-4 text-base text-(--text-primary) placeholder:text-(--text-secondary) focus-visible:border-(--accent-primary) focus-visible:ring-2 focus-visible:ring-(--accent-primary)/30 md:text-base dark:border-(--border-hairline) dark:bg-(--bg-canvas)";
+  "rounded-lg border-(--border-hairline) bg-(--bg-canvas) px-3.5 text-base text-(--text-primary) placeholder:text-(--text-secondary) focus-visible:border-(--accent-primary) focus-visible:ring-2 focus-visible:ring-(--accent-primary)/30 md:text-base dark:border-(--border-hairline) dark:bg-(--bg-canvas)";
 
-const inputClass = cn(fieldClass, "h-12");
+const inputClass = cn(fieldClass, "h-11");
+
+const labelClass = "block text-meta font-medium text-(--text-primary)";
 
 export function ContactForm() {
   const [values, setValues] = useState<ContactFormValues>(initialValues);
@@ -82,10 +84,10 @@ export function ContactForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+    <form onSubmit={handleSubmit} className="space-y-4" noValidate>
       {submitted ? (
         <div
-          className="rounded-xl border border-(--accent-edge) bg-(--accent-tint) px-5 py-4 text-base leading-relaxed text-(--text-primary)"
+          className="rounded-lg border border-(--accent-edge) bg-(--accent-tint) px-4 py-3 text-body-sm text-(--text-primary)"
           role="status"
         >
           Thanks for reaching out. Your inquiry has been received, and I&apos;ll get back to
@@ -95,15 +97,15 @@ export function ContactForm() {
 
       {submitError ? (
         <div
-          className="rounded-xl border border-destructive/30 bg-destructive/10 px-5 py-4 text-base leading-relaxed text-destructive"
+          className="rounded-lg border border-destructive/30 bg-destructive/10 px-4 py-3 text-body-sm text-destructive"
           role="alert"
         >
           {submitError}
         </div>
       ) : null}
 
-      <div className="space-y-2.5">
-        <label htmlFor="name" className="block text-base font-medium text-(--text-primary)">
+      <div className="space-y-1.5">
+        <label htmlFor="name" className={labelClass}>
           Name
         </label>
         <Input
@@ -118,14 +120,14 @@ export function ContactForm() {
           aria-describedby={errors.name ? "name-error" : undefined}
         />
         {errors.name ? (
-          <p id="name-error" className="text-sm text-destructive">
+          <p id="name-error" className="text-meta text-destructive">
             {errors.name}
           </p>
         ) : null}
       </div>
 
-      <div className="space-y-2.5">
-        <label htmlFor="email" className="block text-base font-medium text-(--text-primary)">
+      <div className="space-y-1.5">
+        <label htmlFor="email" className={labelClass}>
           Work Email
         </label>
         <Input
@@ -141,14 +143,14 @@ export function ContactForm() {
           aria-describedby={errors.email ? "email-error" : undefined}
         />
         {errors.email ? (
-          <p id="email-error" className="text-sm text-destructive">
+          <p id="email-error" className="text-meta text-destructive">
             {errors.email}
           </p>
         ) : null}
       </div>
 
-      <div className="space-y-2.5">
-        <label htmlFor="message" className="block text-base font-medium text-(--text-primary)">
+      <div className="space-y-1.5">
+        <label htmlFor="message" className={labelClass}>
           Role / Interview Details
         </label>
         <Textarea
@@ -156,13 +158,13 @@ export function ContactForm() {
           name="message"
           value={values.message}
           onChange={(e) => handleChange("message", e.target.value)}
-          className={cn(fieldClass, "min-h-36 resize-y py-3.5 md:text-base")}
+          className={cn(fieldClass, "min-h-32 resize-y py-3 md:text-base")}
           placeholder="Share the role, team, or interview details..."
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "message-error" : undefined}
         />
         {errors.message ? (
-          <p id="message-error" className="text-sm text-destructive">
+          <p id="message-error" className="text-meta text-destructive">
             {errors.message}
           </p>
         ) : null}
@@ -171,7 +173,7 @@ export function ContactForm() {
       <Button
         type="submit"
         disabled={submitting}
-        className={cn(primaryActionClass, "h-12 w-full rounded-xl px-6 text-base")}
+        className={cn(primaryActionClass, "h-11 w-full px-5")}
       >
         {submitting ? "Sending..." : "Send Inquiry"}
         <Send className="size-4" aria-hidden="true" />

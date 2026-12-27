@@ -27,7 +27,6 @@ export interface ExperienceItem {
   employmentType: string;
   location: string;
   period: string;
-  tenureNote?: string;
   summary: string;
   highlights: string[];
   stack: TechItem[];

@@ -12,6 +12,14 @@ export function scrollToSection(sectionId: string): void {
     behavior: reducedMotion ? "auto" : "smooth",
     block: "start",
   });
+
+  if (window.location.hash) {
+    window.history.replaceState(
+      null,
+      "",
+      `${window.location.pathname}${window.location.search}`,
+    );
+  }
 }
 
 export function handleSectionLinkClick(

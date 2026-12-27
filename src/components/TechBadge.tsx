@@ -12,11 +12,11 @@ export function TechBadge({ tech, className }: TechBadgeProps) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 rounded-full border border-(--border-hairline) bg-(--bg-surface) px-3.5 py-1.5 text-sm font-medium leading-none text-(--text-primary)",
+        "inline-flex items-center gap-1.5 rounded-full border border-(--border-hairline) bg-(--bg-surface) px-2 py-1 text-[13px] font-medium leading-none text-(--text-primary) sm:px-2.5",
         className,
       )}
     >
-      <Icon className="size-4 shrink-0 text-(--accent-primary)" aria-hidden="true" />
+      <Icon className="size-3.5 shrink-0 text-(--accent-primary)" aria-hidden="true" />
       <span>{tech.name}</span>
     </span>
   );
