@@ -1,11 +1,12 @@
 import { BookOpen, GraduationCap } from "lucide-react";
+import { SectionHeading } from "@/components/SectionHeading";
 import { education, training } from "@/data/education";
-import type { EducationItem } from "@/types/portfolio";
 import { cn } from "@/lib/utils";
+import type { EducationItem } from "@/types/portfolio";
 
 const statusConfig = {
   active: {
-    label: "Active • Pursuing",
+    label: "In progress",
     badgeClass: "border-(--accent-edge) bg-(--accent-tint) text-(--accent-primary)",
     dotClass: "bg-(--accent-primary)",
   },
@@ -28,30 +29,31 @@ function EducationCard({
 
   return (
     <article
+      data-reveal-item
       className={cn(
-        "editorial-card relative flex h-full flex-col overflow-hidden p-6 sm:p-7",
+        "editorial-card relative flex h-full flex-col overflow-hidden p-5",
         isActive && "border-(--accent-edge)",
       )}
     >
       {isActive ? (
-        <div className="absolute inset-x-0 top-0 h-1 bg-(--accent-primary)" aria-hidden="true" />
+        <div className="absolute inset-x-0 top-0 h-[3px] bg-(--accent-primary)" aria-hidden="true" />
       ) : null}
 
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex items-start justify-between gap-3">
         <div
           className={cn(
-            "flex size-11 shrink-0 items-center justify-center rounded-xl border text-(--accent-primary)",
+            "flex size-10 shrink-0 items-center justify-center rounded-lg border text-(--accent-primary)",
             isActive
               ? "border-(--accent-edge) bg-(--accent-tint)"
               : "border-(--border-hairline) bg-(--bg-subtle)",
           )}
         >
-          <Icon className="size-5" aria-hidden="true" />
+          <Icon className="size-[18px]" aria-hidden="true" />
         </div>
 
         <span
           className={cn(
-            "inline-flex shrink-0 items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11px] font-medium tracking-wide",
+            "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[11px] font-medium uppercase leading-none tracking-[0.08em]",
             status.badgeClass,
           )}
         >
@@ -60,19 +62,30 @@ function EducationCard({
         </span>
       </div>
 
-      <div className="mt-6 flex flex-1 flex-col">
-        <h3 className="font-display text-xl font-semibold tracking-tight text-(--text-primary)">
+      <div className="mt-4 flex flex-1 flex-col">
+        <h3 className="font-display text-lg font-bold leading-snug tracking-[-0.015em] text-(--text-primary) sm:text-xl">
           {item.degree}
         </h3>
-        <p className="mt-2 text-sm font-medium text-(--text-secondary)">{item.institution}</p>
+        <p className="mt-1 text-body-sm font-medium text-(--text-secondary)">
+          {item.institution}
+        </p>
         {item.period ? (
-          <p className="mt-2 font-mono text-xs tracking-wide text-(--text-secondary)">
+          <p className="mt-1 font-mono text-meta tracking-[0.02em] text-(--text-secondary)">
             {item.period}
           </p>
         ) : null}
-        <p className="mt-4 text-sm leading-relaxed text-(--text-secondary) sm:text-base">
-          {item.description}
-        </p>
+        {item.topics?.length ? (
+          <div className="mt-4 flex flex-wrap gap-1.5">
+            {item.topics.map((topic) => (
+              <span
+                key={topic}
+                className="inline-flex items-center rounded-full border border-(--border-hairline) bg-(--bg-subtle) px-2.5 py-1 text-xs font-medium leading-none text-(--text-primary)"
+              >
+                {topic}
+              </span>
+            ))}
+          </div>
+        ) : null}
       </div>
     </article>
   );
@@ -82,37 +95,34 @@ export function EducationSection() {
   return (
     <section
       id="education"
-      className="scroll-mt-24 border-b border-(--border-hairline) bg-(--bg-canvas) py-20 sm:py-24"
+      className="scroll-mt-24 border-b border-(--border-hairline) bg-(--bg-canvas) py-14 sm:py-16 lg:py-20"
     >
       <div className="page-container">
-        <div className="mb-10">
-          <p className="font-mono text-sm tracking-[0.08em] text-(--accent-primary)">
-            05 / EDUCATION
-          </p>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-(--text-primary) sm:text-4xl">
-            Academic background
-          </h2>
-        </div>
+        <SectionHeading
+          index="05"
+          eyebrow="Education"
+          title="Education"
+        />
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div data-reveal-group className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
           {education.map((item) => (
             <EducationCard key={item.id} item={item} icon={GraduationCap} />
           ))}
         </div>
 
-        <div className="mt-14">
-          <p className="font-mono text-sm tracking-[0.08em] text-(--accent-primary)">
-            TRAINING &amp; BOOTCAMPS
-          </p>
-          <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight text-(--text-primary) sm:text-3xl">
-            Technical courses
+        <div className="mt-10 sm:mt-12">
+          <h3
+            data-reveal
+            className="mb-5 font-display text-xl font-bold tracking-[-0.015em] text-(--text-primary) sm:text-[1.375rem]"
+          >
+            Courses
           </h3>
-        </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-          {training.map((item) => (
-            <EducationCard key={item.id} item={item} icon={BookOpen} />
-          ))}
+          <div data-reveal-group className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
+            {training.map((item) => (
+              <EducationCard key={item.id} item={item} icon={BookOpen} />
+            ))}
+          </div>
         </div>
       </div>
     </section>

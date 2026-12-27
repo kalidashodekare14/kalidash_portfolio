@@ -3,11 +3,63 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { ProjectRepoLinks } from "@/components/ProjectRepoLinks";
+import { SectionHeading } from "@/components/SectionHeading";
 import { TechBadge } from "@/components/TechBadge";
 import { Button } from "@/components/ui/button";
 import { ProjectCaseStudyModal } from "@/components/modals/ProjectCaseStudyModal";
 import { projects } from "@/data/projects";
+import { outlineActionClass } from "@/lib/styles";
+import { cn } from "@/lib/utils";
 import type { ProjectItem } from "@/types/portfolio";
+
+interface ProjectCardProps {
+  project: ProjectItem;
+  onOpen: (project: ProjectItem) => void;
+  compact?: boolean;
+}
+
+function ProjectCard({ project, onOpen, compact = false }: ProjectCardProps) {
+  return (
+    <article data-reveal-item className="editorial-card flex h-full flex-col p-6 sm:p-7">
+      <p className="font-mono text-sm font-medium tracking-[0.04em] text-(--accent-primary)">
+        {project.category}
+      </p>
+      <h3
+        className={cn(
+          "mt-3 font-display font-bold tracking-tight text-(--text-primary)",
+          compact ? "text-xl sm:text-[1.375rem]" : "text-2xl",
+        )}
+      >
+        {project.title}
+      </h3>
+      <p className="mt-3 text-base leading-relaxed text-(--text-secondary)">
+        {project.summary}
+      </p>
+
+      <div className="mt-5 flex flex-wrap gap-2">
+        {project.stack.map((tech) => (
+          <TechBadge key={tech.name} tech={tech} />
+        ))}
+      </div>
+
+      <div className="mt-auto flex flex-wrap items-center gap-2.5 pt-7">
+        <Button
+          variant="outline"
+          className={cn(
+            outlineActionClass,
+            "gap-2 px-4 text-sm font-semibold sm:text-base",
+          )}
+          onClick={() => onOpen(project)}
+          aria-label={`Open case study for ${project.title}`}
+        >
+          View Case Study
+          <ArrowUpRight className="size-4" aria-hidden="true" />
+        </Button>
+        <ProjectRepoLinks project={project} />
+      </div>
+    </article>
+  );
+}
 
 export function ProjectsSection() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
@@ -23,10 +75,11 @@ export function ProjectsSection() {
 
   useEffect(() => {
     const handler = (event: Event) => {
-      const customEvent = event as CustomEvent<string>;
-      const project = projects.find((item) => item.id === customEvent.detail);
+      const projectId = (event as CustomEvent<string>).detail;
+      const project = projects.find((item) => item.id === projectId);
       if (project) {
-        openProject(project);
+        setSelectedProject(project);
+        setOpen(true);
       }
     };
 
@@ -37,95 +90,43 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="scroll-mt-24 border-b border-(--border-hairline) bg-(--bg-canvas) py-20 sm:py-24"
+      className="scroll-mt-24 border-b border-(--border-hairline) bg-(--bg-canvas) py-14 sm:py-16 lg:py-20"
     >
       <div className="page-container">
-        <div className="mb-10">
-          <p className="font-mono text-sm tracking-[0.08em] text-(--accent-primary)">
-            03 / SELECTED SYSTEMS
-          </p>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-(--text-primary) sm:text-4xl">
-            Featured engineering projects
-          </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-(--text-secondary)">
-            Production-minded systems and full-stack builds with clear architecture, practical
-            tradeoffs, and measurable product value.
-          </p>
-        </div>
+        <SectionHeading
+          index="03"
+          eyebrow="Selected work"
+          title="Featured engineering projects"
+        />
 
-        <div className="grid gap-6 lg:grid-cols-3">
+        <div data-reveal-group className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {featured.map((project) => (
-            <article key={project.id} className="editorial-card flex h-full flex-col p-6">
-              <p className="font-mono text-xs tracking-[0.08em] text-(--accent-primary)">
-                {project.category.toUpperCase()}
-              </p>
-              <h3 className="mt-3 font-display text-xl font-semibold tracking-tight text-(--text-primary)">
-                {project.title}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-(--text-secondary)">
-                {project.summary}
-              </p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {project.stack.map((tech) => (
-                  <TechBadge key={tech.name} tech={tech} />
-                ))}
-              </div>
-              <div className="mt-auto flex flex-wrap items-center gap-2 pt-6">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="h-9 gap-2 border-(--border-hairline) bg-(--bg-surface) text-(--text-primary) hover:border-(--border-hover) hover:bg-(--bg-subtle)"
-                  onClick={() => openProject(project)}
-                  aria-label={`Open case study for ${project.title}`}
-                >
-                  View Case Study
-                  <ArrowUpRight className="size-4" />
-                </Button>
-                <ProjectRepoLinks project={project} buttonClassName="h-9 gap-2" />
-              </div>
-            </article>
+            <ProjectCard key={project.id} project={project} onOpen={openProject} />
           ))}
         </div>
 
-        {/* <div className="mt-14">
-          <div className="mb-6 flex items-center justify-between gap-4">
-            <h3 className="font-display text-xl font-semibold tracking-tight text-(--text-primary) sm:text-2xl">
-              Additional Full-Stack Builds
-            </h3>
+        {additional.length > 0 ? (
+          <div className="mt-12 sm:mt-16">
+            <div className="mb-5 max-w-3xl">
+              <h3
+                data-reveal
+                className="font-display text-2xl font-bold tracking-tight text-(--text-primary) sm:text-3xl"
+              >
+                Additional builds
+              </h3>
+            </div>
+            <div data-reveal-group className="grid gap-6 md:grid-cols-2">
+              {additional.map((project) => (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  onOpen={openProject}
+                  compact
+                />
+              ))}
+            </div>
           </div>
-          <div className="grid gap-4 md:grid-cols-3">
-            {additional.map((project) => (
-              <article key={project.id} className="editorial-card flex h-full flex-col p-5">
-                <p className="font-mono text-[11px] tracking-[0.08em] text-(--accent-primary)">
-                  {project.category.toUpperCase()}
-                </p>
-                <h4 className="mt-2 font-display text-lg font-semibold tracking-tight text-(--text-primary)">
-                  {project.title}
-                </h4>
-                <p className="mt-2 text-sm leading-relaxed text-(--text-secondary)">
-                  {project.summary}
-                </p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {project.stack.slice(0, 4).map((tech) => (
-                    <TechBadge key={tech.name} tech={tech} />
-                  ))}
-                </div>
-                <div className="mt-auto flex flex-wrap items-center gap-3 pt-5">
-                  <button
-                    type="button"
-                    onClick={() => openProject(project)}
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-(--accent-primary) underline-offset-4 hover:text-(--accent-hover) hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary)"
-                    aria-label={`Open case study for ${project.title}`}
-                  >
-                    View Case Study
-                    <ArrowUpRight className="size-4" />
-                  </button>
-                  <ProjectRepoLinks project={project} buttonClassName="h-8 gap-1.5" />
-                </div>
-              </article>
-            ))}
-          </div>
-        </div> */}
+        ) : null}
       </div>
 
       <ProjectCaseStudyModal

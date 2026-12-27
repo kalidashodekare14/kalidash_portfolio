@@ -1,14 +1,13 @@
 "use client";
 
-import { ArrowRight, Briefcase, ExternalLink } from "lucide-react";
-import { SiGithub } from "react-icons/si";
+import { ArrowRight, Briefcase } from "lucide-react";
 import { FaLinkedin } from "react-icons/fa6";
+import { SiGithub } from "react-icons/si";
+import { HeroSpotlightCard } from "@/components/sections/HeroSpotlightCard";
 import { Button } from "@/components/ui/button";
-import { CaseStudyTrigger } from "@/components/CaseStudyTrigger";
-import { CopyEmailButton } from "@/components/CopyEmailButton";
-import { TechBadge } from "@/components/TechBadge";
-import { heroHighlightCards, profile } from "@/data/profile";
+import { heroSpotlightTabs, profile } from "@/data/profile";
 import { handleSectionLinkClick } from "@/lib/scroll";
+import { outlineActionClass, primaryActionClass } from "@/lib/styles";
 
 export function HeroSection() {
   return (
@@ -17,165 +16,84 @@ export function HeroSection() {
       className="relative overflow-hidden border-b border-(--border-hairline) bg-(--bg-canvas)"
     >
       <div className="bg-hero-glow pointer-events-none absolute inset-0" aria-hidden="true" />
-      <div className="page-container relative py-20 sm:py-24 lg:py-28">
-        <div className="max-w-3xl">
-          {/* <div className="inline-flex items-center gap-2 rounded-full border border-(--accent-edge) bg-(--accent-tint) px-3 py-1 text-xs font-medium text-(--accent-primary)">
-            <span
-              className="size-2 rounded-full bg-(--status-open-fg)"
-              aria-hidden="true"
-            />
-            <span className="font-mono tracking-wide">{profile.availabilityLabel}</span>
-          </div> */}
+      <div className="page-container relative py-12 sm:py-16 lg:py-20">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10 xl:gap-12">
+          <div className="lg:col-span-7">
+            <div className="inline-flex items-center gap-2 rounded-full border border-(--border-hairline) bg-(--status-open-bg) px-3 py-1.5 text-[13px] font-medium leading-none text-(--status-open-fg)">
+              <span
+                className="size-1.5 shrink-0 rounded-full bg-(--status-open-fg)"
+                aria-hidden="true"
+              />
+              <span>{profile.availabilityLabel}</span>
+            </div>
 
-          <h1 className="mt-6 font-display text-4xl font-bold tracking-tight text-(--text-primary) sm:text-5xl lg:text-6xl">
-            {profile.name}
-          </h1>
-          <p className="mt-3 font-display text-2xl font-semibold tracking-tight text-(--accent-primary) sm:text-3xl lg:text-4xl">
-            Full Stack Developer
-          </p>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-(--text-secondary) sm:text-lg">
-            {profile.valueProposition}
-          </p>
+            <h1 className="mt-5 font-display text-[2.5rem] font-bold leading-[1.08] tracking-[-0.03em] text-balance text-(--text-primary) sm:text-[2.75rem] lg:text-[3rem]">
+              {profile.name}
+            </h1>
+            <p className="mt-2.5 font-display text-lg font-semibold tracking-[-0.01em] text-(--accent-primary) sm:text-xl">
+              {profile.role}
+            </p>
+            <p className="mt-4 max-w-xl text-body-lg text-(--text-secondary)">
+              {profile.valueProposition}
+            </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Button
-              className="h-11 gap-2 bg-(--accent-primary) px-5 text-white hover:bg-(--accent-hover)"
-              render={
-                <a
-                  href="#projects"
-                  aria-label="View engineering projects"
-                  onClick={(event) => handleSectionLinkClick(event, "projects")}
-                />
-              }
-            >
-              View Engineering Projects
-              <ArrowRight className="size-4" />
-            </Button>
-            <Button
-              variant="outline"
-              className="h-11 gap-2 border-(--border-hairline) bg-(--bg-surface) px-5 text-(--text-primary) hover:border-(--border-hover) hover:bg-(--bg-subtle)"
-              render={
-                <a
-                  href="#experience"
-                  aria-label="View work experience"
-                  onClick={(event) => handleSectionLinkClick(event, "experience")}
-                />
-              }
-            >
-              <Briefcase className="size-4" />
-              Work Experience
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              className="h-9 gap-2 text-(--text-secondary) hover:bg-(--bg-subtle) hover:text-(--text-primary)"
-              render={
-                <a
-                  href={profile.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Visit GitHub profile"
-                />
-              }
-            >
-              <SiGithub className="size-4" />
-              GitHub
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              className="h-9 gap-2 text-(--text-secondary) hover:bg-(--bg-subtle) hover:text-(--text-primary)"
-              render={
-                <a
-                  href={profile.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Visit LinkedIn profile"
-                />
-              }
-            >
-              <FaLinkedin className="size-4" />
-              LinkedIn
-            </Button>
-            <CopyEmailButton
-              email={profile.email}
-              className="h-9 border-(--border-hairline) bg-(--bg-surface) text-(--text-primary) hover:border-(--border-hover) hover:bg-(--bg-subtle)"
-            />
+            <div className="mt-7 flex flex-wrap items-center gap-2.5">
+              <Button
+                className={primaryActionClass}
+                render={
+                  <a
+                    href="#projects"
+                    aria-label="View projects"
+                    onClick={(event) => handleSectionLinkClick(event, "projects")}
+                  />
+                }
+              >
+                View Projects
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Button>
+
+              <Button
+                variant="outline"
+                className={outlineActionClass}
+                render={
+                  <a
+                    href="#experience"
+                    aria-label="View work experience"
+                    onClick={(event) => handleSectionLinkClick(event, "experience")}
+                  />
+                }
+              >
+                <Briefcase className="size-4" aria-hidden="true" />
+                Work Experience
+              </Button>
+
+              <a
+                href={profile.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={outlineActionClass}
+                aria-label="Visit GitHub profile"
+              >
+                <SiGithub className="size-4" aria-hidden="true" />
+                GitHub
+              </a>
+
+              <a
+                href={profile.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={outlineActionClass}
+                aria-label="Visit LinkedIn profile"
+              >
+                <FaLinkedin className="size-4" aria-hidden="true" />
+                LinkedIn
+              </a>
+            </div>
           </div>
-        </div>
 
-        <div className="mt-14 grid gap-4 md:grid-cols-3">
-          {heroHighlightCards.map((card) => (
-            <article
-              key={card.id}
-              className="editorial-card flex h-full flex-col p-6 lg:p-7"
-            >
-              <p className="font-mono text-xs tracking-[0.08em] text-(--accent-primary)">
-                {card.eyebrow.toUpperCase()}
-              </p>
-              <h2 className="mt-3 font-display text-xl font-semibold tracking-tight text-(--text-primary)">
-                {card.title}
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-(--text-secondary)">
-                {card.description}
-              </p>
-              <div className="mt-5 flex flex-wrap gap-2">
-                {card.tags.map((tag) => (
-                  <TechBadge key={tag.name} tech={tag} />
-                ))}
-              </div>
-              {(card.primaryAction || card.secondaryAction) && (
-                <div className="mt-auto flex flex-wrap gap-2 pt-6">
-                  {card.primaryAction ? (
-                    <Button
-                      size="sm"
-                      className="h-8 gap-1.5 bg-(--accent-primary) text-white hover:bg-(--accent-hover)"
-                      render={
-                        <a
-                          href={card.primaryAction.href}
-                          target={card.primaryAction.external ? "_blank" : undefined}
-                          rel={card.primaryAction.external ? "noopener noreferrer" : undefined}
-                          aria-label={`${card.primaryAction.label} for ${card.title}`}
-                        />
-                      }
-                    >
-                      {card.primaryAction.label}
-                      <ExternalLink className="size-3.5" />
-                    </Button>
-                  ) : null}
-                  {card.secondaryAction ? (
-                    card.secondaryAction.action === "architecture" ? (
-                      <CaseStudyTrigger
-                        projectId="changeradar"
-                        label={card.secondaryAction.label}
-                        className="h-8 border-(--border-hairline) bg-(--bg-surface) text-(--text-primary) hover:border-(--border-hover) hover:bg-(--bg-subtle)"
-                      />
-                    ) : (
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        className="h-8 border-(--border-hairline) bg-(--bg-surface) text-(--text-primary) hover:border-(--border-hover) hover:bg-(--bg-subtle)"
-                        render={
-                          <a
-                            href={card.secondaryAction.href ?? "#projects"}
-                            aria-label={`${card.secondaryAction.label} for ${card.title}`}
-                            onClick={(event) => {
-                              const href = card.secondaryAction?.href ?? "#projects";
-                              if (href.startsWith("#")) {
-                                handleSectionLinkClick(event, href.slice(1));
-                              }
-                            }}
-                          />
-                        }
-                      >
-                        {card.secondaryAction.label}
-                      </Button>
-                    )
-                  ) : null}
-                </div>
-              )}
-            </article>
-          ))}
+          <div className="lg:col-span-5">
+            <HeroSpotlightCard tabs={heroSpotlightTabs} />
+          </div>
         </div>
       </div>
     </section>

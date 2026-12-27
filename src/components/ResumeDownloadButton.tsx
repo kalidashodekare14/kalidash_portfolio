@@ -39,7 +39,7 @@ export function ResumeDownloadButton({
       variant={variant}
       size={size}
       onClick={handleClick}
-      className={cn("gap-2", className)}
+      className={cn("gap-1.5", className)}
       aria-label="Download resume PDF"
     >
       <Download className="size-4" />

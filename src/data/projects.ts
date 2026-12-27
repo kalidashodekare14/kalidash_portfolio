@@ -33,6 +33,8 @@ export const projects: ProjectItem[] = [
       { name: "Next.js", icon: SiNextdotjs },
       { name: "Tailwind CSS", icon: SiTailwindcss },
       { name: "Shadcn", icon: SiShadcnui },
+      { name: "Redis", icon: SiRedis },
+      { name: "Docker", icon: SiDocker },
     ],
     liveUrl: "https://changeradar1.vercel.app",
     repositories: {

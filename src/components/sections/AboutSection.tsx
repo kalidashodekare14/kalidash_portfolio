@@ -1,107 +1,124 @@
-import { Briefcase, Mail, MapPin } from "lucide-react";
-import { SiGithub } from "react-icons/si";
+import { Briefcase, MapPin, Mail } from "lucide-react";
 import { FaLinkedin } from "react-icons/fa6";
+import { SiGithub } from "react-icons/si";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
 import { ResumeDownloadButton } from "@/components/ResumeDownloadButton";
+import { SectionHeading } from "@/components/SectionHeading";
 import { PortraitCard } from "@/components/sections/PortraitCard";
 import { profile } from "@/data/profile";
+import { compactActionClass, outlineActionClass, primaryActionClass } from "@/lib/styles";
+import { cn } from "@/lib/utils";
 
 export function AboutSection() {
   return (
     <section
       id="about"
-      className="scroll-mt-24 border-b border-(--border-hairline) bg-(--bg-canvas) py-20 sm:py-24"
+      className="scroll-mt-24 border-b border-(--border-hairline) bg-(--bg-canvas) py-14 sm:py-16 lg:py-20"
     >
       <div className="page-container">
-        <div className="mb-10">
-          <p className="font-mono text-sm tracking-[0.08em] text-(--accent-primary)">
-            01 / ABOUT ME
-          </p>
-        </div>
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="order-2 lg:order-1 lg:col-span-7">
+            <SectionHeading
+              index="01"
+              eyebrow="About me"
+              title="Full Stack Developer based in Dinajpur, Bangladesh."
+              className="mb-6 sm:mb-7"
+            />
 
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-7">
-            <h2 className="font-display text-3xl font-bold tracking-tight text-(--text-primary) sm:text-4xl">
-              Production-minded full-stack developer with end-to-end ownership.
-            </h2>
-            <div className="mt-6 space-y-4 text-base leading-relaxed text-(--text-secondary)">
+            <div data-reveal="left" className="space-y-4 text-body text-(--text-secondary)">
               <p>
-                I'm Kalidash Odekare, a Full Stack Developer specializing in building end-to-end web applications with Next.js, TypeScript, Node.js/NestJS, and PostgreSQL. From responsive user interfaces to multi-tenant APIs and secure data layers, I focus on shipping reliable, maintainable software.
+                I am Kalidash Odekare, a Full Stack Developer focused on building end-to-end web apps with Next.js, TypeScript, Node.js, NestJS, and PostgreSQL. I work across the whole stack, from clean UIs to multi-tenant APIs and secure databases, aiming for code that is easy to maintain and ship.
               </p>
               <p>
-                With hands-on experience in building real-world web applications and SaaS platforms, I bring strong ownership, clean architecture habits, and fast execution. I'm currently open to full-time Full Stack or Frontend Software Developer roles.
+                I have spent real time building production web apps and SaaS products, so I care about clear architecture, taking ownership, and moving fast without cutting corners. Right now, I am looking for full-time Full Stack or Frontend Software Developer roles.
               </p>
             </div>
 
-            <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1.45fr]">
-              <div className="editorial-card min-w-0 p-4">
-                <div className="flex items-center gap-2 text-(--text-secondary)">
-                  <Briefcase className="size-4 text-(--accent-primary)" />
-                  <span className="font-mono text-xs tracking-wide">ROLE FOCUS</span>
+            <div
+              data-reveal-group="left"
+              className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-[1.1fr_1.1fr_1.45fr]"
+            >
+              <div data-reveal-item className="about-card min-w-0 p-4">
+                <div className="flex items-center gap-1.5 text-(--text-secondary)">
+                  <Briefcase className="size-3.5 shrink-0 text-(--accent-primary)" aria-hidden="true" />
+                  <span className="font-mono text-[11px] font-medium uppercase tracking-widest">
+                    Role focus
+                  </span>
                 </div>
-                <p className="mt-3 text-sm font-medium leading-snug text-(--text-primary)">
+                <p className="mt-2 text-body font-semibold leading-snug text-(--text-primary)">
                   Full Stack Developer
                 </p>
               </div>
-              <div className="editorial-card min-w-0 p-4">
-                <div className="flex items-center gap-2 text-(--text-secondary)">
-                  <MapPin className="size-4 text-(--accent-primary)" />
-                  <span className="font-mono text-xs tracking-wide">LOCATION</span>
+
+              <div data-reveal-item className="about-card min-w-0 p-4">
+                <div className="flex items-center gap-1.5 text-(--text-secondary)">
+                  <MapPin className="size-3.5 shrink-0 text-(--accent-primary)" aria-hidden="true" />
+                  <span className="font-mono text-[11px] font-medium uppercase tracking-widest">
+                    Location
+                  </span>
                 </div>
-                <p className="mt-3 text-sm font-medium leading-snug text-(--text-primary)">
+                <p className="mt-2 text-body font-semibold leading-snug text-(--text-primary)">
                   {profile.location}
                 </p>
               </div>
-              <div className="editorial-card min-w-0 p-4 sm:col-span-2 lg:col-span-1">
-                <div className="flex items-center gap-2 text-(--text-secondary)">
-                  <Mail className="size-4 text-(--accent-primary)" />
-                  <span className="font-mono text-xs tracking-wide">EMAIL</span>
+
+              <div
+                data-reveal-item
+                className="about-card min-w-0 p-4 sm:col-span-2 lg:col-span-1"
+              >
+                <div className="flex items-center gap-1.5 text-(--text-secondary)">
+                  <Mail className="size-3.5 shrink-0 text-(--accent-primary)" aria-hidden="true" />
+                  <span className="font-mono text-[11px] font-medium uppercase tracking-widest">
+                    Email
+                  </span>
                 </div>
-                <div className="mt-3">
-                  <p className="text-[13px] font-medium leading-snug tracking-[-0.01em] text-(--text-primary) sm:text-sm sm:tracking-normal sm:whitespace-nowrap">
-                    {profile.email}
-                  </p>
-                  {/* <CopyEmailButton
+                <p className="mt-2 break-all text-body font-semibold leading-snug text-(--text-primary)">
+                  {profile.email}
+                </p>
+                <div className="mt-2.5">
+                  <CopyEmailButton
                     email={profile.email}
                     label="Copy"
-                    size="sm"
-                    className="h-8 shrink-0 border-(--border-hairline) bg-(--bg-surface) text-(--text-primary) hover:border-(--border-hover) hover:bg-(--bg-subtle)"
-                  /> */}
+                    className={cn(compactActionClass, "h-8 gap-1.5 px-2.5 text-xs")}
+                  />
                 </div>
               </div>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div data-reveal="left" className="mt-7 flex flex-wrap items-center gap-2.5">
               <a
                 href={profile.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-10 items-center gap-2 rounded-lg border border-(--border-hairline) bg-(--bg-surface) px-4 text-sm font-medium text-(--text-primary) transition-colors hover:border-(--border-hover) hover:bg-(--bg-subtle) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary)"
+                className={outlineActionClass}
                 aria-label="Visit GitHub profile"
               >
-                <SiGithub className="size-4" />
+                <SiGithub className="size-4" aria-hidden="true" />
                 GitHub
               </a>
               <a
                 href={profile.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-10 items-center gap-2 rounded-lg border border-(--border-hairline) bg-(--bg-surface) px-4 text-sm font-medium text-(--text-primary) transition-colors hover:border-(--border-hover) hover:bg-(--bg-subtle) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary)"
+                className={outlineActionClass}
                 aria-label="Visit LinkedIn profile"
               >
-                <FaLinkedin className="size-4" />
+                <FaLinkedin className="size-4" aria-hidden="true" />
                 LinkedIn
               </a>
               <ResumeDownloadButton
                 href={profile.resumePath}
                 label="Download Resume"
                 variant="default"
-                className="h-10 border border-transparent bg-(--accent-primary) px-4 text-white shadow-sm hover:bg-(--accent-hover)"
+                className={primaryActionClass}
               />
             </div>
           </div>
 
-          <div className="lg:col-span-5 lg:pt-6">
+          <div
+            data-reveal="right"
+            className="order-1 flex justify-center lg:order-2 lg:col-span-5"
+          >
             <PortraitCard />
           </div>
         </div>

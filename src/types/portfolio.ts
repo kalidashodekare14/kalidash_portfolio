@@ -2,22 +2,20 @@ import type { ComponentType, SVGProps } from "react";
 
 export type IconComponent = ComponentType<SVGProps<SVGSVGElement>>;
 
-export interface HeroHighlightCard {
+export interface HeroSpotlightAction {
+  label: string;
+  caseStudyId?: string;
+  sectionId?: string;
+}
+
+export interface HeroSpotlightTab {
   id: string;
-  eyebrow: string;
+  label: string;
   title: string;
-  description: string;
+  subtitle?: string;
+  description?: string;
   tags: TechItem[];
-  primaryAction?: {
-    label: string;
-    href: string;
-    external?: boolean;
-  };
-  secondaryAction?: {
-    label: string;
-    href?: string;
-    action?: "architecture";
-  };
+  action?: HeroSpotlightAction;
 }
 
 export interface ExperienceItem {
@@ -28,7 +26,6 @@ export interface ExperienceItem {
   employmentType: string;
   location: string;
   period: string;
-  summary: string;
   highlights: string[];
   stack: TechItem[];
   featured?: boolean;
@@ -41,9 +38,15 @@ export interface ProjectCaseStudy {
   decisions: string[];
 }
 
+export interface ProjectCodeLink {
+  label: string;
+  href: string;
+}
+
 export interface ProjectRepositories {
   frontend?: string;
   backend?: string;
+  codeLinks?: ProjectCodeLink[];
 }
 
 export interface ProjectItem {
@@ -52,10 +55,11 @@ export interface ProjectItem {
   category: string;
   featured: boolean;
   summary: string;
-  impact?: string;
+  impact: string;
   stack: TechItem[];
   caseStudy: ProjectCaseStudy;
   liveUrl?: string;
+  liveLabel?: string;
   repositories?: ProjectRepositories;
 }
 
@@ -78,5 +82,5 @@ export interface EducationItem {
   period?: string;
   status: "active" | "completed";
   statusLabel?: string;
-  description: string;
+  topics?: string[];
 }

@@ -1,122 +1,144 @@
-import { Mail, MapPin } from "lucide-react";
-import { SiGithub } from "react-icons/si";
+import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import { FaLinkedin, FaWhatsapp } from "react-icons/fa6";
-import { CopyEmailButton } from "@/components/CopyEmailButton";
+import { SiGithub } from "react-icons/si";
 import { ContactForm } from "@/components/ContactForm";
+import { CopyEmailButton } from "@/components/CopyEmailButton";
+import { SectionHeading } from "@/components/SectionHeading";
 import { profile } from "@/data/profile";
+import { compactActionClass } from "@/lib/styles";
+import { cn } from "@/lib/utils";
+
+const profileCardClass =
+  "editorial-card flex items-center gap-3.5 p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary)";
+
+const profileIconClass =
+  "flex size-10 shrink-0 items-center justify-center rounded-lg border border-(--border-hairline) bg-(--bg-subtle) text-(--text-primary)";
+
+const cardLabelClass =
+  "font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-(--text-secondary)";
 
 export function ContactSection() {
   return (
     <section
       id="contact"
-      className="scroll-mt-24 border-b border-(--border-hairline) bg-(--bg-subtle)/35 py-20 sm:py-24"
+      className="scroll-mt-24 border-b border-(--border-hairline) bg-(--bg-subtle)/40 py-14 sm:py-16 lg:py-20"
     >
       <div className="page-container">
-        <div className="mb-10">
-          <p className="font-mono text-sm tracking-[0.08em] text-(--accent-primary)">
-            06 / CONTACT
-          </p>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-(--text-primary) sm:text-4xl">
-            Let’s build something valuable together
-          </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-(--text-secondary)">
-            Open to full-time Full Stack and Frontend Software Developer roles. Reach out regarding job opportunities, technical interviews, or engineering discussions.
-          </p>
-        </div>
+        <SectionHeading
+          index="06"
+          eyebrow="Contact"
+          title="Contact"
+        />
 
-        <div className="grid gap-8 lg:grid-cols-12">
-          <div className="space-y-4 lg:col-span-5">
-            <div className="editorial-card p-5">
-              <div className="flex items-start gap-4">
-                <div className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-(--accent-edge) bg-(--accent-tint) text-(--accent-primary)">
-                  <Mail className="size-5" aria-hidden="true" />
+        <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
+          <div data-reveal-group="left" className="space-y-3 lg:col-span-5">
+            <div data-reveal-item className="editorial-card p-5">
+              <div className="flex items-start gap-3.5">
+                <div
+                  className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-(--accent-edge) bg-(--accent-tint) text-(--accent-primary)"
+                  aria-hidden="true"
+                >
+                  <Mail className="size-[18px]" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="font-mono text-xs tracking-[0.08em] text-(--text-secondary)">DIRECT EMAIL</p>
-                  <p className="mt-2 break-all text-sm font-medium text-(--text-primary) sm:text-base">
+                  <p className={cardLabelClass}>Direct email</p>
+                  <a
+                    href={`mailto:${profile.email}`}
+                    className="mt-1 block break-all rounded-sm text-base font-semibold text-(--text-primary) underline-offset-4 hover:text-(--accent-primary) hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary)"
+                    aria-label={`Send email to ${profile.email}`}
+                  >
                     {profile.email}
-                  </p>
-                  <div className="mt-3">
-                    <CopyEmailButton
-                      email={profile.email}
-                      label="Copy Email"
-                      className="h-9 border-(--border-hairline) bg-(--bg-surface) text-(--text-primary) hover:border-(--border-hover) hover:bg-(--bg-subtle)"
-                    />
-                  </div>
+                  </a>
                 </div>
+              </div>
+              <div className="mt-4">
+                <CopyEmailButton
+                  email={profile.email}
+                  label="Copy Email"
+                  className={cn(compactActionClass, "gap-1.5 px-3")}
+                />
               </div>
             </div>
 
             <a
-              href="https://wa.me/+8801776046270"
+              data-reveal-item
+              href={profile.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="editorial-card flex items-center gap-4 p-5 transition-colors hover:border-(--border-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary)"
+              className={profileCardClass}
               aria-label="Chat on WhatsApp"
             >
-              <div className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-(--border-hairline) bg-(--bg-subtle) text-(--text-primary)">
-                <FaWhatsapp className="size-5" aria-hidden="true" />
+              <div className={profileIconClass} aria-hidden="true">
+                <FaWhatsapp className="size-[18px]" />
               </div>
-              <div>
-                <p className="font-mono text-xs tracking-[0.08em] text-(--text-secondary)">WHATSAPP</p>
-                <p className="mt-1 text-sm font-medium text-(--text-primary) sm:text-base">
-                  Direct chat (+880 1776-046270)
+              <div className="min-w-0 flex-1">
+                <p className={cardLabelClass}>WhatsApp</p>
+                <p className="mt-0.5 break-all text-body font-semibold text-(--text-primary)">
+                  {profile.whatsappUrl.replace(/^https?:\/\//, "")}
                 </p>
               </div>
+              <ArrowUpRight className="size-4 shrink-0 text-(--text-secondary)" aria-hidden="true" />
             </a>
 
             <a
+              data-reveal-item
               href={profile.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="editorial-card flex items-center gap-4 p-5 transition-colors hover:border-(--border-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary)"
+              className={profileCardClass}
               aria-label="Visit GitHub profile"
             >
-              <div className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-(--border-hairline) bg-(--bg-subtle) text-(--text-primary)">
-                <SiGithub className="size-5" aria-hidden="true" />
+              <div className={profileIconClass} aria-hidden="true">
+                <SiGithub className="size-[18px]" />
               </div>
-              <div>
-                <p className="font-mono text-xs tracking-[0.08em] text-(--text-secondary)">GITHUB</p>
-                <p className="mt-1 text-sm font-medium text-(--text-primary) sm:text-base">View code and projects</p>
+              <div className="min-w-0 flex-1">
+                <p className={cardLabelClass}>GitHub</p>
+                <p className="mt-0.5 break-all text-body font-semibold text-(--text-primary)">
+                  {profile.githubUrl.replace(/^https?:\/\/(www\.)?/, "")}
+                </p>
               </div>
+              <ArrowUpRight className="size-4 shrink-0 text-(--text-secondary)" aria-hidden="true" />
             </a>
 
             <a
+              data-reveal-item
               href={profile.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="editorial-card flex items-center gap-4 p-5 transition-colors hover:border-(--border-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary)"
+              className={profileCardClass}
               aria-label="Visit LinkedIn profile"
             >
-              <div className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-(--border-hairline) bg-(--bg-subtle) text-(--text-primary)">
-                <FaLinkedin className="size-5" aria-hidden="true" />
+              <div className={profileIconClass} aria-hidden="true">
+                <FaLinkedin className="size-[18px]" />
               </div>
-              <div>
-                <p className="font-mono text-xs tracking-[0.08em] text-(--text-secondary)">LINKEDIN</p>
-                <p className="mt-1 text-sm font-medium text-(--text-primary) sm:text-base">Connect professionally</p>
+              <div className="min-w-0 flex-1">
+                <p className={cardLabelClass}>LinkedIn</p>
+                <p className="mt-0.5 break-all text-body font-semibold text-(--text-primary)">
+                  {profile.linkedinUrl.replace(/^https?:\/\/(www\.)?/, "")}
+                </p>
               </div>
+              <ArrowUpRight className="size-4 shrink-0 text-(--text-secondary)" aria-hidden="true" />
             </a>
 
-            <div className="editorial-card flex items-center gap-4 p-5">
-              <div className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-(--border-hairline) bg-(--bg-subtle) text-(--text-primary)">
-                <MapPin className="size-5" aria-hidden="true" />
+            <div data-reveal-item className={profileCardClass}>
+              <div className={profileIconClass} aria-hidden="true">
+                <MapPin className="size-[18px]" />
               </div>
-              <div>
-                <p className="font-mono text-xs tracking-[0.08em] text-(--text-secondary)">LOCATION</p>
-                <p className="mt-1 text-sm font-medium text-(--text-primary) sm:text-base">{profile.location}</p>
+              <div className="min-w-0 flex-1">
+                <p className={cardLabelClass}>Location</p>
+                <p className="mt-0.5 text-body font-semibold text-(--text-primary)">
+                  {profile.location}
+                </p>
               </div>
             </div>
           </div>
 
-          <div className="lg:col-span-7">
-            <div className="editorial-card p-6 sm:p-8">
-              <h3 className="font-display text-xl font-semibold tracking-tight text-(--text-primary)">
+          <div data-reveal="right" className="lg:col-span-7">
+            <div className="editorial-card p-5 sm:p-6 lg:p-7">
+              <h3 className="font-display text-lg font-bold tracking-[-0.015em] text-(--text-primary) sm:text-xl">
                 Send an inquiry
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-(--text-secondary)">
-                Share role or interview details and I’ll respond as soon as possible.
-              </p>
-              <div className="mt-6">
+              <div className="mt-5">
                 <ContactForm />
               </div>
             </div>

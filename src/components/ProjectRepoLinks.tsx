@@ -1,67 +1,73 @@
 import { SiGithub } from "react-icons/si";
 import { Button } from "@/components/ui/button";
+import { outlineActionClass } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 import type { ProjectItem } from "@/types/portfolio";
 
 interface ProjectRepoLinksProps {
   project: ProjectItem;
-  size?: "sm" | "default";
   className?: string;
   buttonClassName?: string;
 }
 
-const repoButtonClassName =
-  "border-(--border-hairline) bg-(--bg-surface) text-(--text-primary) hover:border-(--border-hover) hover:bg-(--bg-subtle)";
-
 export function ProjectRepoLinks({
   project,
-  size = "sm",
   className,
   buttonClassName,
 }: ProjectRepoLinksProps) {
-  const frontendUrl = project.repositories?.frontend;
-  const backendUrl = project.repositories?.backend;
+  const links: Array<{ label: string; href: string; ariaLabel: string }> = [];
 
-  if (!frontendUrl && !backendUrl) return null;
+  if (project.repositories?.frontend) {
+    links.push({
+      label: "Frontend",
+      href: project.repositories.frontend,
+      ariaLabel: `View frontend source code for ${project.title}`,
+    });
+  }
+
+  if (project.repositories?.backend) {
+    links.push({
+      label: "Backend",
+      href: project.repositories.backend,
+      ariaLabel: `View backend source code for ${project.title}`,
+    });
+  }
+
+  for (const link of project.repositories?.codeLinks ?? []) {
+    links.push({
+      label: link.label,
+      href: link.href,
+      ariaLabel: `View ${link.label.toLowerCase()} for ${project.title}`,
+    });
+  }
+
+  if (links.length === 0) return null;
 
   return (
-    <div className={cn("flex flex-wrap items-center gap-2", className)}>
-      {frontendUrl ? (
+    <div className={cn("flex flex-wrap items-center gap-2.5", className)}>
+      {links.map((link) => (
         <Button
+          key={link.href}
           variant="outline"
-          size={size}
-          className={cn(repoButtonClassName, buttonClassName)}
+          size="sm"
+          className={cn(
+            outlineActionClass,
+            "gap-2 px-4 text-sm font-medium sm:text-base",
+            buttonClassName,
+          )}
           render={
             <a
-              href={frontendUrl}
+              href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`View frontend source code for ${project.title}`}
+              aria-label={link.ariaLabel}
             />
           }
         >
           <SiGithub className="size-4" aria-hidden="true" />
-          Frontend
+          {link.label}
         </Button>
-      ) : null}
-      {backendUrl ? (
-        <Button
-          variant="outline"
-          size={size}
-          className={cn(repoButtonClassName, buttonClassName)}
-          render={
-            <a
-              href={backendUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`View backend source code for ${project.title}`}
-            />
-          }
-        >
-          <SiGithub className="size-4" aria-hidden="true" />
-          Backend
-        </Button>
-      ) : null}
+      ))}
     </div>
   );
 }

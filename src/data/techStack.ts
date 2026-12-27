@@ -1,13 +1,12 @@
 import { FaAws } from "react-icons/fa6";
 import {
   SiDocker,
+  SiDrizzle,
   SiExpress,
-  SiGit,
   SiGithub,
-  SiHostinger,
   SiJavascript,
-  SiMongodb,
   SiMongoose,
+  SiMongodb,
   SiNestjs,
   SiNextdotjs,
   SiNginx,
@@ -16,6 +15,7 @@ import {
   SiPostman,
   SiPrisma,
   SiReact,
+  SiReacthookform,
   SiReactquery,
   SiRedis,
   SiRedux,
@@ -34,7 +34,6 @@ import {
   Server,
   ShieldCheck,
   Workflow,
-  Wrench,
 } from "lucide-react";
 import type { TechCategory } from "@/types/portfolio";
 
@@ -46,12 +45,13 @@ export const techCategories: TechCategory[] = [
     items: [
       { name: "TypeScript", icon: SiTypescript },
       { name: "JavaScript", icon: SiJavascript },
-      { name: "Next.js", icon: SiNextdotjs },
       { name: "React", icon: SiReact },
+      { name: "Next.js", icon: SiNextdotjs },
       { name: "Tailwind CSS", icon: SiTailwindcss },
       { name: "shadcn/ui", icon: SiShadcnui },
       { name: "Redux Toolkit", icon: SiRedux },
       { name: "TanStack Query", icon: SiReactquery },
+      { name: "React Hook Form", icon: SiReacthookform },
     ],
   },
   {
@@ -60,13 +60,13 @@ export const techCategories: TechCategory[] = [
     icon: Server,
     items: [
       { name: "Node.js", icon: SiNodedotjs },
-      { name: "Nest.js", icon: SiNestjs },
-      { name: "Express", icon: SiExpress },
+      { name: "Express.js", icon: SiExpress },
+      { name: "NestJS", icon: SiNestjs },
       { name: "REST APIs", icon: Cloud },
       { name: "Redis", icon: SiRedis },
       { name: "BullMQ", icon: Workflow },
-      { name: "Authentication", icon: KeyRound },
       { name: "Multi-Tenant Architecture", icon: Blocks },
+      { name: "JWT & Auth", icon: KeyRound },
     ],
   },
   {
@@ -75,26 +75,25 @@ export const techCategories: TechCategory[] = [
     icon: Database,
     items: [
       { name: "PostgreSQL", icon: SiPostgresql },
-      { name: "Prisma", icon: SiPrisma },
+      { name: "PostgreSQL RLS", icon: ShieldCheck },
+      { name: "Prisma ORM", icon: SiPrisma },
+      { name: "Drizzle ORM", icon: SiDrizzle },
       { name: "MongoDB", icon: SiMongodb },
       { name: "Mongoose", icon: SiMongoose },
-      { name: "PostgreSQL RLS", icon: ShieldCheck },
     ],
   },
   {
-    id: "tools",
+    id: "cloud-devops-tools",
     title: "Cloud, DevOps & Tools",
-    icon: Wrench,
+    icon: Cloud,
     items: [
+      { name: "AWS", icon: FaAws },
       { name: "Docker", icon: SiDocker },
-      { name: "AWS EC2", icon: FaAws },
       { name: "NGINX", icon: SiNginx },
-      { name: "Hostinger", icon: SiHostinger },
-      { name: "Git", icon: SiGit },
       { name: "GitHub", icon: SiGithub },
-      { name: "Postman", icon: SiPostman },
       { name: "Vercel", icon: SiVercel },
       { name: "Render", icon: SiRender },
+      { name: "Postman", icon: SiPostman },
     ],
   },
 ];

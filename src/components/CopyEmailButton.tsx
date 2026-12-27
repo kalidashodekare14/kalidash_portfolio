@@ -40,11 +40,18 @@ export function CopyEmailButton({
       variant={variant}
       size={size}
       onClick={handleCopy}
-      className={cn(className)}
-      aria-label={`Copy email address ${email}`}
+      data-copied={copied ? "true" : "false"}
+      className={cn(
+        className,
+        copied &&
+          "border-(--accent-primary) bg-(--accent-tint) text-(--accent-primary) hover:border-(--accent-primary) hover:bg-(--accent-tint) dark:border-(--accent-primary) dark:bg-(--accent-tint) dark:text-(--accent-primary) dark:hover:border-(--accent-primary) dark:hover:bg-(--accent-tint)",
+      )}
+      aria-label={copied ? "Email address copied" : `Copy email address ${email}`}
     >
-      {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
-      {label ? <span>{copied ? "Copied" : label}</span> : null}
+      {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
+      {label ? (
+        <span aria-live="polite">{copied ? "Copied" : label}</span>
+      ) : null}
     </Button>
   );
 }

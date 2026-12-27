@@ -1,4 +1,27 @@
 import type { MouseEvent } from "react";
+import type Lenis from "lenis";
+
+let lenisInstance: Lenis | null = null;
+
+export function registerLenis(instance: Lenis | null): void {
+  lenisInstance = instance;
+}
+
+export function getLenis(): Lenis | null {
+  return lenisInstance;
+}
+
+function stripHashFromLocation(): void {
+  if (typeof window === "undefined") return;
+
+  if (window.location.hash) {
+    window.history.replaceState(
+      null,
+      "",
+      `${window.location.pathname}${window.location.search}`,
+    );
+  }
+}
 
 export function scrollToSection(sectionId: string): void {
   if (typeof window === "undefined") return;
@@ -7,6 +30,14 @@ export function scrollToSection(sectionId: string): void {
   if (!element) return;
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  stripHashFromLocation();
+
+  if (lenisInstance && !reducedMotion) {
+    // Lenis honours each section's `scroll-mt-*` offset, so anchors land
+    // exactly where native `scrollIntoView` used to place them.
+    lenisInstance.scrollTo(element, { duration: 1.15 });
+    return;
+  }
 
   element.scrollIntoView({
     behavior: reducedMotion ? "auto" : "smooth",
