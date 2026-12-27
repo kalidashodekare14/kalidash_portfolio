@@ -21,6 +21,13 @@ export function ResumeDownloadButton({
   size = "default",
 }: ResumeDownloadButtonProps) {
   const handleClick = async () => {
+    const isExternal = /^https?:\/\//i.test(href);
+
+    if (isExternal) {
+      window.open(href, "_blank", "noopener,noreferrer");
+      return;
+    }
+
     try {
       const response = await fetch(href, { method: "HEAD" });
       if (response.ok) {
