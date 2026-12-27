@@ -7,7 +7,7 @@ export function PortraitCard() {
   const [imageError, setImageError] = useState(false);
 
   return (
-    <div className="group relative aspect-[4/5] w-full max-w-[264px] overflow-hidden rounded-2xl border border-(--border-hairline) bg-(--bg-subtle) shadow-[inset_0_1px_2px_rgba(15,23,42,0.08)] transition-[transform,border-color,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:border-(--border-hover) hover:shadow-[0_10px_24px_rgba(15,23,42,0.10),inset_0_1px_2px_rgba(15,23,42,0.08)] dark:shadow-[inset_0_1px_2px_rgba(0,0,0,0.4)] dark:hover:border-sky-400/40 dark:hover:shadow-[0_12px_28px_rgba(2,6,23,0.45),inset_0_1px_2px_rgba(0,0,0,0.4)] sm:max-w-[296px] motion-reduce:hover:translate-y-0">
+    <div className="group relative aspect-4/5 w-full max-w-66 overflow-hidden rounded-2xl border border-(--border-hairline) bg-(--bg-subtle) shadow-[inset_0_1px_2px_rgba(15,23,42,0.08)] transition-[transform,border-color,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:border-(--border-hover) hover:shadow-[0_10px_24px_rgba(15,23,42,0.10),inset_0_1px_2px_rgba(15,23,42,0.08)] dark:shadow-[inset_0_1px_2px_rgba(0,0,0,0.4)] dark:hover:border-sky-400/40 dark:hover:shadow-[0_12px_28px_rgba(2,6,23,0.45),inset_0_1px_2px_rgba(0,0,0,0.4)] sm:max-w-74 motion-reduce:hover:translate-y-0">
       {!imageError ? (
         // eslint-disable-next-line @next/next/no-img-element -- Intentional plain <img> slot for a crisp, controllable portrait frame and fallback.
         <img

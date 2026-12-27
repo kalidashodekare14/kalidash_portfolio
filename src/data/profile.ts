@@ -1,4 +1,12 @@
-import { Blocks, Bot, Cloud, DatabaseZap, FileSearch, GitBranch, Workflow } from "lucide-react";
+import {
+  Blocks,
+  Bot,
+  Cloud,
+  DatabaseZap,
+  FileSearch,
+  GitBranch,
+  Workflow,
+} from "lucide-react";
 import { FaAws } from "react-icons/fa6";
 import {
   SiDocker,
@@ -22,7 +30,7 @@ export const profile = {
   role: "Full Stack Developer",
   headline: "Kalidash Odekare | Full Stack Developer",
   valueProposition:
-    "I build full-stack web applications with responsive interfaces, reliable backend systems, and secure data layers.",
+    "I build end-to-end web apps, combining intuitive interfaces, reliable backends, and thoughtful engineering to solve real problems with practical software.",
   email: "kalidashodekare14@gmail.com",
   location: "Dinajpur, Bangladesh",
   githubUrl: "https://github.com/kalidashodekare14",

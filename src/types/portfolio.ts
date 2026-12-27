@@ -55,6 +55,7 @@ export interface ProjectItem {
   category: string;
   featured: boolean;
   summary: string;
+  impact: string;
   stack: TechItem[];
   caseStudy: ProjectCaseStudy;
   liveUrl?: string;

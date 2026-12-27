@@ -27,11 +27,10 @@ export function AboutSection() {
 
             <div className="space-y-4 text-body text-(--text-secondary)">
               <p>
-                I&apos;m Kalidash Odekare, a Full Stack Developer based in Dinajpur,
-                Bangladesh. I build web applications across the frontend and backend
-                with TypeScript, Next.js, React, Node.js, NestJS, and PostgreSQL. Most
-                recently, I worked on the QUANTIQEN SDI platform at AnantNetra
-                Technologies.
+                I am Kalidash Odekare, a Full Stack Developer focused on building end-to-end web apps with Next.js, TypeScript, Node.js, NestJS, and PostgreSQL. I work across the whole stack, from clean UIs to multi-tenant APIs and secure databases, aiming for code that is easy to maintain and ship.
+              </p>
+              <p>
+                I have spent real time building production web apps and SaaS products, so I care about clear architecture, taking ownership, and moving fast without cutting corners. Right now, I am looking for full-time Full Stack or Frontend Software Developer roles.
               </p>
             </div>
 
