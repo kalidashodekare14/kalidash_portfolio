@@ -17,7 +17,7 @@ export function AboutSection() {
     >
       <div className="page-container">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-7">
+          <div className="order-2 lg:order-1 lg:col-span-7">
             <SectionHeading
               index="01"
               eyebrow="About me"
@@ -115,7 +115,10 @@ export function AboutSection() {
             </div>
           </div>
 
-          <div data-reveal="right" className="flex justify-center lg:col-span-5">
+          <div
+            data-reveal="right"
+            className="order-1 flex justify-center lg:order-2 lg:col-span-5"
+          >
             <PortraitCard />
           </div>
         </div>

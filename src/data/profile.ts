@@ -35,6 +35,7 @@ export const profile = {
   location: "Dinajpur, Bangladesh",
   githubUrl: "https://github.com/kalidashodekare14",
   linkedinUrl: "https://www.linkedin.com/in/kalidash-odekare-webdev",
+  whatsappUrl: "https://wa.me/8801776046270",
   resumePath: "/resume/resume.pdf",
   portraitPath: "/images/image.jpg",
   availabilityLabel: "Open to Full Stack, Backend & Frontend Roles",

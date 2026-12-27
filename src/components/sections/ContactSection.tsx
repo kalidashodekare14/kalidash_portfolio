@@ -1,5 +1,5 @@
 import { ArrowUpRight, Mail, MapPin } from "lucide-react";
-import { FaLinkedin } from "react-icons/fa6";
+import { FaLinkedin, FaWhatsapp } from "react-icons/fa6";
 import { SiGithub } from "react-icons/si";
 import { ContactForm } from "@/components/ContactForm";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
@@ -59,6 +59,26 @@ export function ContactSection() {
                 />
               </div>
             </div>
+
+            <a
+              data-reveal-item
+              href={profile.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={profileCardClass}
+              aria-label="Chat on WhatsApp"
+            >
+              <div className={profileIconClass} aria-hidden="true">
+                <FaWhatsapp className="size-[18px]" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className={cardLabelClass}>WhatsApp</p>
+                <p className="mt-0.5 break-all text-body font-semibold text-(--text-primary)">
+                  {profile.whatsappUrl.replace(/^https?:\/\//, "")}
+                </p>
+              </div>
+              <ArrowUpRight className="size-4 shrink-0 text-(--text-secondary)" aria-hidden="true" />
+            </a>
 
             <a
               data-reveal-item
