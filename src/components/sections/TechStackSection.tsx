@@ -10,19 +10,19 @@ export function TechStackSection() {
       <div className="page-container">
         <SectionHeading
           index="04"
-          eyebrow="Tech stack"
+          eyebrow="ENGINEERING MATRIX"
           title="Core capabilities and tech stack"
-          description="The tools I use to design, build, and ship maintainable full-stack products."
+          description="Tools and technologies I use to build reliable, maintainable full-stack products."
         />
 
-        <div className="grid gap-4 sm:gap-5 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2">
           {techCategories.map((category) => {
             const CategoryIcon = category.icon;
 
             return (
               <article
                 key={category.id}
-                className="editorial-card flex h-full flex-col p-5"
+                className="editorial-card flex h-full flex-col p-5 sm:p-6"
               >
                 <div className="flex items-center gap-3">
                   <span
@@ -35,10 +35,6 @@ export function TechStackSection() {
                     {category.title}
                   </h3>
                 </div>
-
-                <p className="mt-3 text-body-sm text-(--text-secondary)">
-                  {category.description}
-                </p>
 
                 <div className="mt-4 border-t border-(--border-hairline) pt-4">
                   <div className="flex flex-wrap gap-1.5">

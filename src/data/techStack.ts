@@ -5,18 +5,21 @@ import {
   SiExpress,
   SiGithub,
   SiJavascript,
+  SiMongoose,
   SiMongodb,
   SiNestjs,
   SiNextdotjs,
   SiNginx,
   SiNodedotjs,
   SiPostgresql,
+  SiPostman,
   SiPrisma,
   SiReact,
   SiReacthookform,
   SiReactquery,
   SiRedis,
   SiRedux,
+  SiRender,
   SiShadcnui,
   SiTailwindcss,
   SiTypescript,
@@ -37,9 +40,7 @@ import type { TechCategory } from "@/types/portfolio";
 export const techCategories: TechCategory[] = [
   {
     id: "frontend",
-    title: "Frontend & UI Engineering",
-    description:
-      "Typed interfaces, accessible components, and smooth data fetching across modern React and Next.js apps.",
+    title: "Frontend",
     icon: Monitor,
     items: [
       { name: "TypeScript", icon: SiTypescript },
@@ -55,9 +56,7 @@ export const techCategories: TechCategory[] = [
   },
   {
     id: "backend",
-    title: "Backend & Distributed Systems",
-    description:
-      "APIs, background jobs, and tenant-aware services designed to stay predictable under real traffic.",
+    title: "Backend",
     icon: Server,
     items: [
       { name: "Node.js", icon: SiNodedotjs },
@@ -67,13 +66,12 @@ export const techCategories: TechCategory[] = [
       { name: "Redis", icon: SiRedis },
       { name: "BullMQ", icon: Workflow },
       { name: "Multi-Tenant Architecture", icon: Blocks },
+      { name: "JWT & Auth", icon: KeyRound },
     ],
   },
   {
-    id: "data-ops",
-    title: "Databases, Auth & DevOps",
-    description:
-      "Relational data modeling, secure access, and containerized deployment from local development to production.",
+    id: "database",
+    title: "Database",
     icon: Database,
     items: [
       { name: "PostgreSQL", icon: SiPostgresql },
@@ -81,12 +79,21 @@ export const techCategories: TechCategory[] = [
       { name: "Prisma ORM", icon: SiPrisma },
       { name: "Drizzle ORM", icon: SiDrizzle },
       { name: "MongoDB", icon: SiMongodb },
-      { name: "JWT & Auth", icon: KeyRound },
-      { name: "Docker", icon: SiDocker },
+      { name: "Mongoose", icon: SiMongoose },
+    ],
+  },
+  {
+    id: "cloud-devops-tools",
+    title: "Cloud, DevOps & Tools",
+    icon: Cloud,
+    items: [
       { name: "AWS", icon: FaAws },
+      { name: "Docker", icon: SiDocker },
       { name: "NGINX", icon: SiNginx },
-      { name: "Git & GitHub", icon: SiGithub },
+      { name: "GitHub", icon: SiGithub },
       { name: "Vercel", icon: SiVercel },
+      { name: "Render", icon: SiRender },
+      { name: "Postman", icon: SiPostman },
     ],
   },
 ];

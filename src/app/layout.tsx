@@ -22,7 +22,7 @@ const fontMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Kalidash Odekare | Full Stack & Frontend Software Developer",
   description:
-    "Job-focused portfolio of Kalidash Odekare, a Full Stack and Frontend Software Developer building production-grade systems.",
+    "Portfolio of Kalidash Odekare, Full Stack Developer.",
 };
 
 export default function RootLayout({

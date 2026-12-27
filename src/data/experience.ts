@@ -23,14 +23,12 @@ export const experiences: ExperienceItem[] = [
     employmentType: "Internship",
     location: "Remote",
     period: "June 2026 to November 22, 2026",
-    summary:
-      "Worked across frontend, backend, and developer tooling for QUANTIQEN SDI and QIP, shipping production features and public SDK packages for a multi-tenant security platform.",
     highlights: [
-      "Built frontend and backend features for QUANTIQEN SDI and QIP using Next.js, TypeScript, NestJS, and PostgreSQL.",
-      "Modeled tenant-isolated PostgreSQL schemas with Row-Level Security (RLS) and added EdDSA/JWT authentication for secure multi-tenant access.",
+      "Built frontend and backend features for the QUANTIQEN SDI cybersecurity platform, which monitors raw client data for attack detection and risk assessment.",
+      "Modeled tenant-isolated PostgreSQL schemas with Row-Level Security (RLS) and added EdDSA/JWT authentication.",
       "Published the @quantiqen/sdk Node.js package and quantiqen-sdk-python, with batching, retry with backoff, and rate-limit awareness.",
-      "Contributed to the anantnetra.com website, REST APIs, and an Express.js ingestion edge that feeds security findings into the platform.",
-      "Moved heavy processing onto Redis and BullMQ queues to keep API responses fast.",
+      "Contributed to anantnetra.com, REST APIs, and an Express.js ingestion edge that feeds security data into the platform.",
+      "Moved background processing onto Redis and BullMQ queues to keep API responses fast.",
     ],
     stack: [
       { name: "Next.js", icon: SiNextdotjs },

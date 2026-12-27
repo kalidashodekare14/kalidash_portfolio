@@ -73,10 +73,6 @@ function EducationCard({
             {item.period}
           </p>
         ) : null}
-        <p className="mt-3 text-body-sm text-(--text-secondary)">
-          {item.description}
-        </p>
-
         {item.topics?.length ? (
           <div className="mt-4 flex flex-wrap gap-1.5">
             {item.topics.map((topic) => (
@@ -104,8 +100,7 @@ export function EducationSection() {
         <SectionHeading
           index="05"
           eyebrow="Education"
-          title="Academic background and training"
-          description="Formal studies alongside focused, hands-on software programs."
+          title="Education"
         />
 
         <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
@@ -115,12 +110,9 @@ export function EducationSection() {
         </div>
 
         <div className="mt-10 sm:mt-12">
-          <div className="mb-5 max-w-2xl">
-            <p className="eyebrow">Courses &amp; training</p>
-            <h3 className="mt-2 font-display text-xl font-bold tracking-[-0.015em] text-(--text-primary) sm:text-[1.375rem]">
-              Continuous technical learning
-            </h3>
-          </div>
+          <h3 className="mb-5 font-display text-xl font-bold tracking-[-0.015em] text-(--text-primary) sm:text-[1.375rem]">
+            Courses
+          </h3>
 
           <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
             {training.map((item) => (

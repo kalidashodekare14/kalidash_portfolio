@@ -27,8 +27,7 @@ export function ContactSection() {
         <SectionHeading
           index="06"
           eyebrow="Contact"
-          title="Let's talk about the role and your team."
-          description="I'm open to full-time Full Stack and Frontend Software Developer roles. Reach out about job opportunities, interviews, or a quick engineering chat."
+          title="Contact"
         />
 
         <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
@@ -50,9 +49,6 @@ export function ContactSection() {
                   >
                     {profile.email}
                   </a>
-                  <p className="mt-1.5 text-body-sm text-(--text-secondary)">
-                    Best for role details, interviews, and quick questions.
-                  </p>
                 </div>
               </div>
               <div className="mt-4">
@@ -76,8 +72,8 @@ export function ContactSection() {
               </div>
               <div className="min-w-0 flex-1">
                 <p className={cardLabelClass}>GitHub</p>
-                <p className="mt-0.5 text-body font-semibold text-(--text-primary)">
-                  Code, repositories, and project history
+                <p className="mt-0.5 break-all text-body font-semibold text-(--text-primary)">
+                  {profile.githubUrl.replace(/^https?:\/\/(www\.)?/, "")}
                 </p>
               </div>
               <ArrowUpRight className="size-4 shrink-0 text-(--text-secondary)" aria-hidden="true" />
@@ -95,8 +91,8 @@ export function ContactSection() {
               </div>
               <div className="min-w-0 flex-1">
                 <p className={cardLabelClass}>LinkedIn</p>
-                <p className="mt-0.5 text-body font-semibold text-(--text-primary)">
-                  Connect professionally
+                <p className="mt-0.5 break-all text-body font-semibold text-(--text-primary)">
+                  {profile.linkedinUrl.replace(/^https?:\/\/(www\.)?/, "")}
                 </p>
               </div>
               <ArrowUpRight className="size-4 shrink-0 text-(--text-secondary)" aria-hidden="true" />
@@ -120,10 +116,6 @@ export function ContactSection() {
               <h3 className="font-display text-lg font-bold tracking-[-0.015em] text-(--text-primary) sm:text-xl">
                 Send an inquiry
               </h3>
-              <p className="mt-2 max-w-lg text-body-sm text-(--text-secondary)">
-                Share the role, team, or interview details and I&apos;ll reply as soon as I
-                can.
-              </p>
               <div className="mt-5">
                 <ContactForm />
               </div>

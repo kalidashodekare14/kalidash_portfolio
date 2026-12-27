@@ -1,6 +1,6 @@
 import { SiGithub } from "react-icons/si";
 import { Button } from "@/components/ui/button";
-import { compactActionClass } from "@/lib/styles";
+import { outlineActionClass } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 import type { ProjectItem } from "@/types/portfolio";
 
@@ -44,13 +44,17 @@ export function ProjectRepoLinks({
   if (links.length === 0) return null;
 
   return (
-    <div className={cn("flex flex-wrap items-center gap-2", className)}>
+    <div className={cn("flex flex-wrap items-center gap-2.5", className)}>
       {links.map((link) => (
         <Button
           key={link.href}
           variant="outline"
           size="sm"
-          className={cn(compactActionClass, buttonClassName)}
+          className={cn(
+            outlineActionClass,
+            "gap-2 px-4 text-sm font-medium sm:text-base",
+            buttonClassName,
+          )}
           render={
             <a
               href={link.href}
@@ -60,7 +64,7 @@ export function ProjectRepoLinks({
             />
           }
         >
-          <SiGithub className="size-3.5" aria-hidden="true" />
+          <SiGithub className="size-4" aria-hidden="true" />
           {link.label}
         </Button>
       ))}

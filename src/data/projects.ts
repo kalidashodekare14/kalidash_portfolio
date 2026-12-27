@@ -31,7 +31,7 @@ export const projects: ProjectItem[] = [
     category: "AI-Powered Document Change Intelligence",
     featured: true,
     summary:
-      "An AI-powered document change intelligence platform that compares PDFs, DOCX, TXT, and Markdown files, links each change to source evidence, and supports multiple AI providers.",
+      "Compares differences across any type of document and supports multiple AI providers.",
     stack: [
       { name: "Next.js", icon: SiNextdotjs },
       { name: "NestJS", icon: SiNestjs },
@@ -53,32 +53,31 @@ export const projects: ProjectItem[] = [
     },
     caseStudy: {
       problem:
-        "Teams monitoring long-lived documents struggle to tell which edits actually matter. Important changes get buried in noisy text diffs, versions are hard to trace, and reviewers have to manually connect an update to the section it came from.",
+        "Reviewing document changes by hand is slow, especially when the meaningful edits are buried in long text diffs.",
       solution:
-        "ChangeRadar ingests document versions, runs a deterministic diff engine, and links each meaningful change back to its source evidence. AI analysis is layered on top as assistive context, with multiple providers supported, so teams get a clear review workflow without giving up auditability.",
+        "ChangeRadar compares differences across any type of document, supports multiple AI providers, and links each change back to its source evidence.",
       architecture: [
-        "NestJS API services enforce workspace RBAC, manage document ingestion, and coordinate versioned review workflows.",
-        "A deterministic diff engine compares parsed document blocks and stores each change with source evidence instead of relying on model output.",
-        "Redis and BullMQ run parsing, diffing, and pluggable AI analysis asynchronously so uploads and reviews stay responsive.",
-        "PostgreSQL with Prisma persists workspaces, versions, and review states, while S3 presigned uploads move large files directly to object storage.",
-        "The Next.js frontend uses RTK Query for server state and renders side-by-side diffs, evidence panels, and review controls.",
+        "NestJS API services handle workspace access, document ingestion, and versioned review workflows.",
+        "A deterministic diff engine compares parsed document blocks and stores each change with source evidence.",
+        "Redis and BullMQ run parsing, diffing, and AI analysis in the background.",
+        "PostgreSQL with Prisma stores workspaces, versions, and review states, and AWS S3 stores uploaded files.",
+        "The Next.js frontend uses RTK Query for server state and renders diffs, evidence panels, and review controls.",
       ],
       decisions: [
-        "Kept diff detection deterministic and evidence-linked, positioning LLM analysis strictly as assistive context.",
-        "Built provider-agnostic AI adapters so teams can switch models without touching the review workflow.",
-        "Modeled document versions and diff artifacts explicitly to support traceable history and auditability.",
-        "Moved heavy ingestion and analysis into background workers to keep API latency predictable.",
-        "Used end-to-end TypeScript contracts across the API and UI to reduce regression risk.",
+        "Kept diff detection deterministic and evidence-linked, with AI analysis as supporting context.",
+        "Added provider-agnostic AI adapters so models can change without changing the review workflow.",
+        "Moved parsing, diffing, and AI analysis to background workers to keep API responses fast.",
+        "Used TypeScript across the API and frontend.",
       ],
     },
   },
   {
     id: "quantiqen-sdi",
     title: "QUANTIQEN SDI Platform",
-    category: "Production Multi-Tenant Security Platform",
+    category: "Cybersecurity Platform",
     featured: true,
     summary:
-      "Security decision infrastructure that turns scattered scanner findings into prioritized, explainable risk decisions for multi-tenant security teams. Built at AnantNetra Technologies.",
+      "A cybersecurity platform that monitors raw client data for attack detection and risk assessment. I worked on the frontend and backend at AnantNetra Technologies.",
     stack: [
       { name: "Next.js", icon: SiNextdotjs },
       { name: "TypeScript", icon: SiTypescript },
@@ -97,23 +96,22 @@ export const projects: ProjectItem[] = [
     liveLabel: "Product Page",
     caseStudy: {
       problem:
-        "Security teams collect findings from many scanners and tools, but raw findings do not tell them what to fix first. Without context, scoring, and a clear decision trail, critical risk gets lost in volume and tenants need strict isolation between their data.",
+        "Security teams need to monitor raw client data for attack detection and risk assessment while keeping each tenant's data isolated.",
       solution:
-        "QUANTIQEN SDI turns security findings into prioritized risk insights across detect, understand, score, and decide stages. I contributed across the frontend, backend, product website, and the public SDK packages teams use to send findings into the platform.",
+        "QUANTIQEN SDI is a cybersecurity platform that monitors raw client data for attack detection and risk assessment. I worked across the frontend and backend, along with developer SDKs and the product website.",
       architecture: [
-        "Multi-tenant NestJS services expose typed REST APIs for findings, scoring, and decision workflows.",
-        "PostgreSQL Row-Level Security isolates tenant data at the database layer, reinforced by EdDSA-signed JWTs for authentication.",
-        "Redis and BullMQ handle asynchronous processing so ingestion and enrichment do not block API requests.",
-        "An Express.js ingestion edge accepts findings from external tools and forwards them into the platform.",
-        "@quantiqen/sdk for Node.js and quantiqen-sdk-python give integrators batching, retry with backoff, and rate-limit awareness.",
-        "The Next.js frontend and product website present risk insights and documentation for security teams.",
+        "Next.js frontend and NestJS backend services built with TypeScript.",
+        "PostgreSQL Row-Level Security isolates tenant data at the database layer.",
+        "EdDSA-signed JWT authentication secures access across services.",
+        "Redis and BullMQ handle background processing so API requests stay responsive.",
+        "An Express.js ingestion edge receives security data and forwards it into the platform.",
+        "@quantiqen/sdk for Node.js and quantiqen-sdk-python provide batching, retry with backoff, and rate limiting for integrations.",
       ],
       decisions: [
-        "Enforced tenant isolation with PostgreSQL RLS rather than relying only on application-level filters.",
+        "Used PostgreSQL Row-Level Security for tenant isolation instead of relying only on application filters.",
         "Used EdDSA-signed JWT access tokens for asymmetric verification across services.",
-        "Shipped official SDKs in two languages so teams can integrate without hand-rolling HTTP clients.",
-        "Paired deterministic risk scoring with explainable outputs so decisions can be reviewed and defended.",
-        "Kept background processing on Redis and BullMQ to protect request latency under load.",
+        "Published SDKs for Node.js and Python so clients can integrate without writing custom HTTP code.",
+        "Moved background processing to Redis and BullMQ to keep API responses fast.",
       ],
     },
   },
@@ -123,7 +121,7 @@ export const projects: ProjectItem[] = [
     category: "Event Booking REST API",
     featured: true,
     summary:
-      "A production-style event booking API with role-based access for attendees and organizers, plus database-level seat guarantees so concurrent bookings never oversell.",
+      "An event booking backend with role-based access for attendees and organizers and database-level seat guarantees to prevent overselling.",
     stack: [
       { name: "Node.js", icon: SiNodedotjs },
       { name: "Express.js", icon: SiExpress },
@@ -139,22 +137,21 @@ export const projects: ProjectItem[] = [
     },
     caseStudy: {
       problem:
-        "Event booking systems break in familiar ways. Two people book the last seat at the same moment, organizers lack clear control over their events, and clients need predictable, versioned endpoints instead of ad hoc routes.",
+        "Event booking APIs need predictable endpoints, clear roles for attendees and organizers, and a way to stop two people from booking the last seat at the same time.",
       solution:
-        "EventHive is a TypeScript REST API organized around auth, event, and booking modules. Attendees can discover events and reserve seats, organizers can manage their listings, and seat availability is enforced at the database level so overbooking cannot slip through under concurrent requests.",
+        "EventHive is a TypeScript REST API with auth, event, and booking modules. Seat availability is enforced in PostgreSQL so concurrent bookings cannot oversell an event.",
       architecture: [
-        "Express.js 5 API written in TypeScript with separate auth, event, and booking modules and shared service layers.",
-        "PostgreSQL persistence using pg, with database-level seat availability constraints as the source of truth for booking capacity.",
+        "Express.js 5 API written in TypeScript with separate auth, event, and booking modules.",
+        "PostgreSQL stores events and bookings, with database-level seat checks as the source of truth for capacity.",
         "JWT authentication with bcryptjs password hashing and role-based access for attendees and organizers.",
         "Versioned REST endpoints under /api/v1 with validation and consistent error responses.",
-        "Deployed on Vercel as a live API with a hosted PostgreSQL database.",
+        "Deployed on Vercel with a hosted PostgreSQL database.",
       ],
       decisions: [
         "Enforced seat integrity inside PostgreSQL instead of checking remaining seats only in application memory.",
         "Separated routing, validation, and service logic so each module stays small and testable.",
         "Used role-based authorization to keep organizer actions separate from attendee actions.",
         "Versioned the API from day one so client applications can evolve safely.",
-        "Kept configuration typed and environment-driven for predictable deployment.",
       ],
     },
   },
@@ -164,7 +161,7 @@ export const projects: ProjectItem[] = [
     category: "Disaster Relief & Donation Platform",
     featured: false,
     summary:
-      "A disaster relief and donation platform connecting donors, receivers, volunteers, and admins, with AI-assisted urgency triage and local payment flows for Bangladesh.",
+      "A disaster relief and donation platform connecting donors, receivers, volunteers, and admins in Bangladesh.",
     stack: [
       { name: "Next.js", icon: SiNextdotjs },
       { name: "TypeScript", icon: SiTypescript },
@@ -186,22 +183,21 @@ export const projects: ProjectItem[] = [
     },
     caseStudy: {
       problem:
-        "When floods, cyclones, or severe winter weather hit Bangladesh, affected families often do not know where to find reliable support, and willing donors cannot easily locate verified people in need. Critical aid gets delayed in the gap.",
+        "Disaster relief requests in Bangladesh can be hard to verify and prioritize, and donors need a reliable way to find people who need help.",
       solution:
-        "HelpLink connects donors, receivers, volunteers, and admins on one platform. Volunteers verify requests so donors can give with confidence, AI helps surface urgent cases, a chatbot guides users through the process, and each role gets its own protected dashboard.",
+        "HelpLink connects donors, receivers, volunteers, and admins with role-based dashboards, volunteer verification, AI urgency triage, and local payment support.",
       architecture: [
-        "Next.js and Tailwind CSS frontend using RTK Query and Axios for API caching and data fetching, with React Hook Form for validated request and donation forms.",
-        "REST API built with Node.js and Express.js, connected to MongoDB through Mongoose models for users, requests, donations, and verification state.",
-        "NextAuth and JWT with middleware-based role access control isolate routes for receivers, donors, volunteers, and admins.",
-        "SSLCommerz, bKash, and Nagad integrations support local donation payments and transaction tracking.",
-        "OpenAI API classifies request urgency automatically and powers a support chatbot for user guidance.",
+        "Next.js and Tailwind CSS frontend using RTK Query for data fetching and React Hook Form for request and donation forms.",
+        "Node.js and Express.js REST API connected to MongoDB through Mongoose models.",
+        "NextAuth and JWT middleware protect routes for receivers, donors, volunteers, and admins.",
+        "SSLCommerz, bKash, and Nagad support local donation payments and transaction tracking.",
+        "The OpenAI API classifies request urgency and powers a support chatbot.",
       ],
       decisions: [
-        "Added AI urgency triage so life-critical requests can be prioritized without waiting for manual review.",
-        "Separated permissions across four roles with NextAuth and JWT middleware to keep each dashboard focused.",
-        "Integrated local payment methods familiar to donors in Bangladesh instead of card-only checkout.",
-        "Paired RTK Query with React Hook Form so multi-step forms stay responsive and well validated.",
-        "Made volunteer verification part of the core flow so donors can trust the requests they see.",
+        "Added AI urgency triage so urgent requests can be prioritized.",
+        "Separated permissions across four roles with NextAuth and JWT middleware.",
+        "Integrated local payment methods used by donors in Bangladesh.",
+        "Made volunteer verification part of the request flow.",
       ],
     },
   },
@@ -211,7 +207,7 @@ export const projects: ProjectItem[] = [
     category: "Team Pet Adoption Platform",
     featured: false,
     summary:
-      "A collaborative pet adoption platform where visitors browse adoptable pets, read care resources, and connect with shelters through a responsive, animated interface.",
+      "A team-built pet adoption platform for browsing adoptable pets and contacting shelters.",
     stack: [
       { name: "Next.js", icon: SiNextdotjs },
       { name: "JavaScript", icon: SiJavascript },
@@ -234,22 +230,20 @@ export const projects: ProjectItem[] = [
     },
     caseStudy: {
       problem:
-        "Small shelters and adoption groups often share pets through scattered social posts, which makes listings hard to browse, compare, and keep current. Visitors need a clear path from discovering a pet to contacting the shelter.",
+        "Small shelters need one clear place to list pets so visitors can browse, compare, and contact them.",
       solution:
-        "Adoptly is a team-built adoption platform with dedicated pages for the adoption list, individual pet details, services, blog stories, contributors, and contact. The interface focuses on clear browsing, smooth motion, and responsive layouts across devices.",
+        "Adoptly is a team-built Next.js adoption platform with pages for the adoption list, pet details, services, blog, contributors, and contact.",
       architecture: [
         "Next.js application with routes for home, adoption list, pet details, about, services, blog, contributors, and contact.",
         "Firebase provides the backend services and data layer for listings and app content.",
         "TanStack Query manages server state and caching for listing and detail views.",
-        "Tailwind CSS, Framer Motion, and Swiper deliver the responsive layout, transitions, and testimonial carousels.",
+        "Tailwind CSS, Framer Motion, and Swiper handle the responsive layout, transitions, and carousels.",
         "React Hook Form validates contact and adoption inquiry inputs before submission.",
       ],
       decisions: [
-        "Split browsing into a dedicated adoption list and pet detail pages so each screen has a clear job.",
+        "Split browsing into a dedicated adoption list and pet detail pages.",
         "Used Firebase to keep backend setup light for a short team project cycle.",
-        "Added motion and carousels where they support the story without hiding core pet information.",
-        "Worked through a shared Git and GitHub workflow with branches and pull requests across the team.",
-        "Kept reusable components and layout primitives shared across pages for visual consistency.",
+        "Kept reusable components and layout primitives shared across pages.",
       ],
     },
   },

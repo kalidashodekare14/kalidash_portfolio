@@ -11,10 +11,9 @@ export interface HeroSpotlightAction {
 export interface HeroSpotlightTab {
   id: string;
   label: string;
-  eyebrow: string;
   title: string;
   subtitle?: string;
-  description: string;
+  description?: string;
   tags: TechItem[];
   action?: HeroSpotlightAction;
 }
@@ -27,7 +26,6 @@ export interface ExperienceItem {
   employmentType: string;
   location: string;
   period: string;
-  summary: string;
   highlights: string[];
   stack: TechItem[];
   featured?: boolean;
@@ -72,7 +70,6 @@ export interface TechItem {
 export interface TechCategory {
   id: string;
   title: string;
-  description: string;
   icon: IconComponent;
   items: TechItem[];
 }
@@ -84,6 +81,5 @@ export interface EducationItem {
   period?: string;
   status: "active" | "completed";
   statusLabel?: string;
-  description: string;
   topics?: string[];
 }

@@ -13,8 +13,7 @@ export function ExperienceSection() {
         <SectionHeading
           index="02"
           eyebrow="Experience"
-          title="Production experience with real ownership."
-          description="I've worked on shipped products and developer tooling, with responsibilities spanning frontend, backend, and release workflows."
+          title="Work experience"
         />
 
         <div className="space-y-5">
@@ -72,10 +71,6 @@ export function ExperienceSection() {
                   </span>
                 </div>
               </div>
-
-              <p className="mt-5 max-w-3xl text-body text-(--text-secondary)">
-                {item.summary}
-              </p>
 
               <ul className="mt-4 space-y-2">
                 {item.highlights.map((highlight) => (

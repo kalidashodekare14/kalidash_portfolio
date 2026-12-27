@@ -19,7 +19,7 @@ export function AboutSection() {
         <SectionHeading
           index="01"
           eyebrow="About me"
-          title="I build complete products, from interface to infrastructure."
+          title="Full Stack Developer based in Dinajpur, Bangladesh."
         />
 
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
@@ -27,20 +27,10 @@ export function AboutSection() {
             <div className="space-y-4 text-body text-(--text-secondary)">
               <p>
                 I&apos;m Kalidash Odekare, a Full Stack Developer based in Dinajpur,
-                Bangladesh. I enjoy turning messy requirements into clear, reliable web
-                applications, with attention to both how a product feels and how it
-                holds up behind the scenes.
-              </p>
-              <p>
-                My toolkit centers on TypeScript, Next.js, React, Node.js, NestJS, and
-                PostgreSQL. I&apos;ve shipped features across frontend apps, multi-tenant
-                APIs, background queues, and public SDK packages, most recently at
-                AnantNetra Technologies.
-              </p>
-              <p>
-                I&apos;m open to full-time Full Stack and Frontend Software Developer
-                roles where I can own features end to end, learn from experienced
-                engineers, and contribute to a product that matters.
+                Bangladesh. I build web applications across the frontend and backend
+                with TypeScript, Next.js, React, Node.js, NestJS, and PostgreSQL. Most
+                recently I worked on the QUANTIQEN SDI platform at AnantNetra
+                Technologies.
               </p>
             </div>
 
@@ -55,9 +45,6 @@ export function AboutSection() {
                 <p className="mt-2 text-body font-semibold leading-snug text-(--text-primary)">
                   Full Stack Developer
                 </p>
-                <p className="mt-0.5 text-meta text-(--text-secondary)">
-                  Open to full-time roles
-                </p>
               </div>
 
               <div className="editorial-card min-w-0 p-4">
@@ -69,9 +56,6 @@ export function AboutSection() {
                 </div>
                 <p className="mt-2 text-body font-semibold leading-snug text-(--text-primary)">
                   {profile.location}
-                </p>
-                <p className="mt-0.5 text-meta text-(--text-secondary)">
-                  Remote-friendly
                 </p>
               </div>
 

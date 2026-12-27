@@ -22,7 +22,7 @@ export const profile = {
   role: "Full Stack Developer",
   headline: "Kalidash Odekare | Full Stack Developer",
   valueProposition:
-    "I build end-to-end web applications, pairing responsive interfaces with reliable backend systems, secure data layers, and practical AI features that hold up in production.",
+    "I build full-stack web applications with responsive interfaces, reliable backend systems, and secure data layers.",
   email: "kalidashodekare14@gmail.com",
   location: "Dinajpur, Bangladesh",
   githubUrl: "https://github.com/kalidashodekare14",
@@ -36,13 +36,13 @@ export const heroSpotlightTabs: HeroSpotlightTab[] = [
   {
     id: "best-project",
     label: "Best project",
-    eyebrow: "Featured work",
     title: "ChangeRadar",
     description:
-      "An AI-powered document change intelligence platform that compares PDFs, DOCX, TXT, and Markdown files, links every change to source evidence, and supports multiple AI providers.",
+      "Compares differences across any type of document and supports multiple AI providers.",
     tags: [
       { name: "Next.js", icon: SiNextdotjs },
       { name: "NestJS", icon: SiNestjs },
+      { name: "TypeScript", icon: SiTypescript },
       { name: "PostgreSQL", icon: SiPostgresql },
       { name: "Prisma ORM", icon: SiPrisma },
       { name: "Redis", icon: SiRedis },
@@ -57,10 +57,7 @@ export const heroSpotlightTabs: HeroSpotlightTab[] = [
   {
     id: "core-skills",
     label: "Core skills",
-    eyebrow: "Daily toolkit",
     title: "Full-stack engineering",
-    description:
-      "I work across the whole stack, from responsive interfaces and typed APIs to relational data, background queues, and containerized deployment.",
     tags: [
       { name: "TypeScript", icon: SiTypescript },
       { name: "Next.js", icon: SiNextdotjs },
@@ -85,11 +82,8 @@ export const heroSpotlightTabs: HeroSpotlightTab[] = [
   {
     id: "learning",
     label: "Learning",
-    eyebrow: "Currently learning",
     title: "Next Level Software Development with AI Engineering",
-    subtitle: "Programming Hero · Level 2 · 2026",
-    description:
-      "Building production-ready AI features and scalable SaaS systems through Programming Hero's advanced engineering program.",
+    subtitle: "Programming Hero · 2026",
     tags: [
       { name: "Vector databases", icon: DatabaseZap },
       { name: "Multi-tenant SaaS architecture", icon: Blocks },

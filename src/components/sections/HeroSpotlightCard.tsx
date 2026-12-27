@@ -104,8 +104,7 @@ export function HeroSpotlightCard({ tabs }: HeroSpotlightCardProps) {
               )}
             >
               <div>
-                <p className="eyebrow-sm">{tab.eyebrow}</p>
-                <h2 className="mt-2 font-display text-lg font-bold leading-snug tracking-[-0.015em] text-(--text-primary) sm:text-xl">
+                <h2 className="font-display text-lg font-bold leading-snug tracking-[-0.015em] text-(--text-primary) sm:text-xl">
                   {tab.title}
                 </h2>
                 {tab.subtitle ? (
@@ -113,9 +112,11 @@ export function HeroSpotlightCard({ tabs }: HeroSpotlightCardProps) {
                     {tab.subtitle}
                   </p>
                 ) : null}
-                <p className="mt-3 text-body-sm text-(--text-secondary)">
-                  {tab.description}
-                </p>
+                {tab.description ? (
+                  <p className="mt-3 text-body-sm text-(--text-secondary)">
+                    {tab.description}
+                  </p>
+                ) : null}
               </div>
 
               <div className="mt-4 flex flex-wrap gap-1.5">
