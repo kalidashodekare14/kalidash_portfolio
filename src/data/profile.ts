@@ -1,4 +1,5 @@
-import { Bot, DatabaseZap, Network } from "lucide-react";
+import { Blocks, Bot, Cloud, DatabaseZap, FileSearch, GitBranch, Workflow } from "lucide-react";
+import { FaAws } from "react-icons/fa6";
 import {
   SiDocker,
   SiDrizzle,
@@ -6,22 +7,22 @@ import {
   SiLangchain,
   SiNestjs,
   SiNextdotjs,
+  SiNginx,
   SiNodedotjs,
   SiPostgresql,
   SiPrisma,
   SiReact,
-  SiShadcnui,
-  SiTailwindcss,
+  SiRedis,
   SiTypescript,
 } from "react-icons/si";
-import type { HeroHighlightCard } from "@/types/portfolio";
+import type { HeroSpotlightTab } from "@/types/portfolio";
 
 export const profile = {
   name: "Kalidash Odekare",
   role: "Full Stack Developer",
-  headline: "Kalidash Odekare Full Stack Developer",
+  headline: "Kalidash Odekare | Full Stack Developer",
   valueProposition:
-    "I build end-to-end web applications, bringing together intuitive interfaces, reliable backend systems, and thoughtful engineering to solve problems through practical software.",
+    "I build end-to-end web applications, pairing responsive interfaces with reliable backend systems, secure data layers, and practical AI features that hold up in production.",
   email: "kalidashodekare14@gmail.com",
   location: "Dinajpur, Bangladesh",
   githubUrl: "https://github.com/kalidashodekare14",
@@ -31,63 +32,71 @@ export const profile = {
   availabilityLabel: "Open to Full Stack & Frontend Roles",
 } as const;
 
-export const heroHighlightCards: HeroHighlightCard[] = [
+export const heroSpotlightTabs: HeroSpotlightTab[] = [
   {
     id: "best-project",
-    eyebrow: "Best Project",
+    label: "Best project",
+    eyebrow: "Featured work",
     title: "ChangeRadar",
     description:
-      "A ai-powered document change intelligence platform that detects, diffs, and highlights meaningful content updates so teams can track what changed and why it matters.",
+      "An AI-powered document change intelligence platform that compares differences across any type of document and supports multiple AI providers, so teams can see exactly what changed and why it matters.",
     tags: [
-      { name: "Nest.js", icon: SiNestjs },
-      { name: "TypeScript", icon: SiTypescript },
-      { name: "PostgreSQL", icon: SiPostgresql },
-      { name: "Prisma", icon: SiPrisma },
       { name: "Next.js", icon: SiNextdotjs },
-      { name: "Tailwind CSS", icon: SiTailwindcss },
-      { name: "Shadcn", icon: SiShadcnui },
+      { name: "NestJS", icon: SiNestjs },
+      { name: "PostgreSQL", icon: SiPostgresql },
+      { name: "Prisma ORM", icon: SiPrisma },
+      { name: "Redis", icon: SiRedis },
+      { name: "BullMQ", icon: Workflow },
+      { name: "AWS S3", icon: Cloud },
     ],
-    primaryAction: {
-      label: "Live Demo",
-      href: "https://changeradar1.vercel.app",
-      external: true,
-    },
-    secondaryAction: {
-      label: "Architecture",
-      action: "architecture",
+    action: {
+      label: "View details",
+      caseStudyId: "changeradar",
     },
   },
   {
     id: "core-skills",
-    eyebrow: "Core Tech Skills",
-    title: "Full-Stack Engineering",
+    label: "Core skills",
+    eyebrow: "Daily toolkit",
+    title: "Full-stack engineering",
     description:
-      "End-to-end development of responsive web interfaces, type-safe APIs, and reliable relational data layers built for production.",
+      "I work across the whole stack, from responsive interfaces and typed APIs to relational data, background queues, and containerized deployment.",
     tags: [
+      { name: "TypeScript", icon: SiTypescript },
       { name: "Next.js", icon: SiNextdotjs },
       { name: "React", icon: SiReact },
-      { name: "Tailwind CSS", icon: SiTailwindcss },
-      { name: "TypeScript", icon: SiTypescript },
-      { name: "Nest.js", icon: SiNestjs },
-      { name: "Express", icon: SiExpress },
       { name: "Node.js", icon: SiNodedotjs },
+      { name: "Express.js", icon: SiExpress },
+      { name: "NestJS", icon: SiNestjs },
       { name: "PostgreSQL", icon: SiPostgresql },
-      { name: "Prisma", icon: SiPrisma },
+      { name: "Drizzle ORM", icon: SiDrizzle },
+      { name: "Prisma ORM", icon: SiPrisma },
+      { name: "Redis", icon: SiRedis },
+      { name: "BullMQ", icon: Workflow },
+      { name: "Docker", icon: SiDocker },
+      { name: "NGINX", icon: SiNginx },
+      { name: "AWS", icon: FaAws },
     ],
+    action: {
+      label: "See the full tech stack",
+      sectionId: "tech-stack",
+    },
   },
   {
-    id: "currently-learning",
-    eyebrow: "Currently Learning",
-    title: "AI Engineering & System Design",
+    id: "learning",
+    label: "Learning",
+    eyebrow: "In progress · 2026",
+    title: "Next Level Software Development with AI Engineering",
+    subtitle: "Level 2 · 2026",
     description:
-      "Advancing through Programming Hero Next Level with focus on AI engineering, RAG & multi-agent systems, system design, and production DevOps.",
+      "Building production-ready AI features and scalable SaaS systems through Programming Hero's advanced engineering program.",
     tags: [
-      { name: "RAG & LangChain", icon: SiLangchain },
-      { name: "Multi-Agent Systems", icon: Bot },
-      { name: "Vector Database", icon: DatabaseZap },
-      { name: "Drizzle ORM", icon: SiDrizzle },
-      { name: "System Design", icon: Network },
-      { name: "Docker & CI/CD", icon: SiDocker },
+      { name: "Vector databases", icon: DatabaseZap },
+      { name: "Multi-tenant SaaS architecture", icon: Blocks },
+      { name: "LangChain", icon: SiLangchain },
+      { name: "RAG", icon: FileSearch },
+      { name: "Multi-agent systems", icon: Bot },
+      { name: "CI/CD", icon: GitBranch },
     ],
   },
 ];

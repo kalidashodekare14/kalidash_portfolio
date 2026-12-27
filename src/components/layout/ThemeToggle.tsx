@@ -4,6 +4,8 @@ import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 import { Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { outlineActionClass } from "@/lib/styles";
+import { cn } from "@/lib/utils";
 
 const emptySubscribe = () => () => {};
 
@@ -16,7 +18,7 @@ export function ThemeToggle() {
       <Button
         variant="outline"
         size="sm"
-        className="h-9 gap-2 border-(--border-hairline) bg-(--bg-surface) text-(--text-secondary)"
+        className={cn(outlineActionClass, "h-10 gap-2 px-3 text-sm font-medium")}
         aria-label="Toggle color theme"
         disabled
       >
@@ -32,7 +34,7 @@ export function ThemeToggle() {
     <Button
       variant="outline"
       size="sm"
-      className="h-9 gap-2 border-(--border-hairline) bg-(--bg-surface) text-(--text-primary) hover:border-(--border-hover) hover:bg-(--bg-subtle)"
+      className={cn(outlineActionClass, "h-10 gap-2 px-3 text-sm font-medium")}
       onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
     >

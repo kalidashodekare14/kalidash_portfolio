@@ -1,10 +1,13 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { Send } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { primaryActionClass } from "@/lib/styles";
+import { cn } from "@/lib/utils";
 import { contactFormSchema, type ContactFormValues } from "@/lib/validations";
 
 type FormErrors = Partial<Record<keyof ContactFormValues, string>>;
@@ -14,6 +17,11 @@ const initialValues: ContactFormValues = {
   email: "",
   message: "",
 };
+
+const fieldClass =
+  "rounded-xl border-(--border-hairline) bg-(--bg-canvas) px-4 text-base text-(--text-primary) placeholder:text-(--text-secondary) focus-visible:border-(--accent-primary) focus-visible:ring-2 focus-visible:ring-(--accent-primary)/30 md:text-base dark:border-(--border-hairline) dark:bg-(--bg-canvas)";
+
+const inputClass = cn(fieldClass, "h-12");
 
 export function ContactForm() {
   const [values, setValues] = useState<ContactFormValues>(initialValues);
@@ -62,7 +70,10 @@ export function ContactForm() {
       setSubmitted(true);
       toast.success("Message sent successfully");
     } catch (error) {
-      const message = error instanceof Error ? error.message : "Unable to send your message right now. Please try again later.";
+      const message =
+        error instanceof Error
+          ? error.message
+          : "Unable to send your message right now. Please try again later.";
       setSubmitError(message);
       toast.error(message);
     } finally {
@@ -71,27 +82,28 @@ export function ContactForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+    <form onSubmit={handleSubmit} className="space-y-6" noValidate>
       {submitted ? (
         <div
-          className="rounded-xl border border-(--accent-edge) bg-(--accent-tint) px-4 py-3 text-sm text-(--text-primary)"
+          className="rounded-xl border border-(--accent-edge) bg-(--accent-tint) px-5 py-4 text-base leading-relaxed text-(--text-primary)"
           role="status"
         >
-          Thanks for reaching out. Your inquiry has been received, and I’ll get back to you soon.
+          Thanks for reaching out. Your inquiry has been received, and I&apos;ll get back to
+          you soon.
         </div>
       ) : null}
 
       {submitError ? (
         <div
-          className="rounded-xl border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-sm text-[#991B1B] dark:border-[#7F1D1D] dark:bg-[#450A0A]/40 dark:text-[#FCA5A5]"
+          className="rounded-xl border border-destructive/30 bg-destructive/10 px-5 py-4 text-base leading-relaxed text-destructive"
           role="alert"
         >
           {submitError}
         </div>
       ) : null}
 
-      <div className="space-y-2">
-        <label htmlFor="name" className="text-sm font-medium text-(--text-primary)">
+      <div className="space-y-2.5">
+        <label htmlFor="name" className="block text-base font-medium text-(--text-primary)">
           Name
         </label>
         <Input
@@ -100,20 +112,20 @@ export function ContactForm() {
           autoComplete="name"
           value={values.name}
           onChange={(e) => handleChange("name", e.target.value)}
-          className="h-11 border-(--border-hairline) bg-(--bg-surface) text-(--text-primary) placeholder:text-(--text-secondary) focus-visible:border-(--accent-primary)"
+          className={inputClass}
           placeholder="Your name"
           aria-invalid={Boolean(errors.name)}
           aria-describedby={errors.name ? "name-error" : undefined}
         />
         {errors.name ? (
-          <p id="name-error" className="text-xs text-[#DC2626] dark:text-[#F87171]">
+          <p id="name-error" className="text-sm text-destructive">
             {errors.name}
           </p>
         ) : null}
       </div>
 
-      <div className="space-y-2">
-        <label htmlFor="email" className="text-sm font-medium text-(--text-primary)">
+      <div className="space-y-2.5">
+        <label htmlFor="email" className="block text-base font-medium text-(--text-primary)">
           Work Email
         </label>
         <Input
@@ -123,20 +135,20 @@ export function ContactForm() {
           autoComplete="email"
           value={values.email}
           onChange={(e) => handleChange("email", e.target.value)}
-          className="h-11 border-(--border-hairline) bg-(--bg-surface) text-(--text-primary) placeholder:text-(--text-secondary) focus-visible:border-(--accent-primary)"
+          className={inputClass}
           placeholder="you@company.com"
           aria-invalid={Boolean(errors.email)}
           aria-describedby={errors.email ? "email-error" : undefined}
         />
         {errors.email ? (
-          <p id="email-error" className="text-xs text-[#DC2626] dark:text-[#F87171]">
+          <p id="email-error" className="text-sm text-destructive">
             {errors.email}
           </p>
         ) : null}
       </div>
 
-      <div className="space-y-2">
-        <label htmlFor="message" className="text-sm font-medium text-(--text-primary)">
+      <div className="space-y-2.5">
+        <label htmlFor="message" className="block text-base font-medium text-(--text-primary)">
           Role / Interview Details
         </label>
         <Textarea
@@ -144,13 +156,13 @@ export function ContactForm() {
           name="message"
           value={values.message}
           onChange={(e) => handleChange("message", e.target.value)}
-          className="min-h-32 border-(--border-hairline) bg-(--bg-surface) text-(--text-primary) placeholder:text-(--text-secondary) focus-visible:border-(--accent-primary)"
+          className={cn(fieldClass, "min-h-36 resize-y py-3.5 md:text-base")}
           placeholder="Share the role, team, or interview details..."
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "message-error" : undefined}
         />
         {errors.message ? (
-          <p id="message-error" className="text-xs text-[#DC2626] dark:text-[#F87171]">
+          <p id="message-error" className="text-sm text-destructive">
             {errors.message}
           </p>
         ) : null}
@@ -159,9 +171,10 @@ export function ContactForm() {
       <Button
         type="submit"
         disabled={submitting}
-        className="h-11 w-full bg-(--accent-primary) text-white hover:bg-(--accent-hover) disabled:opacity-60"
+        className={cn(primaryActionClass, "h-12 w-full rounded-xl px-6 text-base")}
       >
         {submitting ? "Sending..." : "Send Inquiry"}
+        <Send className="size-4" aria-hidden="true" />
       </Button>
     </form>
   );

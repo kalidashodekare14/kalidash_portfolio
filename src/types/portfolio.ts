@@ -2,22 +2,21 @@ import type { ComponentType, SVGProps } from "react";
 
 export type IconComponent = ComponentType<SVGProps<SVGSVGElement>>;
 
-export interface HeroHighlightCard {
+export interface HeroSpotlightAction {
+  label: string;
+  caseStudyId?: string;
+  sectionId?: string;
+}
+
+export interface HeroSpotlightTab {
   id: string;
+  label: string;
   eyebrow: string;
   title: string;
+  subtitle?: string;
   description: string;
   tags: TechItem[];
-  primaryAction?: {
-    label: string;
-    href: string;
-    external?: boolean;
-  };
-  secondaryAction?: {
-    label: string;
-    href?: string;
-    action?: "architecture";
-  };
+  action?: HeroSpotlightAction;
 }
 
 export interface ExperienceItem {
@@ -28,6 +27,7 @@ export interface ExperienceItem {
   employmentType: string;
   location: string;
   period: string;
+  tenureNote?: string;
   summary: string;
   highlights: string[];
   stack: TechItem[];
@@ -41,9 +41,15 @@ export interface ProjectCaseStudy {
   decisions: string[];
 }
 
+export interface ProjectCodeLink {
+  label: string;
+  href: string;
+}
+
 export interface ProjectRepositories {
   frontend?: string;
   backend?: string;
+  codeLinks?: ProjectCodeLink[];
 }
 
 export interface ProjectItem {
@@ -52,10 +58,10 @@ export interface ProjectItem {
   category: string;
   featured: boolean;
   summary: string;
-  impact?: string;
   stack: TechItem[];
   caseStudy: ProjectCaseStudy;
   liveUrl?: string;
+  liveLabel?: string;
   repositories?: ProjectRepositories;
 }
 
@@ -67,6 +73,7 @@ export interface TechItem {
 export interface TechCategory {
   id: string;
   title: string;
+  description: string;
   icon: IconComponent;
   items: TechItem[];
 }
@@ -79,4 +86,5 @@ export interface EducationItem {
   status: "active" | "completed";
   statusLabel?: string;
   description: string;
+  topics?: string[];
 }

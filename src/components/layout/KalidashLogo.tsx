@@ -21,10 +21,10 @@ export function KalidashLogo({ className, onNavigate }: KalidashLogoProps) {
   return (
     <Link
       href="/"
-      aria-label="Kalidash Odekare — home"
+      aria-label="Kalidash Odekare home"
       onClick={handleClick}
       className={cn(
-        "inline-flex items-baseline gap-[0.05em] font-display text-[28px] font-bold leading-none tracking-tight text-[#0F172A] transition-opacity hover:opacity-85 focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary) focus-visible:ring-offset-2 focus-visible:ring-offset-(--bg-canvas) dark:text-white",
+        "inline-flex items-baseline gap-[0.05em] rounded-sm font-display text-[26px] font-bold leading-none tracking-tight text-(--text-primary) transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary) focus-visible:ring-offset-2 focus-visible:ring-offset-(--bg-canvas) sm:text-[28px]",
         className,
       )}
     >
@@ -36,7 +36,7 @@ export function KalidashLogo({ className, onNavigate }: KalidashLogoProps) {
       >
         <g
           fill="none"
-          stroke="#3B82F6"
+          stroke="var(--accent-primary)"
           strokeWidth="14"
           strokeLinecap="butt"
         >
@@ -52,7 +52,7 @@ export function KalidashLogo({ className, onNavigate }: KalidashLogoProps) {
         viewBox="0 0 10 10"
         className="h-[0.2em] w-[0.2em] shrink-0"
       >
-        <rect x="0" y="0" width="10" height="10" fill="#3B82F6" />
+        <rect x="0" y="0" width="10" height="10" fill="var(--accent-primary)" />
       </svg>
     </Link>
   );

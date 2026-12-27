@@ -51,7 +51,7 @@
 }
 
 :root {
-  /* Portfolio design tokens — Warm Alabaster & Muted Royal Indigo */
+  /* Portfolio design tokens: Warm Alabaster & Muted Royal Indigo */
   --bg-canvas: #FBF9F5;
   --bg-surface: #FFFFFF;
   --bg-subtle: #F4F1EA;
@@ -104,7 +104,7 @@
 }
 
 .dark {
-  /* Portfolio design tokens — Soft Slate & Calm Periwinkle */
+  /* Portfolio design tokens: Soft Slate & Calm Periwinkle */
   --bg-canvas: #0F172A;
   --bg-surface: #1E293B;
   --bg-subtle: #162032;
@@ -161,10 +161,16 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-size: 1.0625rem;
+    line-height: 1.7;
   }
   html {
     @apply font-sans;
     scroll-behavior: smooth;
+  }
+  ::selection {
+    background: var(--accent-edge);
+    color: var(--text-primary);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -176,7 +182,7 @@
 
 @layer components {
   .page-container {
-    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
   }
 }
 
@@ -211,7 +217,7 @@
 
   .editorial-card {
     border: 1px solid var(--border-hairline);
-    border-radius: 1rem;
+    border-radius: 1.25rem;
     background: var(--bg-surface);
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
     transition:
@@ -222,7 +228,16 @@
 
   .editorial-card:hover {
     border-color: var(--border-hover);
-    box-shadow: 0 4px 16px color-mix(in srgb, var(--text-primary) 4%, transparent);
-    transform: translateY(-1px);
+    box-shadow: 0 6px 20px color-mix(in srgb, var(--text-primary) 5%, transparent);
+    transform: translateY(-2px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .editorial-card {
+      transition: border-color 200ms ease;
+    }
+    .editorial-card:hover {
+      transform: none;
+    }
   }
 }

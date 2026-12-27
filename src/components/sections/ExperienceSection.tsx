@@ -1,4 +1,5 @@
-import { ExternalLink } from "lucide-react";
+import { Briefcase, CalendarDays, ExternalLink } from "lucide-react";
+import { SectionHeading } from "@/components/SectionHeading";
 import { TechBadge } from "@/components/TechBadge";
 import { experiences } from "@/data/experience";
 
@@ -6,99 +7,103 @@ export function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="scroll-mt-24 border-b border-(--border-hairline) bg-(--bg-subtle)/35 py-20 sm:py-24"
+      className="scroll-mt-24 border-b border-(--border-hairline) bg-(--bg-subtle)/40 py-20 sm:py-24"
     >
       <div className="page-container">
-        <div className="mb-10">
-          <p className="font-mono text-sm tracking-[0.08em] text-(--accent-primary)">
-            02 / PRODUCTION EXPERIENCE
-          </p>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-(--text-primary) sm:text-4xl">
-            Real-world engineering ownership
-          </h2>
-        </div>
+        <SectionHeading
+          index="02"
+          eyebrow="Experience"
+          title="Production experience with real ownership."
+          description="I've worked on shipped products and developer tooling, with responsibilities spanning frontend, backend, and release workflows."
+        />
 
-        <div className="relative space-y-8 pl-7 sm:pl-10">
-          <div
-            aria-hidden="true"
-            className="absolute left-[12px] top-4 bottom-4 w-[2px] bg-(--border-hairline) sm:left-[16px]"
-          />
+        <div className="space-y-8">
+          {experiences.map((item) => (
+            <article
+              key={item.id}
+              className="editorial-card relative overflow-hidden p-6 sm:p-8 lg:p-10"
+            >
+              <div
+                className="absolute inset-x-0 top-0 h-1 bg-(--accent-primary)"
+                aria-hidden="true"
+              />
 
-          {experiences.map((item, index) => {
-            const isFeatured = item.featured ?? index === 0;
-
-            return (
-              <article key={item.id} className="relative editorial-card p-6 sm:p-8">
-                <span
-                  aria-hidden="true"
-                  className={`absolute -left-[23px] top-8 size-4 rounded-full sm:-left-[31px] sm:top-9 ${
-                    isFeatured
-                      ? "bg-(--accent-primary) ring-4 ring-(--accent-tint)"
-                      : "border-2 border-(--border-hairline) bg-(--bg-surface)"
-                  }`}
-                />
-
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                  <div>
-                    <h3 className="font-display text-xl font-semibold tracking-tight text-(--text-primary) sm:text-2xl">
+              <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
+                <div className="flex min-w-0 items-start gap-4">
+                  <span
+                    className="flex size-12 shrink-0 items-center justify-center rounded-xl border border-(--accent-edge) bg-(--accent-tint) text-(--accent-primary)"
+                    aria-hidden="true"
+                  >
+                    <Briefcase className="size-5" />
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="font-display text-2xl font-bold leading-tight tracking-tight text-(--text-primary) sm:text-3xl">
                       {item.role}
                     </h3>
-                    <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-(--text-secondary)">
+                    <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-base text-(--text-secondary)">
                       {item.companyUrl ? (
                         <a
                           href={item.companyUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 font-medium text-(--text-primary) underline-offset-4 hover:text-(--accent-primary) hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary)"
+                          className="inline-flex items-center gap-1.5 rounded-sm font-semibold text-(--text-primary) underline-offset-4 hover:text-(--accent-primary) hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary)"
                           aria-label={`Visit ${item.company}`}
                         >
                           {item.company}
-                          <ExternalLink className="size-3.5" />
+                          <ExternalLink className="size-4" aria-hidden="true" />
                         </a>
                       ) : (
-                        <span className="font-medium text-(--text-primary)">{item.company}</span>
+                        <span className="font-semibold text-(--text-primary)">
+                          {item.company}
+                        </span>
                       )}
-                      <span className="text-(--border-hover)" aria-hidden="true">
-                        •
-                      </span>
-                      <span>
-                        {item.employmentType} • {item.location}
-                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span>{item.employmentType}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{item.location}</span>
                     </div>
                   </div>
+                </div>
 
-                  <span className="inline-flex w-fit shrink-0 items-center rounded-full border border-(--accent-edge) bg-(--accent-tint) px-3 py-1 font-mono text-[11px] tracking-wide text-(--accent-primary)">
+                <div className="flex shrink-0 flex-col gap-2.5 lg:items-end">
+                  <span className="inline-flex w-fit items-center gap-2 rounded-full border border-(--accent-edge) bg-(--accent-tint) px-4 py-2 font-mono text-sm font-medium text-(--accent-primary)">
+                    <CalendarDays className="size-4" aria-hidden="true" />
                     {item.period}
                   </span>
+                  {item.tenureNote ? (
+                    <p className="max-w-xs text-sm leading-relaxed text-(--text-secondary) sm:text-base lg:text-right">
+                      {item.tenureNote}
+                    </p>
+                  ) : null}
                 </div>
+              </div>
 
-                <p className="mt-5 max-w-3xl text-sm leading-relaxed text-(--text-secondary) sm:text-base">
-                  {item.summary}
-                </p>
+              <p className="mt-7 max-w-4xl text-base leading-relaxed text-(--text-secondary) sm:text-lg">
+                {item.summary}
+              </p>
 
-                <ul className="mt-6 space-y-3">
-                  {item.highlights.map((highlight) => (
-                    <li
-                      key={highlight}
-                      className="flex gap-3 text-sm leading-relaxed text-(--text-secondary) sm:text-base"
-                    >
-                      <span
-                        className="mt-2 size-1.5 shrink-0 rounded-full bg-(--accent-primary)"
-                        aria-hidden="true"
-                      />
-                      <span>{highlight}</span>
-                    </li>
-                  ))}
-                </ul>
+              <ul className="mt-6 space-y-3.5">
+                {item.highlights.map((highlight) => (
+                  <li
+                    key={highlight}
+                    className="flex gap-3.5 text-base leading-relaxed text-(--text-secondary) sm:text-[1.0625rem]"
+                  >
+                    <span
+                      className="mt-2.5 size-1.5 shrink-0 rounded-full bg-(--accent-primary)"
+                      aria-hidden="true"
+                    />
+                    <span>{highlight}</span>
+                  </li>
+                ))}
+              </ul>
 
-                <div className="mt-6 flex flex-wrap gap-2 border-t border-(--border-hairline) pt-6">
-                  {item.stack.map((tech) => (
-                    <TechBadge key={tech.name} tech={tech} />
-                  ))}
-                </div>
-              </article>
-            );
-          })}
+              <div className="mt-7 flex flex-wrap gap-2 border-t border-(--border-hairline) pt-6">
+                {item.stack.map((tech) => (
+                  <TechBadge key={tech.name} tech={tech} />
+                ))}
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>
