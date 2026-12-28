@@ -31,7 +31,7 @@ export function HeroSpotlightCard({ tabs }: HeroSpotlightCardProps) {
   const indicatorRef = useRef<HTMLSpanElement>(null);
   const panelRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const contextRef = useRef<ReturnType<typeof gsap.context> | null>(null);
-  const animateToRef = useRef<(id: string, animate: boolean) => void>(() => {});
+  const animateToRef = useRef<(id: string, animate: boolean) => void>(() => { });
   const activeIdRef = useRef(activeId);
 
   useIsomorphicLayoutEffect(() => {
@@ -101,7 +101,7 @@ export function HeroSpotlightCard({ tabs }: HeroSpotlightCardProps) {
 
     return () => {
       resizeObserver?.disconnect();
-      animateToRef.current = () => {};
+      animateToRef.current = () => { };
       contextRef.current = null;
       ctx.revert();
     };
@@ -212,7 +212,7 @@ export function HeroSpotlightCard({ tabs }: HeroSpotlightCardProps) {
               aria-hidden={!isActive}
               tabIndex={isActive ? 0 : -1}
               className={cn(
-                "col-start-1 row-start-1 flex min-h-[340px] flex-col p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--accent-primary) sm:min-h-[350px] sm:p-6",
+                "col-start-1 row-start-1 flex min-h-85 flex-col p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--accent-primary) sm:min-h-87.5 sm:p-6",
                 isActive ? "visible" : "pointer-events-none invisible",
               )}
             >
