@@ -21,7 +21,7 @@ export function AboutSection() {
             <SectionHeading
               index="01"
               eyebrow="About me"
-              title="Full Stack Developer based in Dinajpur, Bangladesh."
+              title="Full Stack Developer"
               className="mb-6 sm:mb-7"
             />
 
