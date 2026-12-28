@@ -188,9 +188,9 @@ export function ProjectCaseStudyModal({
         popupRef={setPopup}
         overlayRef={setOverlay}
         showCloseButton={false}
-        className="flex max-h-[90dvh] flex-col gap-0 overflow-hidden rounded-2xl border-(--border-hairline) bg-(--bg-surface) p-0 text-body text-(--text-primary) sm:max-w-4xl"
+        className="inset-0 m-auto flex h-fit max-h-[90dvh] w-full max-w-[calc(100%-2rem)] translate-x-0 translate-y-0 flex-col gap-0 overflow-hidden rounded-2xl border-(--border-hairline) bg-(--bg-surface) p-0 text-body text-(--text-primary) sm:max-w-[min(56rem,calc(100%-2rem))]"
       >
-        <div className="sticky top-0 z-10 shrink-0 border-b border-(--border-hairline) bg-(--bg-surface) px-6 py-5 md:px-8 md:py-6">
+        <div className="sticky top-0 z-10 shrink-0 border-b border-(--border-hairline) bg-(--bg-surface) px-4 py-4 sm:px-6 sm:py-5 md:px-8 md:py-6">
           <DialogHeader className="gap-2.5 pr-12 text-left md:pr-14">
             <p className="font-mono text-[12.5px] font-semibold uppercase leading-[1.4] tracking-[0.14em] text-(--accent-primary)">
               {project.category}
@@ -217,7 +217,7 @@ export function ProjectCaseStudyModal({
         </div>
 
         <div
-          className="case-study-scroll flex-1 overflow-y-auto overscroll-contain px-6 py-6 md:px-8 md:py-8"
+          className="case-study-scroll flex-1 overflow-y-auto overscroll-contain px-4 py-5 sm:px-6 sm:py-6 md:px-8 md:py-8"
           data-lenis-prevent
         >
           <div className="space-y-6 md:space-y-7">
@@ -278,7 +278,7 @@ export function ProjectCaseStudyModal({
         </div>
 
         {hasActions ? (
-          <div className="shrink-0 border-t border-(--border-hairline) bg-(--bg-surface) px-6 py-4 md:px-8 md:py-5">
+          <div className="shrink-0 border-t border-(--border-hairline) bg-(--bg-surface) px-4 py-4 sm:px-6 md:px-8 md:py-5">
             <div className="flex flex-wrap items-center gap-2.5">
               {project.liveUrl ? (
                 <Button
