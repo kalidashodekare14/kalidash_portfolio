@@ -1,61 +1,72 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
-import { ProjectRepoLinks } from "@/components/ProjectRepoLinks";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { ProjectCardActions } from "@/components/ProjectCardActions";
+import { ProjectMedia } from "@/components/ProjectMedia";
 import { SectionHeading } from "@/components/SectionHeading";
 import { TechBadge } from "@/components/TechBadge";
-import { Button } from "@/components/ui/button";
 import { ProjectCaseStudyModal } from "@/components/modals/ProjectCaseStudyModal";
 import { projects } from "@/data/projects";
-import { outlineActionClass } from "@/lib/styles";
+import { getProjectHref } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 import type { ProjectItem } from "@/types/portfolio";
 
 interface ProjectCardProps {
   project: ProjectItem;
-  onOpen: (project: ProjectItem) => void;
   compact?: boolean;
 }
 
-function ProjectCard({ project, onOpen, compact = false }: ProjectCardProps) {
+function ProjectCard({ project, compact = false }: ProjectCardProps) {
   return (
-    <article data-reveal-item className="editorial-card flex h-full flex-col p-6 sm:p-7">
-      <p className="font-mono text-sm font-medium tracking-[0.04em] text-(--accent-primary)">
-        {project.category}
-      </p>
-      <h3
-        className={cn(
-          "mt-3 font-display font-bold tracking-tight text-(--text-primary)",
-          compact ? "text-xl sm:text-[1.375rem]" : "text-2xl",
-        )}
-      >
-        {project.title}
-      </h3>
-      <p className="mt-3 text-base leading-relaxed text-(--text-secondary)">
-        {project.summary}
-      </p>
+    <article
+      data-reveal-item
+      className="editorial-card group flex flex-col h-full overflow-hidden"
+    >
+      <ProjectMedia
+        image={project.image}
+        title={project.title}
+        className="rounded-t-xl border-b border-(--border-hairline) dark:border-white/10"
+      />
 
-      <div className="mt-5 flex flex-wrap gap-2">
-        {project.stack.map((tech) => (
-          <TechBadge key={tech.name} tech={tech} />
-        ))}
-      </div>
-
-      <div className="mt-auto flex flex-wrap items-center gap-2.5 pt-7">
-        <Button
-          variant="outline"
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <p className="font-mono text-sm font-medium tracking-[0.04em] text-(--accent-primary)">
+          {project.category}
+        </p>
+        <h3
           className={cn(
-            outlineActionClass,
-            "gap-2 px-4 text-sm font-semibold sm:text-base",
+            "mt-3 font-display font-bold tracking-tight text-(--text-primary)",
+            compact ? "text-xl sm:text-[1.375rem]" : "text-2xl",
           )}
-          onClick={() => onOpen(project)}
-          aria-label={`Open case study for ${project.title}`}
         >
-          View Case Study
-          <ArrowUpRight className="size-4" aria-hidden="true" />
-        </Button>
-        <ProjectRepoLinks project={project} />
+          {project.title}
+        </h3>
+        <p className="mt-3 text-base leading-relaxed text-(--text-secondary)">
+          {project.summary}
+        </p>
+
+        <div className="mt-5 mb-5 flex flex-wrap gap-2">
+          {project.stack.map((tech) => (
+            <TechBadge key={tech.name} tech={tech} />
+          ))}
+        </div>
+
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-(--border-hairline) pt-4 dark:border-white/10">
+          <Link
+            href={getProjectHref(project.id)}
+            aria-label={`View more details for ${project.title}`}
+            className="group/link inline-flex items-center gap-1.5 rounded-sm text-sm font-semibold text-(--accent-primary) underline-offset-4 transition-colors hover:text-(--accent-hover) hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary) focus-visible:ring-offset-2 focus-visible:ring-offset-(--bg-surface)"
+          >
+            View More / Details
+            <ArrowRight
+              className="size-4 transition-transform duration-200 group-hover/link:translate-x-0.5 motion-reduce:transition-none"
+              aria-hidden="true"
+            />
+          </Link>
+
+          <ProjectCardActions project={project} />
+        </div>
       </div>
     </article>
   );
@@ -67,11 +78,6 @@ export function ProjectsSection() {
 
   const featured = projects.filter((project) => project.featured);
   const additional = projects.filter((project) => !project.featured);
-
-  const openProject = (project: ProjectItem) => {
-    setSelectedProject(project);
-    setOpen(true);
-  };
 
   useEffect(() => {
     const handler = (event: Event) => {
@@ -99,9 +105,12 @@ export function ProjectsSection() {
           title="Featured engineering projects"
         />
 
-        <div data-reveal-group className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div
+          data-reveal-group
+          className="grid grid-cols-1 gap-6 md:grid-cols-3"
+        >
           {featured.map((project) => (
-            <ProjectCard key={project.id} project={project} onOpen={openProject} />
+            <ProjectCard key={project.id} project={project} />
           ))}
         </div>
 
@@ -115,14 +124,12 @@ export function ProjectsSection() {
                 Additional builds
               </h3>
             </div>
-            <div data-reveal-group className="grid gap-6 md:grid-cols-2">
+            <div
+              data-reveal-group
+              className="grid grid-cols-1 gap-6 md:grid-cols-3"
+            >
               {additional.map((project) => (
-                <ProjectCard
-                  key={project.id}
-                  project={project}
-                  onOpen={openProject}
-                  compact
-                />
+                <ProjectCard key={project.id} project={project} compact />
               ))}
             </div>
           </div>

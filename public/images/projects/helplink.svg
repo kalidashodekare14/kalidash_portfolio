@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="hl-title hl-desc">
+  <title id="hl-title">HelpLink project preview</title>
+  <desc id="hl-desc">Illustrated preview of a disaster relief dashboard with urgent requests, donation stats, and a live response map.</desc>
+  <defs>
+    <linearGradient id="hl-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B101B"/>
+      <stop offset="1" stop-color="#111827"/>
+    </linearGradient>
+    <radialGradient id="hl-glow" cx="18%" cy="0%" r="80%">
+      <stop offset="0" stop-color="#34D399" stop-opacity="0.22"/>
+      <stop offset="0.55" stop-color="#60A5FA" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#60A5FA" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="hl-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#334155" stroke-width="1" opacity="0.28"/>
+    </pattern>
+    <linearGradient id="hl-panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#111827"/>
+      <stop offset="1" stop-color="#0D1422"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#hl-bg)"/>
+  <rect width="1280" height="720" fill="url(#hl-grid)"/>
+  <rect width="1280" height="720" fill="url(#hl-glow)"/>
+
+  <rect x="72" y="64" width="1136" height="592" rx="28" fill="url(#hl-panel)" stroke="#334155" stroke-width="2"/>
+
+  <circle cx="112" cy="96" r="6" fill="#F87171"/>
+  <circle cx="134" cy="96" r="6" fill="#FBBF24"/>
+  <circle cx="156" cy="96" r="6" fill="#34D399"/>
+  <rect x="392" y="80" width="496" height="32" rx="16" fill="#0B101B" stroke="#334155"/>
+  <circle cx="416" cy="96" r="5" fill="#34D399"/>
+  <text x="432" y="101" fill="#94A3B8" font-family="'JetBrains Mono', Consolas, monospace" font-size="13">helplink-frontend.vercel.app/dashboard</text>
+  <line x1="72" y1="128" x2="1208" y2="128" stroke="#334155" stroke-width="1.5"/>
+
+  <circle cx="128" cy="176" r="22" fill="#34D399" fill-opacity="0.18" stroke="#34D399" stroke-opacity="0.6"/>
+  <path d="M128 188 C119 182 116 176 116 171 C116 166 120 163 124 163 C127 163 129 165 130 167 C131 165 133 163 136 163 C140 163 144 166 144 171 C144 176 137 183 128 188 Z" fill="#6EE7B7"/>
+  <text x="162" y="182" fill="#F1F5F9" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="700">HelpLink</text>
+  <text x="162" y="201" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12">Disaster relief network</text>
+
+  <rect x="636" y="160" width="92" height="32" rx="16" fill="#34D399" fill-opacity="0.14" stroke="#34D399" stroke-opacity="0.35"/>
+  <text x="682" y="181" text-anchor="middle" fill="#A7F3D0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600">Requests</text>
+  <text x="764" y="181" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="500">Donate</text>
+  <text x="846" y="181" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="500">Volunteers</text>
+  <rect x="1044" y="156" width="132" height="38" rx="19" fill="#60A5FA" fill-opacity="0.16" stroke="#60A5FA" stroke-opacity="0.45"/>
+  <text x="1110" y="180" text-anchor="middle" fill="#BFDBFE" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600">My dashboard</text>
+
+  <rect x="104" y="230" width="342" height="84" rx="16" fill="#0B101B" stroke="#334155"/>
+  <text x="126" y="262" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12">Active requests</text>
+  <text x="126" y="294" fill="#F1F5F9" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="26" font-weight="700">128</text>
+  <circle cx="408" cy="272" r="18" fill="#34D399" fill-opacity="0.16"/>
+  <path d="M402 272 L407 277 L415 267" fill="none" stroke="#6EE7B7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="468" y="230" width="342" height="84" rx="16" fill="#0B101B" stroke="#334155"/>
+  <text x="490" y="262" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12">Verified donors</text>
+  <text x="490" y="294" fill="#F1F5F9" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="26" font-weight="700">4.2k</text>
+  <circle cx="772" cy="272" r="18" fill="#60A5FA" fill-opacity="0.16"/>
+  <path d="M772 263 L780 274 L772 282 L764 274 Z" fill="#93C5FD"/>
+
+  <rect x="832" y="230" width="342" height="84" rx="16" fill="#0B101B" stroke="#334155"/>
+  <text x="854" y="262" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12">Volunteers online</text>
+  <text x="854" y="294" fill="#F1F5F9" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="26" font-weight="700">86</text>
+  <circle cx="1136" cy="272" r="18" fill="#FBBF24" fill-opacity="0.16"/>
+  <circle cx="1136" cy="266" r="5" fill="#FCD34D"/>
+  <path d="M1126 281 C1127 274 1132 272 1136 272 C1140 272 1145 274 1146 281" fill="none" stroke="#FCD34D" stroke-width="2.2" stroke-linecap="round"/>
+
+  <rect x="104" y="334" width="662" height="292" rx="18" fill="#0B101B" stroke="#334155"/>
+  <text x="128" y="368" fill="#E2E8F0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="600">Urgent requests near Dinajpur</text>
+  <rect x="640" y="348" width="102" height="28" rx="14" fill="#111827" stroke="#334155"/>
+  <text x="691" y="366" text-anchor="middle" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12">Live queue</text>
+
+  <rect x="128" y="392" width="614" height="60" rx="12" fill="#111827" stroke="#334155"/>
+  <rect x="144" y="406" width="66" height="24" rx="12" fill="#F87171" fill-opacity="0.16" stroke="#F87171" stroke-opacity="0.4"/>
+  <text x="177" y="422" text-anchor="middle" fill="#FCA5A5" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11" font-weight="600">Critical</text>
+  <text x="226" y="422" fill="#E2E8F0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600">Clean water for 40 families</text>
+  <text x="226" y="439" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5">Volunteer verified 8 min ago</text>
+  <rect x="612" y="414" width="114" height="14" rx="7" fill="#1E293B"/>
+  <rect x="612" y="414" width="86" height="14" rx="7" fill="#F87171"/>
+
+  <rect x="128" y="464" width="614" height="60" rx="12" fill="#111827" stroke="#334155"/>
+  <rect x="144" y="478" width="66" height="24" rx="12" fill="#FBBF24" fill-opacity="0.16" stroke="#FBBF24" stroke-opacity="0.4"/>
+  <text x="177" y="494" text-anchor="middle" fill="#FCD34D" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11" font-weight="600">High</text>
+  <text x="226" y="494" fill="#E2E8F0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600">Winter blankets for shelter</text>
+  <text x="226" y="511" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5">12 donors pledged support</text>
+  <rect x="612" y="486" width="114" height="14" rx="7" fill="#1E293B"/>
+  <rect x="612" y="486" width="62" height="14" rx="7" fill="#FBBF24"/>
+
+  <rect x="128" y="536" width="614" height="60" rx="12" fill="#111827" stroke="#334155"/>
+  <rect x="144" y="550" width="66" height="24" rx="12" fill="#60A5FA" fill-opacity="0.16" stroke="#60A5FA" stroke-opacity="0.4"/>
+  <text x="177" y="566" text-anchor="middle" fill="#93C5FD" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11" font-weight="600">Medium</text>
+  <text x="226" y="566" fill="#E2E8F0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600">Medicine delivery to clinic</text>
+  <text x="226" y="583" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5">Awaiting volunteer pickup</text>
+  <rect x="612" y="558" width="114" height="14" rx="7" fill="#1E293B"/>
+  <rect x="612" y="558" width="38" height="14" rx="7" fill="#60A5FA"/>
+
+  <rect x="790" y="334" width="386" height="292" rx="18" fill="#0B101B" stroke="#334155"/>
+  <text x="814" y="368" fill="#E2E8F0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="600">Live response map</text>
+  <rect x="814" y="388" width="338" height="214" rx="14" fill="#111827" stroke="#334155"/>
+
+  <path d="M840 440 C884 414 920 448 960 428 C998 410 1034 438 1074 426 C1100 418 1124 432 1134 448 L1134 584 L840 584 Z" fill="#60A5FA" fill-opacity="0.08"/>
+  <path d="M840 506 C880 486 910 520 952 508 C998 494 1030 524 1072 512 C1096 506 1120 516 1134 528" fill="none" stroke="#34D399" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="6 6"/>
+  <path d="M900 430 C916 470 908 512 894 572" fill="none" stroke="#334155" stroke-width="1.5"/>
+  <path d="M1006 404 C990 458 1002 520 1024 584" fill="none" stroke="#334155" stroke-width="1.5"/>
+
+  <circle cx="912" cy="468" r="16" fill="#F87171" fill-opacity="0.2"/>
+  <circle cx="912" cy="468" r="7" fill="#F87171"/>
+  <circle cx="912" cy="468" r="22" fill="none" stroke="#F87171" stroke-opacity="0.35"/>
+
+  <circle cx="1014" cy="492" r="16" fill="#FBBF24" fill-opacity="0.2"/>
+  <circle cx="1014" cy="492" r="7" fill="#FBBF24"/>
+
+  <circle cx="1086" cy="448" r="16" fill="#34D399" fill-opacity="0.2"/>
+  <circle cx="1086" cy="448" r="7" fill="#34D399"/>
+
+  <circle cx="866" cy="540" r="14" fill="#60A5FA" fill-opacity="0.2"/>
+  <circle cx="866" cy="540" r="6" fill="#60A5FA"/>
+
+  <rect x="1060" y="534" width="76" height="44" rx="10" fill="#0B101B" stroke="#334155"/>
+  <text x="1098" y="553" text-anchor="middle" fill="#E2E8F0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11" font-weight="600">Dinajpur</text>
+  <text x="1098" y="568" text-anchor="middle" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10">14 active</text>
+</svg>
