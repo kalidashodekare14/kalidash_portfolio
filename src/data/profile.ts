@@ -44,7 +44,7 @@ export const profile = {
   whatsappUrl: "https://wa.me/8801776046270",
   resumePath:
     "https://drive.google.com/file/d/1ZiA1BjKZJ7EBIrv9goKuzDbDwumdIpR5/view?usp=sharing",
-  portraitPath: "/images/image.jpg",
+  portraitPath: "/images/image.png",
   availabilityLabel: "Open to Full Stack, Backend & Frontend Roles",
 } as const;
 
