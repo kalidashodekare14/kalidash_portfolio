@@ -38,7 +38,7 @@ export function BlogSection() {
           ))}
         </div>
 
-        <div data-reveal className="mt-6 flex justify-end sm:mt-7">
+        <div data-reveal suppressHydrationWarning className="mt-6 flex justify-end sm:mt-7">
           <Link
             href="/blog"
             aria-label="View all blog stories"

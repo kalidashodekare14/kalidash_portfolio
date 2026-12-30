@@ -25,6 +25,8 @@ import { primaryActionClass } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 import type { ProjectDetailPoint } from "@/types/portfolio";
 
+export const instant = false;
+
 interface ProjectDetailPageProps {
   params: Promise<{ slug: string }>;
 }
@@ -43,7 +45,7 @@ function DetailSection({
   children,
 }: DetailSectionProps) {
   return (
-    <section data-reveal className="scroll-mt-24">
+    <section data-reveal suppressHydrationWarning className="scroll-mt-24">
       <div className="mb-4 flex items-center gap-3">
         <span
           className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-(--accent-edge) bg-(--accent-tint) text-(--accent-primary) sm:size-10"
@@ -150,7 +152,7 @@ export default async function ProjectDetailPage({
   return (
     <section className="border-b border-(--border-hairline) bg-(--bg-canvas) py-10 sm:py-14 lg:py-16">
       <article className="page-container">
-        <div data-reveal className="-ml-2 mb-6 sm:mb-8">
+        <div data-reveal suppressHydrationWarning className="-ml-2 mb-6 sm:mb-8">
           <Link
             href="/#projects"
             className="group inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-(--text-secondary) transition-colors hover:bg-(--bg-subtle) hover:text-(--text-primary) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary)"
@@ -165,6 +167,7 @@ export default async function ProjectDetailPage({
 
         <header
           data-reveal
+          suppressHydrationWarning
           className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10"
         >
           <div className="lg:col-span-7">
@@ -200,6 +203,7 @@ export default async function ProjectDetailPage({
         <div className="mt-8 grid gap-8 border-t border-(--border-hairline) pt-8 sm:mt-10 sm:pt-10 lg:grid-cols-12 xl:gap-12">
           <aside
             data-reveal="right"
+            suppressHydrationWarning
             className="lg:col-span-4 lg:col-start-9 lg:row-start-1"
             aria-label="Project links and technologies"
           >
@@ -209,6 +213,7 @@ export default async function ProjectDetailPage({
                 <div className="mt-4 flex flex-col gap-2.5">
                   {project.liveUrl ? (
                     <Button
+                      nativeButton={false}
                       className={cn(primaryActionClass, "w-full")}
                       render={
                         <a

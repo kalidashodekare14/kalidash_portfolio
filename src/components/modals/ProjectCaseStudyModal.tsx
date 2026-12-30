@@ -282,6 +282,7 @@ export function ProjectCaseStudyModal({
             <div className="flex flex-wrap items-center gap-2.5">
               {project.liveUrl ? (
                 <Button
+                  nativeButton={false}
                   className={primaryActionClass}
                   render={
                     <a

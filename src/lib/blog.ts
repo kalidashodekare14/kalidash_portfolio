@@ -10,6 +10,17 @@ const BLOG_CONTENT_DIR = path.join(process.cwd(), "content", "blog");
 const POST_EXTENSION = ".mdx";
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
+const readingTimeSchema = z.preprocess((value) => {
+  if (typeof value === "number") return value;
+
+  if (typeof value === "string") {
+    const match = value.trim().match(/\d+(?:\.\d+)?/);
+    if (match) return Number(match[0]);
+  }
+
+  return value;
+}, z.number().positive("readingTime must be greater than zero").transform((minutes) => Math.max(1, Math.round(minutes))));
+
 const blogFrontmatterSchema = z.object({
   title: z.string().trim().min(1, "title is required"),
   excerpt: z.string().trim().min(1, "excerpt is required"),
@@ -20,14 +31,24 @@ const blogFrontmatterSchema = z.object({
       (value) => !Number.isNaN(Date.parse(`${value}T00:00:00Z`)),
       "publishedAt must be a valid date",
     ),
-  readingTime: z
-    .number()
-    .int("readingTime must be a whole number of minutes")
-    .positive("readingTime must be greater than zero"),
+  readingTime: readingTimeSchema.optional(),
   tags: z.array(z.string().trim().min(1)).min(1, "at least one tag is required"),
   featured: z.boolean().default(false),
   slug: z.string().regex(SLUG_PATTERN, "slug must be lowercase kebab-case").optional(),
 });
+
+function estimateReadingTime(markdown: string): number {
+  const words = markdown
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/`[^`]*`/g, " ")
+    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/[#>*_~-]/g, " ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+
+  return Math.max(1, Math.ceil(words / 200));
+}
 
 function getPostFilePath(slug: string): string {
   return path.join(BLOG_CONTENT_DIR, `${slug}${POST_EXTENSION}`);
@@ -101,17 +122,17 @@ function parsePostFile(slug: string): BlogPost {
     );
   }
 
+  const markdown = content.trim();
+
   const meta: BlogPostMeta = {
     slug,
     title: frontmatter.title,
     excerpt: frontmatter.excerpt,
     publishedAt: frontmatter.publishedAt,
-    readingTime: frontmatter.readingTime,
+    readingTime: frontmatter.readingTime ?? estimateReadingTime(markdown),
     tags: frontmatter.tags,
     featured: frontmatter.featured,
   };
-
-  const markdown = content.trim();
 
   return {
     ...meta,
@@ -150,12 +171,23 @@ export function getBlogSlugs(): string[] {
 }
 
 export function getAllBlogPosts(): BlogPost[] {
-  return getBlogSlugs()
-    .map(parsePostFile)
-    .sort((a, b) => {
-      const dateOrder = b.publishedAt.localeCompare(a.publishedAt);
-      return dateOrder !== 0 ? dateOrder : a.title.localeCompare(b.title);
-    });
+  const posts: BlogPost[] = [];
+
+  for (const slug of getBlogSlugs()) {
+    try {
+      posts.push(parsePostFile(slug));
+    } catch (error) {
+      console.warn(
+        `[blog] Skipping content/blog/${slug}${POST_EXTENSION}:`,
+        error instanceof Error ? error.message : error,
+      );
+    }
+  }
+
+  return posts.sort((a, b) => {
+    const dateOrder = b.publishedAt.localeCompare(a.publishedAt);
+    return dateOrder !== 0 ? dateOrder : a.title.localeCompare(b.title);
+  });
 }
 
 export function getBlogPostMetas(): BlogPostMeta[] {
@@ -167,7 +199,15 @@ export function getBlogPost(slug: string): BlogPost | null {
     return null;
   }
 
-  return parsePostFile(slug);
+  try {
+    return parsePostFile(slug);
+  } catch (error) {
+    console.warn(
+      `[blog] Could not load content/blog/${slug}${POST_EXTENSION}:`,
+      error instanceof Error ? error.message : error,
+    );
+    return null;
+  }
 }
 
 export async function getMdxPostComponent(slug: string): Promise<ComponentType> {

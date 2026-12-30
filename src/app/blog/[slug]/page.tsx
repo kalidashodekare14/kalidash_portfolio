@@ -9,6 +9,8 @@ import { formatBlogDate, formatReadingTime } from "@/lib/blog-format";
 import { outlineActionClass } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 
+export const instant = false;
+
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
 }
@@ -57,7 +59,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   return (
     <section className="border-b border-(--border-hairline) bg-(--bg-canvas) py-10 sm:py-14 lg:py-16">
       <article className="page-container">
-        <div data-reveal className="-ml-2 mb-6 sm:mb-8">
+        <div data-reveal suppressHydrationWarning className="-ml-2 mb-6 sm:mb-8">
           <Link
             href="/blog"
             className="group inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-(--text-secondary) transition-colors hover:bg-(--bg-subtle) hover:text-(--text-primary) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary)"
@@ -70,7 +72,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </Link>
         </div>
 
-        <header data-reveal className="max-w-3xl">
+        <header data-reveal suppressHydrationWarning className="max-w-3xl">
           <p className="eyebrow">Engineering notes</p>
           <h1 className="mt-3 font-display text-[2rem] font-bold leading-[1.12] tracking-[-0.025em] text-balance text-(--text-primary) sm:text-[2.5rem] lg:text-[2.75rem]">
             {post.title}
@@ -109,7 +111,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <div className="min-w-0">
             <TableOfContents headings={post.headings} variant="mobile" />
 
-            <div data-reveal className="blog-prose">
+            <div data-reveal suppressHydrationWarning className="blog-prose">
               <Post />
             </div>
 

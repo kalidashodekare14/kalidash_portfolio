@@ -18,6 +18,7 @@ export function BlogCard({ post, className }: BlogCardProps) {
   return (
     <article
       data-reveal-item
+      suppressHydrationWarning
       className={cn("editorial-card group flex h-full flex-col p-6 sm:p-7", className)}
     >
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">

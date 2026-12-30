@@ -14,7 +14,7 @@ export default function BlogPage() {
   return (
     <section className="border-b border-(--border-hairline) bg-(--bg-canvas) py-10 sm:py-14 lg:py-16">
       <div className="page-container">
-        <div data-reveal className="max-w-3xl">
+        <div data-reveal suppressHydrationWarning className="max-w-3xl">
           <p className="eyebrow">Engineering notes</p>
           <h1 className="mt-3 font-display text-[2rem] font-bold leading-[1.1] tracking-[-0.025em] text-balance text-(--text-primary) sm:text-[2.5rem]">
             Blog and engineering notes

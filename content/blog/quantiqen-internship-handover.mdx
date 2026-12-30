@@ -1,148 +1,35 @@
 ---
-title: "From Intern Builds to Handover: Lessons From QUANTIQEN"
-excerpt: "What I learned during my full-stack internship at AnantNetra Technologies: turning raw organization data into visible risk, designing SDKs, and handing over production repositories cleanly."
-publishedAt: "2026-12-12"
-readingTime: 9
-tags:
-  - Next.js
-  - NestJS
-  - PostgreSQL
-  - Multi-Tenancy
-  - SDKs
+slug: "quantiqen-internship-handover"
+title: "From Master Doc to AWS EC2: Building QUANTIQEN End-to-End During My Internship"
+excerpt: "How I took ownership of engineering, architecture, SDK middleware, and cloud deployment for the QUANTIQEN Security Decision Intelligence platform at AnantNetra Technologies."
+publishedAt: "2026-11-28"
+readingTime: "6 min read"
+tags: ["Next.js", "NestJS", "PostgreSQL", "AWS EC2", "Cybersecurity"]
 featured: true
+order: 2
 ---
 
-From June 2026 to November 2026 I worked as a Full Stack Developer Intern at AnantNetra Technologies Private Limited on QUANTIQEN, a cybersecurity telemetry platform. When I finished the internship in November 2026, I left with more than a list of merged pull requests. I left with a much clearer picture of what production engineering feels like when a product is already live, multi-tenant, and used by real organizations.
+## Context
 
-This post covers the work I did on the platform, the parts of the system that changed how I think about backend design, and the handover process I ran before my last day.
+From June 2026 to November 22, 2026, I worked as a Full Stack Developer Intern at AnantNetra Technologies Private Limited. There, I got the opportunity to build a real, end-to-end production application: the **QUANTIQEN Security Decision Intelligence (SDI)** platform.
 
-## Joining a live product
+Many organizations run their own software platforms but do not have dedicated security teams monitoring everything around the clock. QUANTIQEN was designed to solve that gap by receiving raw event data from client platforms, processing it into clear risk signals, alerting teams when attacks or anomalies happen, and giving them a user-friendly dashboard to take action.
 
-Most portfolio projects start from an empty folder. A real product starts with history: existing conventions, half-documented services, shared components, and customers who depend on the current behavior.
+## From Master Doc to Architecture
 
-QUANTIQEN is a multi-tenant cybersecurity telemetry platform. The frontend is built with Next.js, TypeScript, Tailwind CSS, shadcn/ui, and TanStack Query. The backend uses NestJS and Express with TypeScript, PostgreSQL with Prisma, Redis with BullMQ for background work, and Docker on AWS EC2 behind NGINX. I worked across that stack, from interface improvements to API behavior and tenant-aware data access.
+I started by carefully studying the project master documents and breaking the system down into clear engineering steps. While AI agents helped speed up code generation, the core engineering decisions, planning, system design, and architecture were mine.
 
-My first lesson was simple: read before writing. Before changing a query or a component, I traced where the data came from, who could access it, and which other screens depended on the same response. That habit slowed down the first week and saved me from several avoidable regressions later.
+The key piece was connectivity: client platforms connect to QUANTIQEN using a secret key, and a lightweight **QUANTIQEN SDK** acts as middleware to securely forward raw data from their systems into our platform for risk analysis and monitoring.
 
-## Treating raw organization data as untrusted
+## Tech Stack and Deployment
 
-Cybersecurity data is rarely clean. Different organizations send telemetry from different tools, with different field names, formats, and levels of completeness. Some records arrive with missing context. Some contain duplicate events. Some are noisy enough that a naive import would hide the signal behind thousands of low-value rows.
+I built and deployed the system across the full stack:
 
-I started thinking about ingestion as a pipeline instead of a single insert. The useful pattern looked like this:
+- **Frontend:** Next.js, Tailwind CSS, shadcn/ui
+- **Backend & SDKs:** Node.js, Express.js, NestJS, and custom SDK middleware packages
+- **Database & Queues:** PostgreSQL, Prisma, Redis, BullMQ
+- **Infrastructure:** Docker, AWS EC2 deployment, NGINX reverse proxy, and Hostinger domain management
 
-1. Accept the raw payload and record where it came from.
-2. Validate the required fields and normalize the ones the product depends on.
-3. Deduplicate with a stable key so retries do not create duplicate findings.
-4. Process heavier normalization work asynchronously through Redis and BullMQ.
-5. Make the processing state visible so failures can be inspected instead of silently dropped.
+## Key Takeaway
 
-The tenant boundary was the most important part. A client can send almost anything in a request body, including an organization identifier that does not belong to them. I learned to derive the active tenant from the authenticated context and never trust a tenant ID supplied by the browser.
-
-PostgreSQL Row-Level Security acted as a second layer of protection. The API sets the organization context for the transaction, and the database policy limits rows to that organization.
-
-A simplified example of the pattern looks like this:
-
-```sql
-ALTER TABLE telemetry_events ENABLE ROW LEVEL SECURITY;
-
-CREATE POLICY tenant_isolation ON telemetry_events
-  USING (organization_id = current_setting('app.organization_id', true)::uuid);
-```
-
-That snippet is illustrative, not the production schema. The lesson is what matters: application checks are necessary, but database policies make cross-tenant reads much harder to introduce by accident. When a query is missing a filter, the database still refuses to return another organization's rows. I tested tenant boundaries with data from two organizations whenever I touched a sensitive endpoint.
-
-## Making risk visible in the product
-
-Raw telemetry does not help a security team if nobody can see what deserves attention. A large part of my work was turning backend data into interfaces that make risk easier to understand.
-
-Risk visibility is a product problem as much as a data problem. A list of findings is not enough. Reviewers need context: what changed, which organization or asset is affected, how severe the issue appears to be, and what evidence supports that conclusion. Screens need clear loading, empty, error, and permission states because a blank panel can look like good news when it is really a failed request.
-
-On the frontend I worked with Next.js, TypeScript, Tailwind CSS, shadcn/ui, and TanStack Query. TanStack Query gave the UI a consistent way to cache server state, refetch after mutations, and avoid showing stale data after an action. On the API side I focused on returning predictable shapes and keeping heavy aggregation out of the browser.
-
-I also cared about perceived performance. Code splitting, lazy loading, and server rendering decisions were not decorations. They changed how quickly a security reviewer could get to the information they needed. Small interface improvements, like keeping filter state stable during refetches and making severity labels unmistakable, often mattered more than adding another chart.
-
-## Designing SDKs developers can trust
-
-One of the most valuable parts of the internship was working on the client libraries: `@quantiqen/sdk` for TypeScript and `quantiqen-sdk-python` for Python. Writing an SDK forced me to look at the API from a consumer's point of view.
-
-An API can work perfectly in Postman and still be unpleasant to use in code. An SDK should remove repeated setup, make authentication predictable, and give developers typed inputs and consistent errors.
-
-The patterns that worked were not complicated:
-
-- Configure authentication once when creating the client.
-- Keep resource methods small and named after the action they perform.
-- Return typed responses that match the API contract.
-- Use one error shape for validation failures, authentication failures, and rate limits.
-- Support timeouts and retries where retrying is safe.
-- Write README examples that a new developer can copy and run.
-
-The snippets below show the shape we aimed for. Configure the client once, then call resources with typed inputs.
-
-```ts
-import { QuantiqenClient } from "@quantiqen/sdk";
-
-const client = new QuantiqenClient({
-  apiKey: process.env.QUANTIQEN_API_KEY,
-});
-
-const findings = await client.findings.list({
-  severity: "high",
-  limit: 20,
-});
-```
-
-```python
-import os
-from quantiqen_sdk import QuantiqenClient
-
-client = QuantiqenClient(api_key=os.environ["QUANTIQEN_API_KEY"])
-findings = client.findings.list(severity="high", limit=20)
-```
-
-Keeping both SDKs aligned taught me to think in contracts. If the TypeScript client returns a field one way and the Python client returns it another way, the API documentation is not the only thing that drifts. Users lose trust in the whole platform. Even small naming decisions become important when they are repeated across languages.
-
-## Auth, queues, and deployment details that mattered
-
-Several smaller areas of the platform shaped how I approach backend work today.
-
-**Authentication.** The platform used EdDSA-signed JWTs to verify identity and carry trusted claims. I learned to treat token verification as a library concern, not a place for custom cryptography. The application validates the token, maps it to the right tenant and permissions, and keeps authorization checks close to the data they protect.
-
-**Background jobs.** Redis and BullMQ handled work that should not block a request. The useful discipline was making jobs idempotent and observable. A retry should be safe, and a failed job should leave enough information for someone to understand what went wrong.
-
-**Deployment.** Services ran in Docker containers on AWS EC2 behind an NGINX reverse proxy, with domain routing managed outside the app. Working close to deployment reminded me that environment variables, health checks, proxy headers, and startup order are part of the product. A feature is not finished when it works only on a laptop.
-
-**SEO and frontend delivery.** I also worked on technical SEO and loading behavior for production Next.js pages. The work reinforced that server rendering and client caching are tools to choose deliberately. A dashboard and a public marketing page have different priorities, and the right rendering strategy depends on who is waiting for the response.
-
-## Handover is part of the engineering work
-
-The most important project of my final weeks was not a new feature. It was making sure the repositories I worked on could be understood and operated by someone else after I left.
-
-Handover is easy to postpone because it does not feel like shipping. But an internship ends on a fixed date, and code that only makes sense inside one person's head is a liability. I treated the final stretch as a product delivery to the next developer.
-
-The checklist I worked through looked like this:
-
-- Rewrite the README so a new developer can go from clone to running app without guessing.
-- Keep an `.env.example` file current and document every required variable without committing real secrets.
-- Explain the architecture in plain language: main services, data flow, tenant model, and queue responsibilities.
-- Document database setup, migrations, seed steps, and any local Docker services.
-- List known limitations and next steps instead of pretending the system is finished.
-- Clean up unused packages, commented-out code, and stale branches.
-- Confirm the default branch builds and the documented commands match the actual scripts.
-- Record a short walkthrough for SDK publishing, environment access, and deployment steps.
-- Transfer repository and account ownership where the organization needed it, and confirm access before my last day.
-
-The written summary mattered as much as the code. I wrote it for a reader who had never seen the project and did not have me available to answer questions. That constraint exposed gaps quickly. If a setup step only worked because of something in my local environment, the handover document was wrong until I fixed it.
-
-I also learned to separate facts from assumptions in the handover notes. For example, instead of writing that a service "should scale fine," I documented its current deployment shape, the queue concurrency setting, and the places that would need attention first. Clear notes are more useful than optimistic ones.
-
-## What I took from QUANTIQEN
-
-The internship gave me a realistic view of full-stack ownership. I learned how to work inside an existing codebase, how tenant isolation has to be designed at more than one layer, how to turn messy organization data into something a security team can act on, and how much care SDKs and documentation deserve.
-
-Three habits stayed with me:
-
-1. **Ask who will operate this after me.** That question improves naming, documentation, and failure handling.
-2. **Make the secure path the easy path.** Tenant context, validation, and permissions should be part of the default flow, not an afterthought.
-3. **Treat handover as a deliverable.** Clean setup steps, honest limitations, and a clear architecture note are part of the engineering work.
-
-I am grateful to the team at AnantNetra Technologies for trusting me with production work on QUANTIQEN. Finishing the internship in November 2026 with clean repositories and usable documentation felt like the right way to close the chapter.
+Taking a project from a master document all the way to a live AWS EC2 deployment taught me that writing code is only one part of shipping software. Breaking work into steps, designing clear data flows, and owning deployment and monitoring are what turn an idea into a real product.

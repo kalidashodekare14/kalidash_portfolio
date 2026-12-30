@@ -30,6 +30,7 @@ function EducationCard({
   return (
     <article
       data-reveal-item
+      suppressHydrationWarning
       className={cn(
         "editorial-card relative flex h-full flex-col overflow-hidden p-5",
         isActive && "border-(--accent-edge)",
@@ -113,6 +114,7 @@ export function EducationSection() {
         <div className="mt-10 sm:mt-12">
           <h3
             data-reveal
+            suppressHydrationWarning
             className="mb-5 font-display text-xl font-bold tracking-[-0.015em] text-(--text-primary) sm:text-[1.375rem]"
           >
             Courses
