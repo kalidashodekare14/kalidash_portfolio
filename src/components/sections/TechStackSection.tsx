@@ -23,6 +23,7 @@ export function TechStackSection() {
               <article
                 key={category.id}
                 data-reveal-item
+                suppressHydrationWarning
                 className="editorial-card flex h-full flex-col p-5 sm:p-6"
               >
                 <div className="flex items-center gap-3">

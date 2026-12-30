@@ -2,6 +2,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { ScrollProgressBar } from "@/components/motion/ScrollProgressBar";
 import { SmoothScrollProvider } from "@/components/motion/SmoothScrollProvider";
+import { BlogSection } from "@/components/blog/BlogSection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { EducationSection } from "@/components/sections/EducationSection";
@@ -16,13 +17,14 @@ export default function Home() {
       <ScrollProgressBar />
       <div id="top" className="min-h-full bg-(--bg-canvas)">
         <Navbar />
-        <main>
+        <main className="overflow-x-clip">
           <HeroSection />
           <AboutSection />
           <ExperienceSection />
           <ProjectsSection />
           <TechStackSection />
           <EducationSection />
+          <BlogSection />
           <ContactSection />
         </main>
         <Footer />

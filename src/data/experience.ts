@@ -8,7 +8,6 @@ import {
   SiNginx,
   SiPostgresql,
   SiPrisma,
-  SiPython,
   SiRedis,
   SiTypescript,
 } from "react-icons/si";

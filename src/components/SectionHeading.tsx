@@ -16,7 +16,11 @@ export function SectionHeading({
   className,
 }: SectionHeadingProps) {
   return (
-    <div data-reveal className={cn("mb-8 max-w-2xl sm:mb-10", className)}>
+    <div
+      data-reveal
+      suppressHydrationWarning
+      className={cn("mb-8 max-w-2xl sm:mb-10", className)}
+    >
       <p className="eyebrow">
         {index} / {eyebrow}
       </p>

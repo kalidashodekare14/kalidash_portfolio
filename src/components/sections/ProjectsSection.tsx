@@ -22,6 +22,7 @@ function ProjectCard({ project, compact = false }: ProjectCardProps) {
   return (
     <article
       data-reveal-item
+      suppressHydrationWarning
       className="editorial-card group flex flex-col h-full overflow-hidden"
     >
       <ProjectMedia
@@ -119,6 +120,7 @@ export function ProjectsSection() {
             <div className="mb-5 max-w-3xl">
               <h3
                 data-reveal
+                suppressHydrationWarning
                 className="font-display text-2xl font-bold tracking-tight text-(--text-primary) sm:text-3xl"
               >
                 Additional builds

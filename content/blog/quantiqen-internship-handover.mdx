@@ -1,0 +1,35 @@
+---
+slug: "quantiqen-internship-handover"
+title: "From Master Doc to AWS EC2: Building QUANTIQEN End-to-End During My Internship"
+excerpt: "How I took ownership of engineering, architecture, SDK middleware, and cloud deployment for the QUANTIQEN Security Decision Intelligence platform at AnantNetra Technologies."
+publishedAt: "2026-11-28"
+readingTime: "6 min read"
+tags: ["Next.js", "NestJS", "PostgreSQL", "AWS EC2", "Cybersecurity"]
+featured: true
+order: 2
+---
+
+## Context
+
+From June 2026 to November 22, 2026, I worked as a Full Stack Developer Intern at AnantNetra Technologies Private Limited. There, I got the opportunity to build a real, end-to-end production application: the **QUANTIQEN Security Decision Intelligence (SDI)** platform.
+
+Many organizations run their own software platforms but do not have dedicated security teams monitoring everything around the clock. QUANTIQEN was designed to solve that gap by receiving raw event data from client platforms, processing it into clear risk signals, alerting teams when attacks or anomalies happen, and giving them a user-friendly dashboard to take action.
+
+## From Master Doc to Architecture
+
+I started by carefully studying the project master documents and breaking the system down into clear engineering steps. While AI agents helped speed up code generation, the core engineering decisions, planning, system design, and architecture were mine.
+
+The key piece was connectivity: client platforms connect to QUANTIQEN using a secret key, and a lightweight **QUANTIQEN SDK** acts as middleware to securely forward raw data from their systems into our platform for risk analysis and monitoring.
+
+## Tech Stack and Deployment
+
+I built and deployed the system across the full stack:
+
+- **Frontend:** Next.js, Tailwind CSS, shadcn/ui
+- **Backend & SDKs:** Node.js, Express.js, NestJS, and custom SDK middleware packages
+- **Database & Queues:** PostgreSQL, Prisma, Redis, BullMQ
+- **Infrastructure:** Docker, AWS EC2 deployment, NGINX reverse proxy, and Hostinger domain management
+
+## Key Takeaway
+
+Taking a project from a master document all the way to a live AWS EC2 deployment taught me that writing code is only one part of shipping software. Breaking work into steps, designing clear data flows, and owning deployment and monitoring are what turn an idea into a real product.

@@ -48,6 +48,7 @@ export function ProjectRepoLinks({
       {links.map((link) => (
         <Button
           key={link.href}
+          nativeButton={false}
           variant="outline"
           size="sm"
           className={cn(

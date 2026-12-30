@@ -1,13 +1,11 @@
 import {
   SiDocker,
-  SiExpress,
   SiMongodb,
   SiNestjs,
   SiNextdotjs,
   SiNodedotjs,
   SiPostgresql,
   SiPrisma,
-  SiReact,
   SiRedis,
   SiShadcnui,
   SiTailwindcss,
@@ -22,9 +20,16 @@ export const projects: ProjectItem[] = [
     category: "AI-Powered Document Change Intelligence",
     featured: true,
     image: {
-      src: "/images/projects/changeradar.svg",
+      src: "/projects/changeradar/img1.png",
       alt: "ChangeRadar document diff review dashboard preview",
     },
+    gallery: [
+      "/projects/changeradar/img1.png",
+      "/projects/changeradar/img2.png",
+      "/projects/changeradar/img3.png",
+      "/projects/changeradar/img4.png",
+      "/projects/changeradar/img5.png",
+    ],
     challenges: [
       {
         title: "Deterministic diffs on noisy documents",
@@ -115,9 +120,10 @@ export const projects: ProjectItem[] = [
     category: "MERN Stack Disaster Relief Application",
     featured: true,
     image: {
-      src: "/images/projects/helplink.svg",
+      src: "/projects/helplink/img1.png",
       alt: "HelpLink disaster relief request and donation dashboard preview",
     },
+    gallery: ["/projects/helplink/img1.png", "/projects/helplink/img2.png"],
     challenges: [
       {
         title: "Separating four role-based experiences",
@@ -205,9 +211,10 @@ export const projects: ProjectItem[] = [
     category: "Doctor Appointment System",
     featured: true,
     image: {
-      src: "/images/projects/healthcare.svg",
+      src: "/projects/healthcare/img1.png",
       alt: "HealthCare doctor appointment and admin analytics dashboard preview",
     },
+    gallery: ["/projects/healthcare/img1.png"],
     challenges: [
       {
         title: "Booking without double-booking",
@@ -262,8 +269,9 @@ export const projects: ProjectItem[] = [
       { name: "MongoDB", icon: SiMongodb },
       { name: "Tailwin CSS", icon: SiTailwindcss },
     ],
+    liveUrl: "https://health-care14.vercel.app/",
     repositories: {
-      backend: "https://github.com/kalidashodekare14/EventHive",
+      frontend: "https://github.com/kalidashodekare14/HealthCare",
     },
     caseStudy: {
       problem:

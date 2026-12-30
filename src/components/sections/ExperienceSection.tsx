@@ -21,6 +21,7 @@ export function ExperienceSection() {
             <article
               key={item.id}
               data-reveal="up"
+              suppressHydrationWarning
               className="editorial-card relative overflow-hidden p-5 sm:p-6 lg:p-8"
             >
               <div

@@ -39,6 +39,7 @@ export function HeroSection() {
 
             <div className="mt-7 flex flex-wrap items-center gap-2.5">
               <Button
+                nativeButton={false}
                 className={primaryActionClass}
                 render={
                   <a
@@ -53,6 +54,7 @@ export function HeroSection() {
               </Button>
 
               <Button
+                nativeButton={false}
                 variant="outline"
                 className={outlineActionClass}
                 render={
