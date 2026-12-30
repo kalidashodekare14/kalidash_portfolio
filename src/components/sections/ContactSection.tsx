@@ -21,18 +21,18 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="scroll-mt-24 border-b border-(--border-hairline) bg-(--bg-subtle)/40 py-14 sm:py-16 lg:py-20"
+      className="scroll-mt-24 border-b border-(--border-hairline) bg-(--bg-canvas) py-14 sm:py-16 lg:py-20"
     >
       <div className="page-container">
         <SectionHeading
-          index="06"
+          index="07"
           eyebrow="Contact"
           title="Contact"
         />
 
         <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
           <div data-reveal-group="left" className="space-y-3 lg:col-span-5">
-            <div data-reveal-item className="editorial-card p-5">
+            <div data-reveal-item suppressHydrationWarning className="editorial-card p-5">
               <div className="flex items-start gap-3.5">
                 <div
                   className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-(--accent-edge) bg-(--accent-tint) text-(--accent-primary)"
@@ -62,6 +62,7 @@ export function ContactSection() {
 
             <a
               data-reveal-item
+              suppressHydrationWarning
               href={profile.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -82,6 +83,7 @@ export function ContactSection() {
 
             <a
               data-reveal-item
+              suppressHydrationWarning
               href={profile.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -102,6 +104,7 @@ export function ContactSection() {
 
             <a
               data-reveal-item
+              suppressHydrationWarning
               href={profile.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -120,7 +123,7 @@ export function ContactSection() {
               <ArrowUpRight className="size-4 shrink-0 text-(--text-secondary)" aria-hidden="true" />
             </a>
 
-            <div data-reveal-item className={profileCardClass}>
+            <div data-reveal-item suppressHydrationWarning className={profileCardClass}>
               <div className={profileIconClass} aria-hidden="true">
                 <MapPin className="size-[18px]" />
               </div>
@@ -133,7 +136,7 @@ export function ContactSection() {
             </div>
           </div>
 
-          <div data-reveal="right" className="lg:col-span-7">
+          <div data-reveal="right" suppressHydrationWarning className="lg:col-span-7">
             <div className="editorial-card p-5 sm:p-6 lg:p-7">
               <h3 className="font-display text-lg font-bold tracking-[-0.015em] text-(--text-primary) sm:text-xl">
                 Send an inquiry

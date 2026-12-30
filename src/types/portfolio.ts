@@ -56,6 +56,10 @@ export interface ProjectItem {
   featured: boolean;
   summary: string;
   impact: string;
+  image?: ProjectMediaAsset;
+  gallery?: string[];
+  challenges?: ProjectDetailPoint[];
+  futurePlans?: ProjectDetailPoint[];
   stack: TechItem[];
   caseStudy: ProjectCaseStudy;
   liveUrl?: string;
@@ -83,4 +87,14 @@ export interface EducationItem {
   status: "active" | "completed";
   statusLabel?: string;
   topics?: string[];
+}
+
+export interface ProjectDetailPoint {
+  title: string;
+  description: string;
+}
+
+export interface ProjectMediaAsset {
+  src: string;
+  alt: string;
 }

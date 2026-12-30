@@ -1,0 +1,41 @@
+---
+slug: "changeradar-architecture"
+title: "From Real-World Problem to Queue-Backed AI Pipeline: Building ChangeRadar End-to-End"
+excerpt: "How I spotted an everyday document review bottleneck and built an AI-powered document change intelligence platform with Next.js, NestJS, PostgreSQL, Prisma, Redis, BullMQ, and AWS S3."
+publishedAt: "2026-12-18"
+readingTime: "6 min read"
+tags: ["Next.js", "NestJS", "PostgreSQL", "BullMQ", "AWS S3", "AI Pipelines"]
+featured: true
+order: 1
+---
+
+## Finding the Real Problem
+
+I started ChangeRadar by looking for a practical problem that affects companies, businesses, and everyday users alike. When long documents are updated, manually spotting every change takes a huge amount of time, and critical details are easy to miss.
+
+ChangeRadar solves this by letting anyone upload an original document and its updated version, compare any document type, and clearly see what changed and where within a few minutes.
+
+## Turning Raw Diffs Into Clear AI Explanations
+
+Showing highlighted text differences alone is not always enough when a document is long or complex. That is why ChangeRadar uses AI right after comparing the documents to explain the updates in plain language.
+
+Instead of forcing users to decode every edited line on their own, the AI layer breaks down what actually changed, why a particular update matters, and which changes deserve immediate attention. This helps teams focus on high-impact edits first rather than wasting time on minor wording tweaks.
+
+## Planning, System Design, and Engineering
+
+Before writing application code, I drafted a master document to plan the full scope, system architecture, database schema, and folder structure. While AI agents helped speed up code generation so I could move faster, the core engineering decisions, data modeling, and system design were mine from start to finish.
+
+To keep the platform flexible and future-proof, I designed the AI integration layer to support multiple AI providers rather than locking the system into a single vendor.
+
+## Architecture and Tech Stack
+
+I chose each tool around a specific operational bottleneck:
+
+- **Document Storage:** AWS S3 handles original and updated document uploads reliably outside the main server.
+- **Queue Management:** Redis and BullMQ process comparison and AI analysis jobs asynchronously so multiple users can run diffs smoothly without blocking the backend or timing out requests.
+- **Frontend:** TypeScript, Next.js, Tailwind CSS, shadcn/ui, and RTK Query for a clean, responsive review interface.
+- **Backend & Infrastructure:** TypeScript, NestJS, PostgreSQL, Prisma ORM, and Docker for a structured, maintainable backend setup.
+
+## Key Takeaway
+
+Building ChangeRadar solo from idea to deployment reinforced that strong planning and clean system design matter more than rushing straight into code. Pairing solid storage and queue fundamentals with a flexible AI explanation layer turns a simple comparison idea into a product that helps users make faster, clearer decisions.

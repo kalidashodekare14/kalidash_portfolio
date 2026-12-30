@@ -22,6 +22,7 @@
 | **Icons** | **`lucide-react` + `react-icons`** | `lucide-react` for clean UI/editorial icons; `react-icons/si` (Simple Icons) for authentic brand logos in Tech Stack (Next.js, NestJS, PostgreSQL, Prisma, TypeScript, Docker, Redis) |
 | **Typography** | **`next/font/google`** | `Plus Jakarta Sans` (Headings), `Inter` (Body), `JetBrains Mono` (Metadata, Badges, Dates) |
 | **Validation & Mail** | **Zod + Resend / Nodemailer** | Type-safe contact form validation & server action / API route email delivery |
+| **Blog Content** | **MDX (`@next/mdx`) + `gray-matter` + Zod** | Local `content/blog/*.mdx` stories with validated frontmatter, `remark-gfm`, `rehype-slug`, reading time, TOC, and copyable code blocks |
 
 ---
 
@@ -77,17 +78,33 @@
 ## 4. Directory & File Structure (`src/`)
 
 ```text
+content/
+└── blog/
+    ├── changeradar-architecture.mdx      # ChangeRadar diffing + queue-backed AI pipeline story
+    └── quantiqen-internship-handover.mdx # QUANTIQEN telemetry platform + SDK handover story
+
 src/
 ├── app/
 │   ├── api/
 │   │   └── contact/
 │   │       └── route.ts              # Server endpoint for recruiter inquiry emails (Resend/SMTP)
-│   ├── globals.css                   # Tailwind imports + Light/Dark CSS variables + ambient glow utility
+│   ├── blog/
+│   │   ├── layout.tsx                # Shared BlogShell (smooth scroll + navbar/footer)
+│   │   ├── page.tsx                  # /blog archive with client-side tag filtering
+│   │   └── [slug]/page.tsx           # /blog/[slug] editorial reader (SSG, TOC, copyable code)
+│   ├── globals.css                   # Tailwind imports + Light/Dark CSS variables + blog prose styles
 │   ├── layout.tsx                    # Fonts (Plus Jakarta Sans, Inter, JetBrains Mono), ThemeProvider, Toaster
-│   └── page.tsx                      # Main single-page portfolio assembling all 9 sections
+│   └── page.tsx                      # Main single-page portfolio assembling all sections (Blog before Contact)
 ├── components/
+│   ├── blog/
+│   │   ├── BlogArchive.tsx           # Tag filter + story grid for /blog
+│   │   ├── BlogCard.tsx              # Shared story card (reading time, date, title, excerpt, tags, CTA)
+│   │   ├── BlogSection.tsx           # Homepage 06 / Blog and engineering notes section
+│   │   ├── BlogShell.tsx             # Pathname-keyed smooth-scroll shell for blog routes
+│   │   ├── MdxCodeBlock.tsx          # Copy-to-clipboard code block
+│   │   └── TableOfContents.tsx       # Desktop sticky + mobile collapsible TOC with active heading tracking
 │   ├── layout/
-│   │   ├── Navbar.tsx                # Sticky glass navbar, smooth anchor links, ThemeToggle, Resume PDF, Mobile Sheet
+│   │   ├── Navbar.tsx                # Sticky glass navbar, route-aware links, ThemeToggle, Resume PDF, Mobile Sheet
 │   │   ├── ThemeToggle.tsx           # Light / Dark mode toggle button powered by next-themes
 │   │   └── Footer.tsx                # Minimalist copyright & smooth back-to-top anchor
 │   ├── sections/
@@ -109,10 +126,14 @@ src/
 │   ├── techStack.ts                  # Categorized stack items mapped to React Icons / Lucide icons
 │   └── education.ts                  # Academic credentials
 ├── lib/
+│   ├── blog.ts                       # MDX loading, Zod frontmatter validation, heading extraction, dynamic imports
+│   ├── blog-format.ts                # Reading time + publish date formatting
 │   ├── utils.ts                      # shadcn `cn()` helper
 │   └── validations.ts                # Zod schema for recruiter contact form
-└── types/
-    └── portfolio.ts                  # TypeScript interfaces (ProjectItem, ExperienceItem, TechItem, EducationItem)
+├── types/
+│   ├── blog.ts                       # BlogPostMeta, BlogHeading, BlogPost interfaces
+│   └── portfolio.ts                  # TypeScript interfaces (ProjectItem, ExperienceItem, TechItem, EducationItem)
+└── mdx-components.tsx                # Global MDX component mappings (links, tables, code blocks)
 ```
 
 ---
@@ -121,7 +142,8 @@ src/
 
 1. **Sticky Glass Navbar (`Navbar.tsx`):**
    - Brand wordmark: `Kalidash.`
-   - Navigation anchors: `About`, `Experience`, `Projects`, `Tech Stack`, `Education`, `Contact`.
+   - Navigation anchors: `About`, `Experience`, `Projects`, `Tech Stack`, `Education`, `Blog`, `Contact`.
+   - On `/blog` and `/blog/[slug]`, section links resolve to `/#anchor` and `Blog` points to `/blog`.
    - Right actions: `ThemeToggle` (`Light` / `Dark`), `Resume PDF` download button (`/resume/Kalidash_Odekare_Resume.pdf`), and mobile `Sheet` drawer.
 2. **Editorial Hero (`HeroSection.tsx`):**
    - Availability badge (`Open to Full Stack & Frontend Roles`).
@@ -148,6 +170,11 @@ src/
    - Every technology pill renders its corresponding brand/technical icon (`react-icons/si` + `lucide-react`) alongside the label.
 7. **Standalone Education (`EducationSection.tsx`):**
    - Clean 2-column cards: **B.S.S. (Honours) in Political Science** (*Pakerhat Govt. College*) and **Higher Secondary Certificate (HSC)**.
-8. **Contact Section (`ContactSection.tsx`):**
+8. **Blog & Engineering Notes (`BlogSection.tsx`, `src/app/blog/*`):**
+   - Homepage `06 / Blog and engineering notes` section with a responsive 2-column story grid and `View all stories` link to `/blog`.
+   - Stories live as local MDX files in `content/blog/*.mdx` with Zod-validated frontmatter (`slug`, `title`, `excerpt`, `publishedAt`, `readingTime`, `tags`, `featured`); adding a file publishes a new story without code changes.
+   - `/blog` archive supports client-side tag filtering; `/blog/[slug]` renders an editorial reader with publish date, reading time, table of contents, and copyable code blocks.
+   - Story cards show reading time, date, title, summary, topic pills, and a `Read story` link.
+9. **Contact Section (`ContactSection.tsx`):**
    - **Left Column:** Direct Email card with one-click copy, GitHub card, LinkedIn card, and Location card.
    - **Right Column:** Validated inquiry form (`Name`, `Work Email`, `Role / Interview Details`) with instant confirmation feedback and API submission.

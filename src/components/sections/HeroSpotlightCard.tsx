@@ -253,6 +253,7 @@ export function HeroSpotlightCard({ tabs }: HeroSpotlightCardProps) {
                     </CaseStudyTrigger>
                   ) : tab.action.sectionId ? (
                     <Button
+                      nativeButton={false}
                       variant="outline"
                       className={outlineActionClass}
                       render={

@@ -1,13 +1,11 @@
 import {
   SiDocker,
-  SiExpress,
   SiMongodb,
   SiNestjs,
   SiNextdotjs,
   SiNodedotjs,
   SiPostgresql,
   SiPrisma,
-  SiReact,
   SiRedis,
   SiShadcnui,
   SiTailwindcss,
@@ -21,6 +19,61 @@ export const projects: ProjectItem[] = [
     title: "ChangeRadar",
     category: "AI-Powered Document Change Intelligence",
     featured: true,
+    image: {
+      src: "/projects/changeradar/img1.png",
+      alt: "ChangeRadar document diff review dashboard preview",
+    },
+    gallery: [
+      "/projects/changeradar/img1.png",
+      "/projects/changeradar/img2.png",
+      "/projects/changeradar/img3.png",
+      "/projects/changeradar/img4.png",
+      "/projects/changeradar/img5.png",
+    ],
+    challenges: [
+      {
+        title: "Deterministic diffs on noisy documents",
+        description:
+          "Raw text diffs buried reviewers in noise. Document versions had to be modeled explicitly and compared in a repeatable way that preserved source evidence for every detected change.",
+      },
+      {
+        title: "Keeping heavy processing off the request path",
+        description:
+          "Parsing, diffing, and optional LLM analysis can take seconds on large files. Redis and BullMQ jobs isolate that work so uploads and review actions stay responsive.",
+      },
+      {
+        title: "Making AI output auditable instead of authoritative",
+        description:
+          "LLM summaries can drift or miss context. The review flow treats AI insight as assistive context linked to deterministic evidence, so reviewers always see what actually changed.",
+      },
+      {
+        title: "Workspace isolation and review state",
+        description:
+          "RBAC, tenant-aware data access, and explicit review states had to line up across API and UI so teams could collaborate without leaking documents across workspaces.",
+      },
+    ],
+    futurePlans: [
+      {
+        title: "Semantic change classification",
+        description:
+          "Group changes into categories such as policy, pricing, or compliance updates and let teams filter review queues by risk level.",
+      },
+      {
+        title: "Evaluation harness for AI analysis",
+        description:
+          "Add regression fixtures and scoring for summaries and impact notes so prompt or model changes can be measured before release.",
+      },
+      {
+        title: "Reviewer collaboration",
+        description:
+          "Support inline comments, assignments, and approval trails on specific diff blocks, with notifications through email and chat webhooks.",
+      },
+      {
+        title: "Storage and cost controls",
+        description:
+          "Introduce retention policies, compressed diff artifacts, and caching for repeated comparisons to keep large workspaces efficient.",
+      },
+    ],
     summary:
       "A ai-powered document change intelligence platform that detects, diffs, and highlights meaningful content updates so teams can track what changed and why it matters.",
     impact:
@@ -66,6 +119,55 @@ export const projects: ProjectItem[] = [
     title: "HelpLink",
     category: "MERN Stack Disaster Relief Application",
     featured: true,
+    image: {
+      src: "/projects/helplink/img1.png",
+      alt: "HelpLink disaster relief request and donation dashboard preview",
+    },
+    gallery: ["/projects/helplink/img1.png", "/projects/helplink/img2.png"],
+    challenges: [
+      {
+        title: "Separating four role-based experiences",
+        description:
+          "Receivers, donors, volunteers, and admins each needed distinct permissions and dashboards. NextAuth and JWT middleware had to enforce those boundaries consistently across UI routes and API endpoints.",
+      },
+      {
+        title: "Triaging urgent requests quickly",
+        description:
+          "During disasters, manual review slows down aid. The backend calls OpenAI to classify urgency while volunteers still verify requests, balancing speed with trust.",
+      },
+      {
+        title: "Local donation payments",
+        description:
+          "Donors in Bangladesh rely on bKash, Nagad, and cards through SSLCommerz. Each callback and transaction state had to be handled carefully so donation status stayed accurate.",
+      },
+      {
+        title: "Building trust on low-connectivity connections",
+        description:
+          "Forms and dashboards needed to stay usable on modest mobile connections, which pushed the UI toward clear states, cached API data with RTK Query, and validated multi-step forms.",
+      },
+    ],
+    futurePlans: [
+      {
+        title: "Offline-first and SMS fallback",
+        description:
+          "Allow volunteers to queue requests offline and submit by SMS or a lightweight progressive web app when mobile data is unreliable.",
+      },
+      {
+        title: "Map-based volunteer matching",
+        description:
+          "Match nearby volunteers to verified requests using location data and show response coverage by district.",
+      },
+      {
+        title: "Fraud and abuse safeguards",
+        description:
+          "Add rate limiting, duplicate request detection, and a clearer audit trail for verification decisions.",
+      },
+      {
+        title: "Localization and accessibility",
+        description:
+          "Ship Bangla language support, low-bandwidth asset modes, and screen reader improvements for every role dashboard.",
+      },
+    ],
     summary:
       "HelpLink is a MERN Stack disaster relief and donation platform connecting donors, receivers, volunteers, and admins for rapid crisis response in Bangladesh.",
     impact:
@@ -108,6 +210,55 @@ export const projects: ProjectItem[] = [
     title: "HealthCare",
     category: "Doctor Appointment System",
     featured: true,
+    image: {
+      src: "/projects/healthcare/img1.png",
+      alt: "HealthCare doctor appointment and admin analytics dashboard preview",
+    },
+    gallery: ["/projects/healthcare/img1.png"],
+    challenges: [
+      {
+        title: "Booking without double-booking",
+        description:
+          "Appointment slots must remain consistent when multiple patients try to book the same doctor. Server-side validation and careful state updates prevent overlapping reservations.",
+      },
+      {
+        title: "Multi-criteria doctor discovery",
+        description:
+          "Patients search by name, department, and specialization, which required dynamic query building and responsive filtering without slow page transitions.",
+      },
+      {
+        title: "One codebase for UI and API",
+        description:
+          "Using Next.js API routes kept the MERN stack compact, but it demanded clear boundaries between route handlers, database models, and dashboard views.",
+      },
+      {
+        title: "Turning raw records into admin insight",
+        description:
+          "Clinic admins needed live totals for doctors, patients, appointments, and revenue, so MongoDB aggregation queries were designed alongside the admin dashboard.",
+      },
+    ],
+    futurePlans: [
+      {
+        title: "Conflict-safe scheduling",
+        description:
+          "Move slot holds and confirmations into atomic transactions or a dedicated scheduling service with clear concurrency tests.",
+      },
+      {
+        title: "Telemedicine visits",
+        description:
+          "Add secure video consultations and in-app notes so follow-ups do not require another in-person trip.",
+      },
+      {
+        title: "Automated reminders and waitlists",
+        description:
+          "Send email and SMS reminders, release cancelled slots automatically, and offer waitlists for high-demand doctors.",
+      },
+      {
+        title: "Operational hardening",
+        description:
+          "Introduce role-based staff accounts, audit logs, payment reconciliation reports, and automated tests for booking and analytics flows.",
+      },
+    ],
     summary:
       "A mern-stack doctor appointment platform where patients can search specialists, book consultations, and pay online, backed by an admin dashboard for managing appointments, users, and revenue analytics.",
     impact:
@@ -118,8 +269,9 @@ export const projects: ProjectItem[] = [
       { name: "MongoDB", icon: SiMongodb },
       { name: "Tailwin CSS", icon: SiTailwindcss },
     ],
+    liveUrl: "https://health-care14.vercel.app/",
     repositories: {
-      backend: "https://github.com/kalidashodekare14/EventHive",
+      frontend: "https://github.com/kalidashodekare14/HealthCare",
     },
     caseStudy: {
       problem:

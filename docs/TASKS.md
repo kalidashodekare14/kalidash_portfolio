@@ -92,3 +92,17 @@
   - Verify zero hydration mismatch on Light/Dark mode toggle, keyboard Escape/Tab focus on Case Study Modal, and mobile layout at `375px`, `768px`, and `1280px`.
 - [ ] **7.4 Deploy to Vercel:**
   - Push repository to GitHub, connect to Vercel, configure environment variables (`RESEND_API_KEY` / `CONTACT_EMAIL`), and verify production build (`npm run build`).
+
+---
+
+## Phase 8: Blog & Engineering Notes (MDX)
+- [x] **8.1 Configure MDX Pipeline (`next.config.ts` & `src/mdx-components.tsx`):**
+  - Enable MDX `pageExtensions` with `@next/mdx`, `remark-frontmatter`, `remark-gfm`, and `rehype-slug`; map prose elements, tables, links, and copyable code blocks globally.
+- [x] **8.2 Build Typed Blog Loader (`src/types/blog.ts` & `src/lib/blog.ts`):**
+  - Load `content/blog/*.mdx` via `gray-matter`, validate frontmatter with Zod (`BlogPostMeta`), extract headings for TOC, and dynamically import post bodies.
+- [x] **8.3 Add Homepage Blog Section (`src/components/blog/BlogSection.tsx`):**
+  - Render `06 / Blog and engineering notes` between Education and Contact with 2-column story cards and `View all stories` link to `/blog`.
+- [x] **8.4 Build `/blog` Archive & `/blog/[slug]` Reader (`src/app/blog/*`):**
+  - Archive with client-side tag filtering; reader with reading time, publish date, desktop/mobile TOC, copyable code blocks, static params, and 404 handling.
+- [x] **8.5 Seed Stories & Update Navigation (`content/blog/*.mdx`, `Navbar.tsx`):**
+  - Add `changeradar-architecture.mdx` and `quantiqen-internship-handover.mdx` with no em-dashes; add `Blog` navbar link with cross-route anchor handling; renumber Contact to `07`.

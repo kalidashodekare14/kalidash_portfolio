@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="hc-title hc-desc">
+  <title id="hc-title">HealthCare project preview</title>
+  <desc id="hc-desc">Illustrated preview of a doctor appointment dashboard with a weekly schedule, doctor list, and revenue chart.</desc>
+  <defs>
+    <linearGradient id="hc-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B101B"/>
+      <stop offset="1" stop-color="#111827"/>
+    </linearGradient>
+    <radialGradient id="hc-glow" cx="72%" cy="0%" r="80%">
+      <stop offset="0" stop-color="#818CF8" stop-opacity="0.24"/>
+      <stop offset="0.55" stop-color="#60A5FA" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#60A5FA" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="hc-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#334155" stroke-width="1" opacity="0.28"/>
+    </pattern>
+    <linearGradient id="hc-panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#111827"/>
+      <stop offset="1" stop-color="#0D1422"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#hc-bg)"/>
+  <rect width="1280" height="720" fill="url(#hc-grid)"/>
+  <rect width="1280" height="720" fill="url(#hc-glow)"/>
+
+  <rect x="72" y="64" width="1136" height="592" rx="28" fill="url(#hc-panel)" stroke="#334155" stroke-width="2"/>
+
+  <circle cx="112" cy="96" r="6" fill="#F87171"/>
+  <circle cx="134" cy="96" r="6" fill="#FBBF24"/>
+  <circle cx="156" cy="96" r="6" fill="#34D399"/>
+  <rect x="392" y="80" width="496" height="32" rx="16" fill="#0B101B" stroke="#334155"/>
+  <circle cx="416" cy="96" r="5" fill="#818CF8"/>
+  <text x="432" y="101" fill="#94A3B8" font-family="'JetBrains Mono', Consolas, monospace" font-size="13">healthcare-portal.app/admin/overview</text>
+  <line x1="72" y1="128" x2="1208" y2="128" stroke="#334155" stroke-width="1.5"/>
+
+  <rect x="104" y="152" width="42" height="42" rx="12" fill="#60A5FA" fill-opacity="0.16" stroke="#60A5FA" stroke-opacity="0.55"/>
+  <path d="M125 162 L125 184 M114 173 L136 173" stroke="#93C5FD" stroke-width="4" stroke-linecap="round"/>
+  <text x="160" y="180" fill="#F1F5F9" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="700">HealthCare</text>
+  <text x="160" y="199" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12">Clinic operations portal</text>
+
+  <rect x="650" y="158" width="88" height="32" rx="16" fill="#818CF8" fill-opacity="0.16" stroke="#818CF8" stroke-opacity="0.4"/>
+  <text x="694" y="179" text-anchor="middle" fill="#C7D2FE" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600">Doctors</text>
+  <text x="778" y="179" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="500">Appointments</text>
+  <text x="892" y="179" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="500">Analytics</text>
+  <circle cx="1128" cy="175" r="20" fill="#1E293B" stroke="#475569"/>
+  <text x="1128" y="180" text-anchor="middle" fill="#DBEAFE" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600">AD</text>
+
+  <rect x="104" y="230" width="342" height="84" rx="16" fill="#0B101B" stroke="#334155"/>
+  <text x="126" y="262" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12">Appointments today</text>
+  <text x="126" y="294" fill="#F1F5F9" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="26" font-weight="700">24</text>
+  <circle cx="408" cy="272" r="18" fill="#60A5FA" fill-opacity="0.16"/>
+  <rect x="402" y="264" width="12" height="16" rx="2" fill="none" stroke="#93C5FD" stroke-width="2"/>
+  <path d="M402 268 L416 268 M402 272 L416 272" stroke="#93C5FD" stroke-width="2"/>
+
+  <rect x="468" y="230" width="342" height="84" rx="16" fill="#0B101B" stroke="#334155"/>
+  <text x="490" y="262" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12">Doctors available</text>
+  <text x="490" y="294" fill="#F1F5F9" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="26" font-weight="700">12</text>
+  <circle cx="772" cy="272" r="18" fill="#34D399" fill-opacity="0.16"/>
+  <path d="M766 272 L771 277 L779 267" fill="none" stroke="#6EE7B7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="832" y="230" width="342" height="84" rx="16" fill="#0B101B" stroke="#334155"/>
+  <text x="854" y="262" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12">Monthly revenue</text>
+  <text x="854" y="294" fill="#F1F5F9" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="26" font-weight="700">$18.4k</text>
+  <circle cx="1136" cy="272" r="18" fill="#818CF8" fill-opacity="0.16"/>
+  <path d="M1128 278 L1134 271 L1140 275 L1146 265" fill="none" stroke="#C7D2FE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="104" y="334" width="360" height="292" rx="18" fill="#0B101B" stroke="#334155"/>
+  <text x="128" y="368" fill="#E2E8F0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="600">Specialists</text>
+
+  <rect x="128" y="390" width="312" height="60" rx="12" fill="#111827" stroke="#334155"/>
+  <circle cx="162" cy="420" r="18" fill="#60A5FA" fill-opacity="0.2"/>
+  <text x="162" y="425" text-anchor="middle" fill="#93C5FD" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700">AR</text>
+  <text x="192" y="416" fill="#E2E8F0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600">Dr. Ayesha Rahman</text>
+  <text x="192" y="434" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5">Cardiology</text>
+  <rect x="376" y="408" width="52" height="24" rx="12" fill="#34D399" fill-opacity="0.14" stroke="#34D399" stroke-opacity="0.35"/>
+  <text x="402" y="424" text-anchor="middle" fill="#A7F3D0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="600">Online</text>
+
+  <rect x="128" y="462" width="312" height="60" rx="12" fill="#111827" stroke="#334155"/>
+  <circle cx="162" cy="492" r="18" fill="#34D399" fill-opacity="0.2"/>
+  <text x="162" y="497" text-anchor="middle" fill="#6EE7B7" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700">TK</text>
+  <text x="192" y="488" fill="#E2E8F0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600">Dr. Tanvir Karim</text>
+  <text x="192" y="506" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5">Neurology</text>
+  <rect x="376" y="480" width="52" height="24" rx="12" fill="#34D399" fill-opacity="0.14" stroke="#34D399" stroke-opacity="0.35"/>
+  <text x="402" y="496" text-anchor="middle" fill="#A7F3D0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="600">Online</text>
+
+  <rect x="128" y="534" width="312" height="60" rx="12" fill="#111827" stroke="#334155"/>
+  <circle cx="162" cy="564" r="18" fill="#818CF8" fill-opacity="0.2"/>
+  <text x="162" y="569" text-anchor="middle" fill="#C7D2FE" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700">SN</text>
+  <text x="192" y="560" fill="#E2E8F0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600">Dr. Sadia Noor</text>
+  <text x="192" y="578" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5">Dermatology</text>
+  <rect x="376" y="552" width="52" height="24" rx="12" fill="#FBBF24" fill-opacity="0.14" stroke="#FBBF24" stroke-opacity="0.35"/>
+  <text x="402" y="568" text-anchor="middle" fill="#FCD34D" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="600">Busy</text>
+
+  <rect x="484" y="334" width="380" height="292" rx="18" fill="#0B101B" stroke="#334155"/>
+  <text x="508" y="368" fill="#E2E8F0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="600">Weekly schedule</text>
+  <text x="508" y="392" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5">Mon</text>
+  <text x="560" y="392" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5">Tue</text>
+  <text x="612" y="392" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5">Wed</text>
+  <text x="664" y="392" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5">Thu</text>
+  <text x="716" y="392" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5">Fri</text>
+  <text x="768" y="392" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5">Sat</text>
+  <text x="820" y="392" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5">Sun</text>
+
+  <rect x="508" y="404" width="44" height="44" rx="9" fill="#60A5FA" fill-opacity="0.16" stroke="#60A5FA" stroke-opacity="0.35"/>
+  <rect x="560" y="404" width="44" height="44" rx="9" fill="#111827" stroke="#334155"/>
+  <rect x="612" y="404" width="44" height="44" rx="9" fill="#34D399" fill-opacity="0.16" stroke="#34D399" stroke-opacity="0.35"/>
+  <rect x="664" y="404" width="44" height="44" rx="9" fill="#111827" stroke="#334155"/>
+  <rect x="716" y="404" width="44" height="44" rx="9" fill="#818CF8" fill-opacity="0.16" stroke="#818CF8" stroke-opacity="0.35"/>
+  <rect x="768" y="404" width="44" height="44" rx="9" fill="#111827" stroke="#334155"/>
+  <rect x="820" y="404" width="28" height="44" rx="9" fill="#111827" stroke="#334155"/>
+
+  <rect x="508" y="458" width="44" height="44" rx="9" fill="#111827" stroke="#334155"/>
+  <rect x="560" y="458" width="44" height="44" rx="9" fill="#FBBF24" fill-opacity="0.16" stroke="#FBBF24" stroke-opacity="0.35"/>
+  <rect x="612" y="458" width="44" height="44" rx="9" fill="#111827" stroke="#334155"/>
+  <rect x="664" y="458" width="44" height="44" rx="9" fill="#60A5FA" fill-opacity="0.16" stroke="#60A5FA" stroke-opacity="0.35"/>
+  <rect x="716" y="458" width="44" height="44" rx="9" fill="#111827" stroke="#334155"/>
+  <rect x="768" y="458" width="44" height="44" rx="9" fill="#34D399" fill-opacity="0.16" stroke="#34D399" stroke-opacity="0.35"/>
+  <rect x="820" y="458" width="28" height="44" rx="9" fill="#111827" stroke="#334155"/>
+
+  <rect x="508" y="512" width="44" height="44" rx="9" fill="#818CF8" fill-opacity="0.16" stroke="#818CF8" stroke-opacity="0.35"/>
+  <rect x="560" y="512" width="44" height="44" rx="9" fill="#111827" stroke="#334155"/>
+  <rect x="612" y="512" width="44" height="44" rx="9" fill="#60A5FA" fill-opacity="0.16" stroke="#60A5FA" stroke-opacity="0.35"/>
+  <rect x="664" y="512" width="44" height="44" rx="9" fill="#111827" stroke="#334155"/>
+  <rect x="716" y="512" width="44" height="44" rx="9" fill="#34D399" fill-opacity="0.16" stroke="#34D399" stroke-opacity="0.35"/>
+  <rect x="768" y="512" width="44" height="44" rx="9" fill="#111827" stroke="#334155"/>
+  <rect x="820" y="512" width="28" height="44" rx="9" fill="#111827" stroke="#334155"/>
+
+  <rect x="508" y="566" width="44" height="40" rx="9" fill="#111827" stroke="#334155"/>
+  <rect x="560" y="566" width="44" height="40" rx="9" fill="#60A5FA" fill-opacity="0.16" stroke="#60A5FA" stroke-opacity="0.35"/>
+  <rect x="612" y="566" width="44" height="40" rx="9" fill="#111827" stroke="#334155"/>
+  <rect x="664" y="566" width="44" height="40" rx="9" fill="#111827" stroke="#334155"/>
+  <rect x="716" y="566" width="44" height="40" rx="9" fill="#111827" stroke="#334155"/>
+  <rect x="768" y="566" width="44" height="40" rx="9" fill="#FBBF24" fill-opacity="0.16" stroke="#FBBF24" stroke-opacity="0.35"/>
+  <rect x="820" y="566" width="28" height="40" rx="9" fill="#111827" stroke="#334155"/>
+
+  <rect x="884" y="334" width="292" height="292" rx="18" fill="#0B101B" stroke="#334155"/>
+  <text x="908" y="368" fill="#E2E8F0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="600">Revenue analytics</text>
+  <text x="908" y="396" fill="#F1F5F9" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="700">$18,420</text>
+  <text x="908" y="416" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5">This month</text>
+
+  <line x1="908" y1="566" x2="1152" y2="566" stroke="#334155" stroke-width="1.5"/>
+  <rect x="916" y="506" width="24" height="60" rx="6" fill="#334155"/>
+  <rect x="952" y="478" width="24" height="88" rx="6" fill="#475569"/>
+  <rect x="988" y="492" width="24" height="74" rx="6" fill="#334155"/>
+  <rect x="1024" y="454" width="24" height="112" rx="6" fill="#60A5FA"/>
+  <rect x="1060" y="468" width="24" height="98" rx="6" fill="#475569"/>
+  <rect x="1096" y="438" width="24" height="128" rx="6" fill="#818CF8"/>
+  <rect x="1132" y="456" width="24" height="110" rx="6" fill="#60A5FA"/>
+</svg>
