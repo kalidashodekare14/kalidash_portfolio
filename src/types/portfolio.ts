@@ -57,6 +57,7 @@ export interface ProjectItem {
   summary: string;
   impact: string;
   image?: ProjectMediaAsset;
+  gallery?: string[];
   challenges?: ProjectDetailPoint[];
   futurePlans?: ProjectDetailPoint[];
   stack: TechItem[];

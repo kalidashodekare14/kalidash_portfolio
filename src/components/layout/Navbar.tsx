@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -26,14 +27,20 @@ const navLinks = [
   { label: "Projects", href: "#projects" },
   { label: "Tech Stack", href: "#tech-stack" },
   { label: "Education", href: "#education" },
+  { label: "Blog", href: "#blog" },
   { label: "Contact", href: "#contact" },
 ] as const;
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const isBlogRoute = pathname === "/blog" || pathname.startsWith("/blog/");
 
   useEffect(() => {
+    if (!isHome) return;
+
     const updateActiveSection = () => {
       const marker = window.innerHeight * 0.4;
       let current = "";
@@ -70,7 +77,18 @@ export function Navbar() {
     });
 
     return () => ctx.revert();
-  }, []);
+  }, [isHome]);
+
+  const getNavHref = (href: string) => {
+    if (isHome) return href;
+    if (href === "#blog" && isBlogRoute) return "/blog";
+    return `/${href}`;
+  };
+
+  const isNavLinkActive = (href: string) => {
+    if (isHome) return activeSection === href.slice(1);
+    return href === "#blog" && isBlogRoute;
+  };
 
   return (
     <header className="sticky top-0 z-50 border-b border-(--border-hairline) bg-(--bg-canvas)/85 backdrop-blur-md">
@@ -83,20 +101,24 @@ export function Navbar() {
         <div className="hidden items-center gap-0.5 lg:flex">
           {navLinks.map((link) => {
             const sectionId = link.href.slice(1);
-            const isActive = activeSection === sectionId;
+            const isActive = isNavLinkActive(link.href);
 
             return (
               <a
                 key={link.href}
-                href={link.href}
+                href={getNavHref(link.href)}
                 aria-current={isActive ? "location" : undefined}
                 className={cn(
-                  "inline-flex min-h-9 items-center rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary) xl:px-3",
+                  "inline-flex min-h-9 items-center rounded-lg px-2 py-1.5 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary) xl:px-3 xl:text-sm",
                   isActive
                     ? "bg-(--accent-tint) text-(--accent-primary)"
                     : "text-(--text-secondary) hover:bg-(--bg-subtle) hover:text-(--text-primary)",
                 )}
-                onClick={(event) => handleSectionLinkClick(event, sectionId)}
+                onClick={
+                  isHome
+                    ? (event) => handleSectionLinkClick(event, sectionId)
+                    : undefined
+                }
               >
                 {link.label}
               </a>
@@ -144,14 +166,14 @@ export function Navbar() {
               <div className="flex flex-col gap-0.5 px-3">
                 {navLinks.map((link) => {
                   const sectionId = link.href.slice(1);
-                  const isActive = activeSection === sectionId;
+                  const isActive = isNavLinkActive(link.href);
 
                   return (
                     <SheetClose
                       key={link.href}
                       render={
                         <a
-                          href={link.href}
+                          href={getNavHref(link.href)}
                           aria-current={isActive ? "location" : undefined}
                           className={cn(
                             "flex min-h-11 items-center rounded-lg px-3.5 py-2.5 text-[15px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary)",
@@ -159,9 +181,15 @@ export function Navbar() {
                               ? "bg-(--accent-tint) text-(--accent-primary)"
                               : "text-(--text-secondary) hover:bg-(--bg-subtle) hover:text-(--text-primary)",
                           )}
-                          onClick={(event) =>
-                            handleSectionLinkClick(event, sectionId, () => setOpen(false))
-                          }
+                          onClick={(event) => {
+                            if (isHome) {
+                              handleSectionLinkClick(event, sectionId, () =>
+                                setOpen(false),
+                              );
+                              return;
+                            }
+                            setOpen(false);
+                          }}
                         />
                       }
                     >

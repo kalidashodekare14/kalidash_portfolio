@@ -1,0 +1,28 @@
+---
+slug: "changeradar-architecture"
+title: "Building ChangeRadar: Diffing Any Document With Queue-Backed AI Pipelines"
+excerpt: "How I built a solo document change intelligence platform with NestJS, PostgreSQL, Prisma, Redis, BullMQ, AWS S3, and multi-provider AI support."
+publishedAt: "2026-12-18"
+readingTime: "5 min read"
+tags: ["NestJS", "PostgreSQL", "BullMQ", "AI Pipelines"]
+featured: true
+order: 1
+---
+
+## Context
+
+When teams review updated contracts, policies, or reports, spotting what actually changed takes more time than reading the draft. I built ChangeRadar solo end-to-end so users can upload documents, compare versions, and get clear summaries of meaningful updates without locking into a single AI vendor.
+
+## What Broke and Trade-offs
+
+Parsing and comparing documents inside a request-response cycle is a fast way to hit timeouts. I also avoided hardcoding one LLM provider so the pipeline could stay flexible as models, pricing, and rate limits shifted.
+
+## How I Shipped It
+
+- **Storage and Queues:** Files go through AWS S3 while heavy diffing and analysis jobs run in the background with Redis and BullMQ.
+- **Data Layer:** Next.js and TypeScript on the frontend paired with NestJS, PostgreSQL, and Prisma for structured change history.
+- **Multi-Provider AI:** Provider calls sit behind a clean adapter layer so switching models does not rewrite business logic.
+
+## Takeaway Next Time
+
+Idempotent job keys and clear failure states matter from day one. When a queue worker retries, users should never see duplicate diff entries.

@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="hc3-title hc3-desc">
+  <title id="hc3-title">HealthCare admin analytics preview</title>
+  <desc id="hc3-desc">Illustrated preview of an admin dashboard with clinic totals, revenue chart, and appointment activity.</desc>
+  <defs>
+    <linearGradient id="hc3-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B101B"/>
+      <stop offset="1" stop-color="#111827"/>
+    </linearGradient>
+    <radialGradient id="hc3-glow" cx="72%" cy="0%" r="80%">
+      <stop offset="0" stop-color="#818CF8" stop-opacity="0.24"/>
+      <stop offset="0.55" stop-color="#60A5FA" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#60A5FA" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="hc3-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#334155" stroke-width="1" opacity="0.28"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#hc3-bg)"/>
+  <rect width="1280" height="720" fill="url(#hc3-grid)"/>
+  <rect width="1280" height="720" fill="url(#hc3-glow)"/>
+
+  <rect x="72" y="64" width="1136" height="592" rx="28" fill="#111827" stroke="#334155" stroke-width="2"/>
+  <circle cx="112" cy="96" r="6" fill="#F87171"/>
+  <circle cx="134" cy="96" r="6" fill="#FBBF24"/>
+  <circle cx="156" cy="96" r="6" fill="#34D399"/>
+  <rect x="392" y="80" width="496" height="32" rx="16" fill="#0B101B" stroke="#334155"/>
+  <circle cx="416" cy="96" r="5" fill="#818CF8"/>
+  <text x="432" y="101" fill="#94A3B8" font-family="'JetBrains Mono', Consolas, monospace" font-size="13">healthcare-portal.app/admin/analytics</text>
+  <line x1="72" y1="128" x2="1208" y2="128" stroke="#334155" stroke-width="1.5"/>
+
+  <text x="108" y="178" fill="#F1F5F9" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="26" font-weight="700">Clinic analytics</text>
+  <text x="108" y="204" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13.5">Live overview of doctors, patients, appointments, and revenue</text>
+  <rect x="1024" y="154" width="148" height="36" rx="18" fill="#111827" stroke="#334155"/>
+  <text x="1098" y="177" text-anchor="middle" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600">Last 30 days</text>
+
+  <rect x="108" y="232" width="250" height="92" rx="16" fill="#0B101B" stroke="#334155"/>
+  <text x="132" y="264" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12">Total doctors</text>
+  <text x="132" y="298" fill="#F1F5F9" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="28" font-weight="700">32</text>
+  <circle cx="324" cy="274" r="17" fill="#60A5FA" fill-opacity="0.16"/>
+  <path d="M324 264 L324 284 M314 274 L334 274" stroke="#93C5FD" stroke-width="3" stroke-linecap="round"/>
+
+  <rect x="378" y="232" width="250" height="92" rx="16" fill="#0B101B" stroke="#334155"/>
+  <text x="402" y="264" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12">Total patients</text>
+  <text x="402" y="298" fill="#F1F5F9" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="28" font-weight="700">1,284</text>
+  <circle cx="594" cy="274" r="17" fill="#34D399" fill-opacity="0.16"/>
+  <circle cx="594" cy="269" r="5" fill="#6EE7B7"/>
+  <path d="M584 284 C585 277 590 275 594 275 C598 275 603 277 604 284" fill="none" stroke="#6EE7B7" stroke-width="2.2" stroke-linecap="round"/>
+
+  <rect x="648" y="232" width="250" height="92" rx="16" fill="#0B101B" stroke="#334155"/>
+  <text x="672" y="264" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12">Appointments</text>
+  <text x="672" y="298" fill="#F1F5F9" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="28" font-weight="700">412</text>
+  <circle cx="864" cy="274" r="17" fill="#818CF8" fill-opacity="0.16"/>
+  <rect x="858" y="265" width="12" height="18" rx="2" fill="none" stroke="#C7D2FE" stroke-width="2"/>
+  <path d="M858 270 L870 270 M858 275 L870 275" stroke="#C7D2FE" stroke-width="2"/>
+
+  <rect x="918" y="232" width="250" height="92" rx="16" fill="#0B101B" stroke="#334155"/>
+  <text x="942" y="264" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12">Monthly revenue</text>
+  <text x="942" y="298" fill="#F1F5F9" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="28" font-weight="700">$18.4k</text>
+  <circle cx="1134" cy="274" r="17" fill="#FBBF24" fill-opacity="0.16"/>
+  <path d="M1126 280 L1132 273 L1138 277 L1144 267" fill="none" stroke="#FCD34D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="108" y="352" width="620" height="264" rx="18" fill="#0B101B" stroke="#334155"/>
+  <text x="132" y="388" fill="#E2E8F0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="600">Revenue by week</text>
+  <text x="704" y="388" text-anchor="end" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12">MongoDB aggregation</text>
+
+  <line x1="146" y1="576" x2="692" y2="576" stroke="#334155" stroke-width="1.5"/>
+  <line x1="146" y1="520" x2="692" y2="520" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 6"/>
+  <line x1="146" y1="464" x2="692" y2="464" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 6"/>
+  <line x1="146" y1="408" x2="692" y2="408" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 6"/>
+
+  <rect x="176" y="486" width="44" height="90" rx="8" fill="#334155"/>
+  <rect x="250" y="456" width="44" height="120" rx="8" fill="#475569"/>
+  <rect x="324" y="472" width="44" height="104" rx="8" fill="#334155"/>
+  <rect x="398" y="436" width="44" height="140" rx="8" fill="#60A5FA"/>
+  <rect x="472" y="450" width="44" height="126" rx="8" fill="#475569"/>
+  <rect x="546" y="420" width="44" height="156" rx="8" fill="#818CF8"/>
+  <rect x="620" y="442" width="44" height="134" rx="8" fill="#60A5FA"/>
+
+  <text x="198" y="600" text-anchor="middle" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11">W1</text>
+  <text x="272" y="600" text-anchor="middle" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11">W2</text>
+  <text x="346" y="600" text-anchor="middle" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11">W3</text>
+  <text x="420" y="600" text-anchor="middle" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11">W4</text>
+  <text x="494" y="600" text-anchor="middle" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11">W5</text>
+  <text x="568" y="600" text-anchor="middle" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11">W6</text>
+  <text x="642" y="600" text-anchor="middle" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11">W7</text>
+
+  <rect x="752" y="352" width="416" height="264" rx="18" fill="#0B101B" stroke="#334155"/>
+  <text x="776" y="388" fill="#E2E8F0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="600">Recent appointments</text>
+
+  <rect x="776" y="404" width="368" height="52" rx="11" fill="#111827" stroke="#334155"/>
+  <circle cx="802" cy="430" r="13" fill="#60A5FA" fill-opacity="0.2"/>
+  <text x="802" y="434" text-anchor="middle" fill="#93C5FD" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10" font-weight="700">MR</text>
+  <text x="826" y="426" fill="#E2E8F0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="600">Mahmud Rahman</text>
+  <text x="826" y="443" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11">Cardiology  |  10:30 AM</text>
+  <rect x="1060" y="416" width="68" height="24" rx="12" fill="#34D399" fill-opacity="0.14" stroke="#34D399" fill-opacity="0.2" stroke-opacity="0.35"/>
+  <text x="1094" y="432" text-anchor="middle" fill="#A7F3D0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="600">Paid</text>
+
+  <rect x="776" y="466" width="368" height="52" rx="11" fill="#111827" stroke="#334155"/>
+  <circle cx="802" cy="492" r="13" fill="#818CF8" fill-opacity="0.2"/>
+  <text x="802" y="496" text-anchor="middle" fill="#C7D2FE" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10" font-weight="700">NS</text>
+  <text x="826" y="488" fill="#E2E8F0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="600">Nusrat Sultana</text>
+  <text x="826" y="505" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11">Dermatology  |  12:00 PM</text>
+  <rect x="1060" y="478" width="68" height="24" rx="12" fill="#FBBF24" fill-opacity="0.14" stroke="#FBBF24" fill-opacity="0.2" stroke-opacity="0.35"/>
+  <text x="1094" y="494" text-anchor="middle" fill="#FCD34D" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="600">Pending</text>
+
+  <rect x="776" y="528" width="368" height="52" rx="11" fill="#111827" stroke="#334155"/>
+  <circle cx="802" cy="554" r="13" fill="#34D399" fill-opacity="0.2"/>
+  <text x="802" y="558" text-anchor="middle" fill="#6EE7B7" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10" font-weight="700">SH</text>
+  <text x="826" y="550" fill="#E2E8F0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="600">Sabbir Hossain</text>
+  <text x="826" y="567" fill="#94A3B8" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11">Neurology  |  03:30 PM</text>
+  <rect x="1060" y="540" width="68" height="24" rx="12" fill="#34D399" fill-opacity="0.14" stroke="#34D399" fill-opacity="0.2" stroke-opacity="0.35"/>
+  <text x="1094" y="556" text-anchor="middle" fill="#A7F3D0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="600">Paid</text>
+
+  <rect x="108" y="636" width="1064" height="1" fill="#334155"/>
+</svg>

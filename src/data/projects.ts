@@ -25,6 +25,11 @@ export const projects: ProjectItem[] = [
       src: "/images/projects/changeradar.svg",
       alt: "ChangeRadar document diff review dashboard preview",
     },
+    gallery: [
+      "/images/projects/changeradar.svg",
+      "/images/projects/changeradar-review.svg",
+      "/images/projects/changeradar-evidence.svg",
+    ],
     challenges: [
       {
         title: "Deterministic diffs on noisy documents",
@@ -118,6 +123,11 @@ export const projects: ProjectItem[] = [
       src: "/images/projects/helplink.svg",
       alt: "HelpLink disaster relief request and donation dashboard preview",
     },
+    gallery: [
+      "/images/projects/helplink.svg",
+      "/images/projects/helplink-requests.svg",
+      "/images/projects/helplink-donate.svg",
+    ],
     challenges: [
       {
         title: "Separating four role-based experiences",
@@ -208,6 +218,11 @@ export const projects: ProjectItem[] = [
       src: "/images/projects/healthcare.svg",
       alt: "HealthCare doctor appointment and admin analytics dashboard preview",
     },
+    gallery: [
+      "/images/projects/healthcare.svg",
+      "/images/projects/healthcare-schedule.svg",
+      "/images/projects/healthcare-analytics.svg",
+    ],
     challenges: [
       {
         title: "Booking without double-booking",
@@ -263,7 +278,8 @@ export const projects: ProjectItem[] = [
       { name: "Tailwin CSS", icon: SiTailwindcss },
     ],
     repositories: {
-      backend: "https://github.com/kalidashodekare14/EventHive",
+      frontend: "https://health-care14.vercel.app/",
+      backend: "https://github.com/kalidashodekare14/HealthCare",
     },
     caseStudy: {
       problem:

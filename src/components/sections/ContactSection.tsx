@@ -21,11 +21,11 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="scroll-mt-24 border-b border-(--border-hairline) bg-(--bg-subtle)/40 py-14 sm:py-16 lg:py-20"
+      className="scroll-mt-24 border-b border-(--border-hairline) bg-(--bg-canvas) py-14 sm:py-16 lg:py-20"
     >
       <div className="page-container">
         <SectionHeading
-          index="06"
+          index="07"
           eyebrow="Contact"
           title="Contact"
         />

@@ -13,7 +13,7 @@ import {
   Rocket,
   Wrench,
 } from "lucide-react";
-import { ProjectMedia } from "@/components/ProjectMedia";
+import { ProjectCarousel } from "@/components/ProjectCarousel";
 import { ProjectRepoLinks } from "@/components/ProjectRepoLinks";
 import { TechBadge } from "@/components/TechBadge";
 import { Button } from "@/components/ui/button";
@@ -186,11 +186,13 @@ export default async function ProjectDetailPage({
           </div>
 
           <div className="lg:col-span-5">
-            <ProjectMedia
+            <ProjectCarousel
+              key={project.id}
+              images={project.gallery}
               image={project.image}
               title={project.title}
               priority
-              className="group rounded-2xl border border-(--border-hairline) shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
+              className="rounded-2xl border border-(--border-hairline) shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
             />
           </div>
         </header>
